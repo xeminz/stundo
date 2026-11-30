@@ -69,7 +69,9 @@ export async function runReminders(env, date = new Date()) {
     for (const k of page.keys) {
       const code = k.name.slice(5);
       const records = await loadRecords(env, code);
+      const phoneAsks = !!(await env.SP.get(`sa:${code}`));
       for (const msg of dueMessages(records, now)) {
+        if (phoneAsks && msg.key.startsWith("school:")) continue;
         const sentKey = `sent:${code}:${msg.key}`;
         if (await env.SP.get(sentKey)) continue;
         await env.SP.put(sentKey, "1", { expirationTtl: 3 * 86400 });
@@ -133,6 +135,8 @@ export default {
       }
       case "/api/widget": {
         // Kurzfassung für das iPhone-Widget (Scriptable)
+        // Fragt das iPhone selbst nach Schulschluss (mit Ja/Nein-Knöpfen), dann keine doppelte Push-Mitteilung
+        if (body.ask === true && !(await env.SP.get(`sa:${code}`))) await env.SP.put(`sa:${code}`, "1", { expirationTtl: 26 * 3600 });
         return json(summary(await loadRecords(env, code), viennaNow()), h);
       }
       case "/api/quick": {

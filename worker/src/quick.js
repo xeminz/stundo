@@ -39,9 +39,17 @@ export function summary(records, now) {
   const learn = [];
   for (const r of items) if (r.type === "test" && r.date > t) for (const p of r.plan || []) if (p.date === t && !p.done) learn.push({ subject: r.subject, task: p.task });
   const subjects = [...new Set(lessonsOf(records).map((l) => l.f))].sort();
+  // Wann das iPhone (Scriptable) nach Schulschluss fragen soll, wie bei der Push-Mitteilung
+  const cfg = records?.settings || {};
+  const paused = cfg.pauseUntil && t <= cfg.pauseUntil;
+  let askAt = null;
+  if (end && cfg.notifySchool !== false && !paused) {
+    const m = toMin(end) + (cfg.schoolDelay ?? 5);
+    askAt = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  }
   return {
     date: t, dow: now.dow, minutes: now.minutes,
-    school: { today: today.map((l) => l.f), end, over: !!end && now.minutes >= toMin(end) },
+    school: { today: today.map((l) => l.f), end, over: !!end && now.minutes >= toMin(end), askAt },
     answered: day && !day.del ? day.status : null,
     hw: hw.slice(0, 12), hwOpen: hw.length, hwSoon: hw.filter((x) => x.days <= 1).length,
     tests: tests.slice(0, 6), learn,

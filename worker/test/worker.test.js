@@ -94,6 +94,7 @@ test("Widget-Kurzfassung und schnelle Aktionen", async () => {
   let s = summary(r, now);
   assert.equal(s.school.end, "15:35");
   assert.equal(s.school.over, true);
+  assert.equal(s.school.askAt, "15:40");
   assert.equal(s.answered, null);
   const a = quickAction(r, now, { action: "hw", subject: "AM", text: "S. 88" });
   const hw = Object.values(a.records).find((x) => x.type === "hw");

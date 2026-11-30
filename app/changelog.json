@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.1.1",
+    "date": "2026-11-30",
+    "title": "Frage nach Schulschluss",
+    "items": [
+      "iPhone-Widget: Nach der letzten Stunde kommt „Schule aus! Hast du heute HÜ bekommen?“ mit den Knöpfen „Nein, keine HÜ“ und „Ja, eintragen“ (Widget-Skript neu kopieren)",
+      "Das rechteckige Sperrbildschirm-Widget fragt nach Schulschluss groß nach deiner HÜ"
+    ]
+  },
+  {
     "version": "1.1.0",
     "date": "2026-11-30",
     "title": "iPhone-Extras",
