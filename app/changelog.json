@@ -1,0 +1,27 @@
+[
+  {
+    "version": "1.1.0",
+    "date": "2026-11-30",
+    "title": "iPhone-Extras",
+    "items": [
+      "Widgets für Home- und Sperrbildschirm über die Gratis-App Scriptable, mit den Knöpfen „Keine HÜ“ und „HÜ eintragen“ (⚙️ → iPhone-Extras)",
+      "„Keine HÜ“ und „HÜ eintragen“ auch mit Siri, dem Action-Button und Kurzbefehlen",
+      "Rote Zahl am App-Symbol: so viele HÜs sind bis morgen fällig",
+      "HÜ nach rechts wischen, um sie abzuhaken",
+      "Oben nach unten ziehen, um zu aktualisieren",
+      "Updates kommen nicht mehr ungefragt: Du siehst, was neu ist, und entscheidest selbst, wann du aktualisierst",
+      "Eigenes Impressum und eine überarbeitete Datenschutzerklärung"
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-11-26",
+    "title": "Start",
+    "items": [
+      "Hausübungen, Tests mit Countdown und KI-Lernplan, Stundenplan",
+      "Stundenplan verbinden: WebUntis-Link, Foto oder selbst eintragen",
+      "Mitteilung nach Schulschluss und Test-Erinnerungen",
+      "Sync zwischen Laptop und Handy"
+    ]
+  }
+]

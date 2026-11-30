@@ -167,7 +167,7 @@
   .tt-day { border-top: 1px solid var(--line); padding: 10px 0 6px; }
   .tt-dh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
   .tt-row { display: grid; grid-template-columns: 1.2fr 92px 92px 1fr 36px; gap: 6px; margin-bottom: 6px; align-items: center; }
-  .tt-row .inp { padding: 8px 8px; font-size: 15px; border-radius: 10px; min-width: 0; }
+  .tt-row .inp { padding: 8px 8px; font-size: 16px; border-radius: 10px; min-width: 0; }
   .tt-row .iconbtn { width: 36px; height: 36px; border-radius: 10px; }
   .tt-row .iconbtn svg { width: 16px; height: 16px; }
   .sm-add { padding: 6px 12px; font-size: 14px; }
@@ -178,8 +178,25 @@
     .tt-row .tt-s { grid-column: 1; grid-row: 2; }
     .tt-row .tt-e { grid-column: 2; grid-row: 2; }
     .tt-row .tt-r { grid-column: 3 / 5; grid-row: 2; }
-    .tt-row .inp { padding: 7px 6px; font-size: 14px; }
+    .tt-row .inp { padding: 7px 6px; font-size: 16px; }
   }
+  /* iPhone: kein Doppeltipp-Zoom, kein Markieren beim Tippen, Wischen und Ziehen */
+  button, .chip, .tick, nav.tabs, .item .main, .daypick button { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { overscroll-behavior-y: none; }
+  .swipe-wrap { position: relative; border-radius: 14px; overflow: hidden; }
+  .swipe-wrap .swipe-bg { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 18px; font-weight: 700; color: #fff; background: var(--ok); border-radius: 14px; }
+  .swipe-wrap .swipe-bg.undo { background: var(--muted); }
+  .swipe-wrap .item { position: relative; transition: transform .2s ease; will-change: transform; }
+  .swipe-wrap.dragging .item { transition: none; }
+  #ptr { position: fixed; top: calc(env(safe-area-inset-top) + 6px); left: 50%; transform: translate(-50%, -60px); z-index: 40; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: var(--muted); transition: transform .2s; display: flex; align-items: center; gap: 8px; }
+  #ptr.show { transform: translate(-50%, 0); }
+  .steps-ios { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+  .steps-ios li::marker { color: var(--accent); font-weight: 700; }
+  .update { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; }
+  .update .btn { padding: 8px 12px; font-size: 14px; }
+  .notes h3 { font-size: 17px; margin: 6px 0 2px; }
+  .notes ul { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
   #toast { position: fixed; left: 50%; bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 14px); transform: translateX(-50%) translateY(20px); opacity: 0; transition: .2s; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 12px; font-size: 14px; z-index: 50; pointer-events: none; max-width: calc(100vw - 32px); }
   #toast.show { opacity: 1; transform: translateX(-50%); }
   .spin { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
@@ -197,6 +214,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
   </header>
+  <div id="update" class="update" hidden>
+    <div style="flex:1;min-width:0"><b>Update verfügbar</b><div class="small muted" id="update-v"></div></div>
+    <button class="btn" id="update-notes">Was ist neu</button>
+    <button class="btn primary" id="update-go">Aktualisieren</button>
+  </div>
   <main id="view"></main>
 </div>
 
@@ -209,6 +231,7 @@
 
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="ptr" aria-hidden="true"><span class="spin"></span> Aktualisieren …</div>
 
 <script src="config.js"></script>
 <script src="timetable.js"></script>

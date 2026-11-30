@@ -319,6 +319,8 @@ function render() {
   const badge = $("#badge-hue");
   badge.hidden = !open;
   badge.textContent = open;
+  // Rote Zahl am App-Symbol (iPhone ab iOS 16.4 in der installierten App, wenn Mitteilungen erlaubt sind)
+  if ("setAppBadge" in navigator) (open ? navigator.setAppBadge(open) : navigator.clearAppBadge()).catch(() => {});
   $("#view").innerHTML = ({ heute: viewToday, hue: viewHw, tests: viewTests, plan: viewTimetable })[tab]();
 }
 
@@ -326,12 +328,12 @@ function render() {
 function hwItem(h) {
   const n = diffDays(today(), h.due);
   const cls = h.done ? "" : n < 0 ? "late" : n <= 1 ? "soon" : "";
-  return `<div class="item ${h.done ? "done" : ""}">
+  return `<div class="swipe-wrap" data-swipe-hw="${h.id}"><div class="swipe-bg ${h.done ? "undo" : ""}">${h.done ? "↺ Wieder offen" : "✓ Erledigt"}</div><div class="item ${h.done ? "done" : ""}">
     <button class="tick" data-toggle-hw="${h.id}" aria-label="${h.done ? "Als offen markieren" : "Erledigt"}">${ICON_CHECK}</button>
     <div class="main" data-edit-hw="${h.id}">
       <div class="title">${esc(h.text) || "<span class='muted'>(ohne Text)</span>"}</div>
       <div class="meta">${subjTag(h.subject)}<span class="pill ${cls}">bis ${fmtRel(h.due)}</span></div>
-    </div></div>`;
+    </div></div></div>`;
 }
 function countBox(t) {
   const n = diffDays(today(), t.date);
@@ -658,6 +660,20 @@ function openSettings(focus) {
 
     <label class="f">Mitteilungen pausieren bis (z. B. Ferien)<input type="date" class="inp" id="s-pause" value="${esc(s.pauseUntil || "")}" style="max-width:200px"></label>
 
+    <h3 style="font-size:17px;margin-top:6px">iPhone-Extras: Widgets &amp; Kurzbefehle</h3>
+    <div class="small muted">Widgets für Home- und Sperrbildschirm mit „Keine HÜ“ und „HÜ eintragen“, dazu Siri und Action-Button. Läuft über die kostenlose App <b>Scriptable</b>.</div>
+    <details class="small"><summary style="cursor:pointer;font-weight:600">So richtest du es ein (2 Minuten)</summary>
+      <ol class="steps-ios" style="margin-top:8px">
+        <li><a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a> aus dem App Store laden (gratis).</li>
+        <li>Hier unten auf <b>Widget-Skript kopieren</b> tippen.</li>
+        <li>Scriptable öffnen → <b>+</b> oben rechts → einfügen → oben den Namen auf <b>Stundo</b> ändern → Fertig.</li>
+        <li><b>Widget:</b> Home-Bildschirm lange drücken → <b>+</b> → Scriptable → Größe wählen → Widget antippen → bei „Script“ <b>Stundo</b> wählen. Das mittlere Widget hat die Knöpfe „Keine HÜ“ und „+ HÜ eintragen“.</li>
+        <li><b>Sperrbildschirm:</b> Sperrbildschirm lange drücken → Anpassen → Widgets → Scriptable → Script <b>Stundo</b>.</li>
+        <li><b>Siri &amp; Action-Button:</b> Kurzbefehle-App → <b>+</b> → Aktion „Script ausführen“ (Scriptable) → Script <b>Stundo</b>, Parameter <b>none</b> → Name „Keine HÜ“. Genauso mit Parameter <b>add</b> und Name „HÜ eintragen“. Dann z. B. „Hey Siri, HÜ eintragen“, oder in Einstellungen → Action-Button → Kurzbefehl wählen. Ab iOS 18 kannst du den Kurzbefehl auch unten auf den Sperrbildschirm legen.</li>
+      </ol></details>
+    <div class="row"><button type="button" class="btn soft" id="s-widget">📋 Widget-Skript kopieren</button></div>
+    <div class="small muted">Im Skript steckt dein Sync-Code. Teile es nicht mit anderen.</div>
+
     <h3 style="font-size:17px;margin-top:6px">Stundenplan</h3>
     <div class="small muted">${hasTimetable() ? `${lessons().length} Stunden${records.timetable?.source?.type === "ical" ? ", aus Kalender-Link" : records.timetable?.source?.type === "image" ? ", aus Foto" : ""}${records.timetable?.updated ? ` · aktualisiert ${fmtShort(records.timetable.updated)}` : ""}` : "Noch kein Stundenplan verbunden."}</div>
     <div class="row"><button type="button" class="btn soft" id="s-tt">${hasTimetable() ? "Stundenplan ändern" : "Stundenplan verbinden"}</button></div>
@@ -676,11 +692,21 @@ function openSettings(focus) {
 
     <h3 style="font-size:17px;margin-top:6px">Daten</h3>
     <div class="row"><button type="button" class="btn" id="s-export">Sichern (JSON)</button><label class="btn" style="cursor:pointer">Wiederherstellen<input type="file" id="s-import" accept="application/json" hidden></label></div>
-    <div class="small muted">Ferien und freie Tage trägst du beim Stundenplan ein (Stundenplan ändern → Ferien).</div>`, (root) => {
+    <div class="small muted">Ferien und freie Tage trägst du beim Stundenplan ein (Stundenplan ändern → Ferien).</div>
+    <h3 style="font-size:17px;margin-top:6px">App-Version</h3>
+    <div class="row" style="align-items:center"><div class="small muted" style="flex:1">Stundo ${esc(appVersion || "")}${swReg?.waiting ? " · Update bereit" : ""}</div><button type="button" class="btn" id="s-notes">Was ist neu</button></div>
+    <div class="small muted" style="margin-top:8px"><a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div>`, (root) => {
     const saveCfg = () => put({ ...cfg(), id: "settings", type: "config",
       notifySchool: $("#s-school", root).checked, notifyTests: $("#s-tests", root).checked, notifyPlan: $("#s-plan", root).checked,
       testTime: $("#s-time", root).value || "17:00", pauseUntil: $("#s-pause", root).value || "" });
     $("#s-tt", root).addEventListener("click", () => openTimetableDialog());
+    $("#s-notes", root).addEventListener("click", () => showNotes(false));
+    $("#s-widget", root).addEventListener("click", (e) => busy(e.currentTarget, async () => {
+      if (!API) throw new Error("Server nicht erreichbar.");
+      const src = await fetch("../widget/stundo-scriptable.js", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("Skript nicht gefunden."); return r.text(); });
+      await navigator.clipboard.writeText(src.replace("__SYNC_CODE__", code).replace(/const API = "[^"]*"/, `const API = "${API}"`));
+      toast("Kopiert ✓ Jetzt in Scriptable einfügen");
+    }));
     ["#s-school", "#s-tests", "#s-plan", "#s-time", "#s-pause"].forEach((q) => $(q, root).addEventListener("change", saveCfg));
     const busy = async (btn, fn) => { btn.disabled = true; const t = btn.textContent; btn.innerHTML = `<span class="spin"></span>`; try { await fn(); } catch (e) { toast(e.message); } finally { btn.disabled = false; btn.textContent = t; } };
     $("#s-push-on", root)?.addEventListener("click", (e) => busy(e.currentTarget, async () => { await subscribePush(); toast("Mitteilungen sind an ✓"); openSettings(); }));
@@ -744,6 +770,56 @@ document.addEventListener("click", (e) => {
   else if (d.tt) openTimetableDialog(d.tt);
 });
 
+// ---------- iPhone-Gesten: HÜ wischen zum Abhaken, nach unten ziehen zum Aktualisieren ----------
+(() => {
+  let sw = null, swipedAt = 0;
+  document.addEventListener("touchstart", (e) => {
+    const wrap = e.target.closest("[data-swipe-hw]");
+    if (wrap && !e.target.closest(".tick")) sw = { wrap, item: wrap.querySelector(".item"), x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, lock: null };
+  }, { passive: true });
+  document.addEventListener("touchmove", (e) => {
+    if (!sw) return;
+    const dx = e.touches[0].clientX - sw.x, dy = e.touches[0].clientY - sw.y;
+    if (sw.lock === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) sw.lock = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    if (sw.lock !== "x") return;
+    sw.dx = Math.max(0, Math.min(dx, 160));
+    sw.wrap.classList.add("dragging");
+    sw.item.style.transform = `translateX(${sw.dx}px)`;
+  }, { passive: true });
+  document.addEventListener("touchend", () => {
+    if (!sw) return;
+    const { wrap, item, dx, lock } = sw;
+    sw = null;
+    wrap.classList.remove("dragging");
+    if (lock === "x" && dx > 8) swipedAt = Date.now();
+    if (lock === "x" && dx > 90) {
+      item.style.transform = "translateX(110%)";
+      const h = records[wrap.dataset.swipeHw];
+      setTimeout(() => { put({ ...h, done: !h.done, doneAt: !h.done ? Date.now() : null }); toast(h.done ? "Wieder offen" : "Erledigt ✓"); }, 180);
+    } else item.style.transform = "";
+  });
+  document.addEventListener("click", (e) => { if (Date.now() - swipedAt < 450 && e.target.closest("[data-swipe-hw]")) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+  let pull = null;
+  const ptr = $("#ptr");
+  document.addEventListener("touchstart", (e) => { if (window.scrollY <= 0 && !dlg.open && !e.target.closest("[data-swipe-hw]")) pull = { y: e.touches[0].clientY, dy: 0 }; }, { passive: true });
+  document.addEventListener("touchmove", (e) => {
+    if (!pull) return;
+    pull.dy = e.touches[0].clientY - pull.y;
+    ptr.classList.toggle("show", pull.dy > 70);
+  }, { passive: true });
+  document.addEventListener("touchend", async () => {
+    if (!pull) return;
+    const go = pull.dy > 70;
+    pull = null;
+    if (!go) { ptr.classList.remove("show"); return; }
+    await sync();
+    render();
+    ptr.classList.remove("show");
+    toast(syncState === "err" ? "Keine Verbindung, zeige gespeicherte Daten" : "Aktualisiert ✓");
+  });
+})();
+
 // ---------- Start ----------
 function handleUrl() {
   const p = new URLSearchParams(location.search);
@@ -780,8 +856,60 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setInterval(() => { if (document.visibilityState === "visible") { sync(); if (!dlg.open) render(); } }, 30000);
 window.addEventListener("storage", (e) => { if (e.key === K.records) { records = JSON.parse(e.newValue); render(); } });
 
+// ---------- Updates: nur auf Knopfdruck, mit „Was ist neu“ ----------
+let swReg = null, appVersion = "", updating = false;
+const askVersion = (worker) => new Promise((resolve) => {
+  if (!worker) return resolve("");
+  const ch = new MessageChannel();
+  ch.port1.onmessage = (e) => resolve(e.data?.version || "");
+  worker.postMessage({ type: "VERSION" }, [ch.port2]);
+  setTimeout(() => resolve(""), 1500);
+});
+const vNum = (v) => v.split(".").map(Number).reduce((a, n) => a * 1000 + (n || 0), 0);
+async function changelog() {
+  try { return await fetch("changelog.json", { cache: "no-store" }).then((r) => r.json()); } catch { return []; }
+}
+function notesHtml(list) {
+  return list.map((e) => `<h3>Version ${esc(e.version)}${e.title ? ` · ${esc(e.title)}` : ""}</h3><div class="small muted">${fmtShort(e.date)}</div><ul>${e.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`).join("");
+}
+async function showNotes(onlyNew) {
+  const all = await changelog();
+  const newV = swReg?.waiting ? await askVersion(swReg.waiting) : "";
+  const list = onlyNew && appVersion ? all.filter((e) => vNum(e.version) > vNum(appVersion)) : all;
+  openDialog(`<div class="head"><h2>${onlyNew ? "Was ist neu" : "Versionen"}</h2>${closeBtn}</div>
+    <div class="small muted" style="margin-top:-6px">Installiert: ${esc(appVersion || "?")}${newV ? ` · Neu: ${esc(newV)}` : ""}</div>
+    <div class="notes">${list.length ? notesHtml(list) : "<p class='muted'>Keine Einträge.</p>"}</div>
+    ${swReg?.waiting ? `<div class="row"><button type="button" class="btn" data-close>Später</button><button type="button" class="btn primary" id="notes-go">Jetzt aktualisieren</button></div>` : ""}`, (root) => {
+    $("#notes-go", root)?.addEventListener("click", applyUpdate);
+  });
+}
+function applyUpdate() {
+  if (!swReg?.waiting) return;
+  updating = true;
+  toast("Aktualisiere …");
+  swReg.waiting.postMessage({ type: "SKIP_WAITING" });
+}
+async function showUpdateBanner() {
+  if (!swReg?.waiting || !navigator.serviceWorker.controller) return;
+  const v = await askVersion(swReg.waiting);
+  $("#update-v").textContent = v ? `Version ${v} ist bereit. Deine Daten bleiben erhalten.` : "Eine neue Version ist bereit. Deine Daten bleiben erhalten.";
+  $("#update").hidden = false;
+}
+$("#update-go").addEventListener("click", applyUpdate);
+$("#update-notes").addEventListener("click", () => showNotes(true));
+
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch((e) => console.warn("SW", e));
+  navigator.serviceWorker.register("../sw.js", { scope: "../" }).then(async (reg) => {
+    swReg = reg;
+    appVersion = await askVersion(navigator.serviceWorker.controller);
+    showUpdateBanner();
+    reg.addEventListener("updatefound", () => {
+      const w = reg.installing;
+      w?.addEventListener("statechange", () => { if (w.state === "installed") showUpdateBanner(); });
+    });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+  }).catch((e) => console.warn("SW", e));
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (updating) location.reload(); });
   navigator.serviceWorker.addEventListener("message", (e) => {
     if (e.data?.type === "synced") sync();
     if (e.data?.type === "open") { history.replaceState(null, "", e.data.url); handleUrl(); }

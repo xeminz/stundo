@@ -1,29 +1,52 @@
-// Service Worker: Offline-Start, Push-Mitteilungen und Klicks darauf.
+// Service Worker: Offline-Start, Updates nur auf Knopfdruck, Push-Mitteilungen und Klicks darauf.
+//
+// Neue Version veröffentlichen: VERSION hier erhöhen und einen Eintrag oben in app/changelog.json ergänzen.
+// Die App lädt die neue Version dann im Hintergrund und zeigt einen Update-Knopf mit „Was ist neu“.
+// Erst wenn man darauf tippt, wird gewechselt. Vorher läuft die bisherige Version unverändert weiter.
+const VERSION = "1.1.0";
 importScripts("app/config.js"); // setzt self.SP_CONFIG
-const CACHE = "stundo-v3";
-const SHELL = ["./", "./app/", "./app/app.js", "./app/timetable.js", "./app/config.js", "./manifest.webmanifest", "./fonts/fonts.css",
+const CACHE = `stundo-${VERSION}`;
+const SHELL = ["./app/", "./app/app.js", "./app/timetable.js", "./app/config.js", "./manifest.webmanifest", "./fonts/fonts.css",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/favicon-32.png", "./icons/badge-96.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Kein skipWaiting: die neue Version wartet, bis der Nutzer auf „Aktualisieren“ tippt.
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-// Eigene Dateien: erst Netz (damit Updates ankommen), sonst Cache.
+self.addEventListener("message", (e) => {
+  if (e.data?.type === "SKIP_WAITING") self.skipWaiting();
+  if (e.data?.type === "VERSION") e.ports[0]?.postMessage({ version: VERSION });
+});
+
+// Die App selbst (app/, Schriften, Symbole) kommt aus dem Cache der installierten Version, damit sich nichts
+// ungefragt ändert. Website, rechtliche Seiten, Widget-Skript und changelog.json kommen immer frisch aus dem Netz.
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return res; })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }))
-  );
+  const scope = new URL(self.registration.scope).pathname;
+  const rel = url.pathname.slice(scope.length);
+  const pinned = (rel.startsWith("app/") && rel !== "app/changelog.json") || rel.startsWith("fonts/") || rel.startsWith("icons/") || rel === "manifest.webmanifest";
+  if (pinned) {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const hit = await cache.match(e.request, { ignoreSearch: true });
+      if (hit) return hit;
+      const res = await fetch(e.request);
+      if (res.ok) cache.put(e.request, res.clone());
+      return res;
+    })());
+  } else {
+    e.respondWith(fetch(e.request).catch(() => caches.match(e.request, { ignoreSearch: true })));
+  }
 });
 
 self.addEventListener("push", (e) => {
   let m = {};
   try { m = e.data.json(); } catch { m = { title: "Stundo", body: e.data?.text() || "" }; }
+  if (typeof m.badge === "number" && self.navigator.setAppBadge) (m.badge ? self.navigator.setAppBadge(m.badge) : self.navigator.clearAppBadge()).catch(() => {});
   e.waitUntil(self.registration.showNotification(m.title || "Stundo", {
     body: m.body || "",
     tag: m.tag,

@@ -85,3 +85,27 @@ test("Pause und gelöschter Stundenplan: keine HÜ-Frage", () => {
   r.timetable.del = true;
   assert.equal(dueMessages(r, { date: "2026-11-30", dow: 1, minutes: 16 * 60 }).length, 0);
 });
+
+test("Widget-Kurzfassung und schnelle Aktionen", async () => {
+  const { summary, quickAction } = await import("../src/quick.js");
+  const r = base();
+  r.timetable.lessons.push({ d: 4, s: "08:00", e: "09:40", f: "AM" });
+  const now = { date: "2026-11-30", dow: 1, minutes: 16 * 60 };
+  let s = summary(r, now);
+  assert.equal(s.school.end, "15:35");
+  assert.equal(s.school.over, true);
+  assert.equal(s.answered, null);
+  const a = quickAction(r, now, { action: "hw", subject: "AM", text: "S. 88" });
+  const hw = Object.values(a.records).find((x) => x.type === "hw");
+  assert.equal(hw.due, "2026-12-03"); // nächste AM-Stunde am Donnerstag
+  Object.assign(r, a.records);
+  s = summary(r, now);
+  assert.equal(s.answered, "entered");
+  assert.equal(s.hw.length, 1);
+  assert.equal(s.hw[0].days, 3);
+  const n = quickAction(r, now, { action: "none" });
+  assert.equal(n.records["day:2026-11-30"].status, "none");
+  const d = quickAction(r, now, { action: "done", id: hw.id });
+  assert.equal(d.records[hw.id].done, true);
+  assert.throws(() => quickAction(r, now, { action: "hw", subject: "" }));
+});

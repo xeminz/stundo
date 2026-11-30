@@ -3,6 +3,7 @@
 // - schickt alle 5 Minuten fällige Mitteilungen (Cron)
 import { sendPush } from "./webpush.js";
 import { dueMessages, viennaNow } from "./reminders.js";
+import { summary, quickAction } from "./quick.js";
 
 const CODE = /^[A-Z2-7]{20}$/;
 const MAX_BYTES = 512 * 1024;
@@ -72,7 +73,7 @@ export async function runReminders(env, date = new Date()) {
         const sentKey = `sent:${code}:${msg.key}`;
         if (await env.SP.get(sentKey)) continue;
         await env.SP.put(sentKey, "1", { expirationTtl: 3 * 86400 });
-        const r = await sendToAll(env, code, msg);
+        const r = await sendToAll(env, code, { ...msg, badge: summary(records, now).hwSoon });
         log.push({ code: code.slice(0, 4) + "…", key: msg.key, ...r });
       }
     }
@@ -130,8 +131,22 @@ export default {
         if (!text.includes("BEGIN:VCALENDAR")) return json({ error: "Unter dem Link ist kein Kalender (iCal)." }, h, 422);
         return json({ text }, h);
       }
+      case "/api/widget": {
+        // Kurzfassung für das iPhone-Widget (Scriptable)
+        return json(summary(await loadRecords(env, code), viennaNow()), h);
+      }
+      case "/api/quick": {
+        // Schnelle Aktionen ohne App: "Keine HÜ", "HÜ eintragen", "HÜ erledigt" (Widget, Kurzbefehle, Siri)
+        const stored = await loadRecords(env, code);
+        let result;
+        try { result = quickAction(stored, viennaNow(), body); } catch (e) { return json({ error: e.message }, h, 400); }
+        mergeRecords(stored, result.records);
+        await env.SP.put(`data:${code}`, JSON.stringify(stored));
+        return json({ ok: true, message: result.message, summary: summary(stored, viennaNow()) }, h);
+      }
       case "/api/test-push": {
         const r = await sendToAll(env, code, {
+          badge: summary(await loadRecords(env, code), viennaNow()).hwSoon,
           tag: "hue", title: "Schule aus! 🎒 (Test)", body: "Hast du heute eine HÜ bekommen?", url: "./app/?a=hue",
           date: viennaNow().date, test: true,
           actions: [{ action: "none", title: "Keine HÜ" }, { action: "add", title: "HÜ eintragen" }],

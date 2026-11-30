@@ -10,41 +10,57 @@
 <link rel="stylesheet" href="../legal.css">
 </head>
 <body>
-<nav>
+<div class="nav"><div class="bar">
   <a class="logo" href="../"><img src="../icons/icon-192.png" alt="">Stundo</a>
-  <a href="https://xeminz.github.io/clipcards/impressum/">Impressum</a>
-</nav>
+  <a href="../impressum/">Impressum</a>
+  <a href="../datenschutz/" aria-current="page">Datenschutz</a>
+  <a class="pill" href="../app/">App öffnen</a>
+</div></div>
+
 <main>
+  <div class="kicker">Rechtliches</div>
   <h1>Datenschutzerklärung</h1>
   <p class="muted">Stand: November 2026</p>
 
   <div class="box">
-    <p><b>Kurz gesagt:</b> Stundo hat keine Konten, keine Cookies, keine Werbung und kein Tracking. Deine HÜs und Tests liegen in deinem Browser und, damit Laptop und Handy dasselbe sehen, verschlüsselt übertragen auf einem kleinen Server bei Cloudflare. Dort sind sie nur über deinen geheimen Sync-Code erreichbar.</p>
+    <p><b>Kurz gesagt:</b> Stundo hat keine Konten, keine Cookies, keine Werbung und kein Tracking. Deine HÜs und Tests liegen in deinem Browser und, damit Laptop und Handy dasselbe sehen, auf einem kleinen Server bei Cloudflare. Dort sind sie nur über deinen geheimen Sync-Code erreichbar. Alle Verbindungen sind verschlüsselt (HTTPS).</p>
   </div>
 
   <h2>1. Verantwortlicher</h2>
-  <p>Siehe <a href="https://xeminz.github.io/clipcards/impressum/">Impressum</a>.</p>
+  <p>Emin Cviko, Österreich. Kontakt: <a href="mailto:emin.cviko.7@gmail.com">emin.cviko.7@gmail.com</a>. Weitere Angaben im <a href="../impressum/">Impressum</a>.</p>
 
   <h2>2. Hosting der Website (GitHub Pages)</h2>
-  <p>Die Website wird von GitHub Inc. bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse. Siehe <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+  <p>Die Website wird von GitHub Inc. bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern. Siehe <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 
-  <h2>3. Sync und Mitteilungen (Cloudflare)</h2>
+  <h2>3. Speicher auf deinem Gerät</h2>
+  <p>Deine Einträge, dein Sync-Code und (falls eingetragen) dein Gemini-Schlüssel werden im Speicher deines Browsers abgelegt (localStorage). Das ist kein Cookie und wird nicht für Tracking verwendet. Löschst du die Website-Daten im Browser, ist alles auf diesem Gerät weg.</p>
+
+  <h2>4. Sync und Mitteilungen (Cloudflare)</h2>
   <p>Damit deine Geräte dieselben Daten sehen und du Mitteilungen bekommst, speichert ein Server bei Cloudflare Inc.:</p>
   <ul>
-    <li>deine Einträge (Fächer, HÜs, Tests, Stoff, Lernplan, Stundenplan, Einstellungen), abgelegt unter deinem zufälligen Sync-Code,</li>
-    <li>die Push-Adresse deiner Geräte (vom Browser bzw. von Apple, Google oder Microsoft vergeben).</li>
+    <li>deine Einträge (Fächer, HÜs, Tests, Stoff, Lernplan, Stundenplan, Ferien, Einstellungen), abgelegt unter deinem zufälligen Sync-Code,</li>
+    <li>die Push-Adresse deiner Geräte (vom Browser bzw. von Apple, Google oder Microsoft vergeben) und die Gerätart (z. B. „iPhone“).</li>
   </ul>
-  <p>Es werden keine Namen, E-Mail-Adressen oder Passwörter gespeichert. Gelöschte Einträge werden nach 60 Tagen endgültig entfernt. Wenn du Mitteilungen ausschaltest, wird die Push-Adresse gelöscht. Siehe <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
-  <p>Mitteilungen werden über den Push-Dienst deines Geräts zugestellt (z. B. Apple). Der Inhalt ist dabei Ende-zu-Ende-verschlüsselt.</p>
-
-  <h2>4. KI-Lernplan und Stundenplan-Foto (Google Gemini)</h2>
-  <p>Wenn du einen Lernplan erstellst, schickt dein Browser das Fach, das Datum, den Stoff und deine Termine direkt an Google Gemini. Wenn du deinen Stundenplan per Foto oder Screenshot verbindest, geht das Bild ebenfalls direkt an Google Gemini, damit die Stunden ausgelesen werden können. Dafür nutzt du deinen eigenen API-Key, der nur auf deinem Gerät gespeichert ist. Siehe <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
+  <p>Es werden keine Namen, E-Mail-Adressen oder Passwörter gespeichert. Gelöschte Einträge werden nach 60 Tagen endgültig entfernt. Wenn du Mitteilungen ausschaltest, wird die Push-Adresse gelöscht. Mitteilungen werden über den Push-Dienst deines Geräts zugestellt (z. B. Apple), der Inhalt ist dabei Ende-zu-Ende-verschlüsselt. Siehe <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
 
   <h2>5. Stundenplan per Kalender-Link</h2>
-  <p>Wenn du einen Kalender-Link (z. B. aus WebUntis) einfügst, lädt der Stundo-Server bei Cloudflare den Kalender einmal herunter und gibt ihn an deine App weiter, weil Browser fremde Kalender nicht direkt laden dürfen. Der Kalender selbst wird dabei nicht gespeichert. Der Link wird mit deinem Stundenplan gespeichert, damit du ihn später neu laden kannst. Er bleibt unter deinem Sync-Code und ist nur für deine Geräte sichtbar.</p>
+  <p>Wenn du einen Kalender-Link (z. B. aus WebUntis) einfügst, lädt der Stundo-Server den Kalender einmal herunter und gibt ihn an deine App weiter, weil Browser fremde Kalender nicht direkt laden dürfen. Der Kalender selbst wird dabei nicht gespeichert. Der Link wird mit deinem Stundenplan gespeichert, damit du ihn später neu laden kannst.</p>
 
-  <h2>6. Deine Rechte</h2>
-  <p>Du kannst deine Daten jederzeit in der App sichern (⚙️ → Sichern) und Einträge löschen. Für Auskunft oder vollständige Löschung am Server melde dich über die Kontaktdaten im Impressum und nenne deinen Sync-Code.</p>
+  <h2>6. KI-Lernplan und Stundenplan-Foto (Google Gemini)</h2>
+  <p>Wenn du einen Lernplan erstellst, schickt dein Browser Fach, Datum, Stoff und deine Termine direkt an Google Gemini. Wenn du deinen Stundenplan per Foto oder Screenshot verbindest, geht das Bild ebenfalls direkt an Google Gemini. Dafür nutzt du deinen eigenen Schlüssel, der nur auf deinem Gerät liegt. Siehe <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
+
+  <h2>7. iPhone-Widgets (Scriptable)</h2>
+  <p>Wenn du die Widgets nutzt, fragt die App „Scriptable“ auf deinem iPhone mit deinem Sync-Code eine Kurzfassung deiner Einträge vom Stundo-Server ab und speichert sie für den Offline-Fall auf deinem Gerät. Scriptable selbst bekommt von Stundo keine Daten.</p>
+
+  <h2>8. Deine Rechte</h2>
+  <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Deine Daten kannst du jederzeit in der App sichern (⚙️ → Sichern) und Einträge löschen. Für eine vollständige Löschung am Server schreib mir an die oben genannte Adresse und nenne deinen Sync-Code. Beschweren kannst du dich bei der österreichischen <a href="https://www.dsb.gv.at/">Datenschutzbehörde</a>.</p>
 </main>
+
+<footer>
+  <span>© 2026 Stundo</span>
+  <a href="../">Startseite</a>
+  <a href="../app/">App</a>
+  <a href="../impressum/">Impressum</a>
+</footer>
 </body>
 </html>

@@ -39,6 +39,16 @@ node dev-server.mjs        # in einem zweiten Fenster → http://localhost:5174/
 cd worker && npm test      # Tests für Verschlüsselung, Erinnerungen, Sync
 ```
 
+## Neue Version veröffentlichen
+
+1. In `sw.js` die `VERSION` erhöhen (z. B. 1.1.0 → 1.2.0).
+2. Oben in `app/changelog.json` einen Eintrag mit Version, Datum und den Neuerungen ergänzen.
+3. Hochladen. Die App lädt das Update im Hintergrund und zeigt einen Knopf „Aktualisieren“ mit „Was ist neu“. Ohne Tipp darauf ändert sich nichts.
+
+## iPhone-Widgets
+
+`widget/stundo-scriptable.js` ist ein Skript für die Gratis-App Scriptable. In Stundo unter ⚙️ → iPhone-Extras wird es mit dem eigenen Sync-Code kopiert. Es nutzt die Server-Endpunkte `/api/widget` (Kurzfassung) und `/api/quick` („Keine HÜ“, „HÜ eintragen“, „erledigt“).
+
 ## Veröffentlichen
 
 1. **Server (Cloudflare, kostenlos):**
