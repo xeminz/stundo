@@ -3,7 +3,7 @@
 // Neue Version veröffentlichen: VERSION hier erhöhen und einen Eintrag oben in app/changelog.json ergänzen.
 // Die App lädt die neue Version dann im Hintergrund und zeigt einen Update-Knopf mit „Was ist neu“.
 // Erst wenn man darauf tippt, wird gewechselt. Vorher läuft die bisherige Version unverändert weiter.
-const VERSION = "1.1.2";
+const VERSION = "1.1.3";
 importScripts("app/config.js"); // setzt self.SP_CONFIG
 const CACHE = `stundo-${VERSION}`;
 const SHELL = ["./app/", "./app/app.js", "./app/timetable.js", "./app/config.js", "./manifest.webmanifest", "./fonts/fonts.css",
@@ -14,7 +14,9 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  // Nur eigene alte Caches löschen: Andere Apps auf xeminz.github.io (z. B. ClipCards) teilen sich
+  // denselben Browser-Speicher, deren Offline-Daten dürfen nicht angerührt werden.
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("stundo-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("message", (e) => {
   if (e.data?.type === "SKIP_WAITING") self.skipWaiting();
