@@ -348,7 +348,7 @@ function testItem(t) {
     ${past ? `<div class="count"><b style="font-size:18px">✓</b><span>vorbei</span></div>` : countBox(t)}
     <div>
       <div class="title" style="font-weight:600">${subjTag(t.subject)} ${esc(t.kind || "Test")}${t.title ? ` · ${esc(t.title)}` : ""}</div>
-      <div class="meta small muted" style="margin-top:3px">${fmtShort(t.date)}${t.time ? `, ${t.time}` : ""} · ${t.stoff?.trim() ? "Stoff eingetragen" : `<span style="color:var(--warn);font-weight:600">Stoff fehlt</span>`}</div>
+      <div class="meta small muted" style="margin-top:3px">${fmtShort(t.date)}${t.time ? `, ${esc(t.time)}` : ""} · ${t.stoff?.trim() ? "Stoff eingetragen" : `<span style="color:var(--warn);font-weight:600">Stoff fehlt</span>`}</div>
       ${total ? `<div class="progress"><i style="width:${Math.round((done / total) * 100)}%"></i></div><div class="small muted">Lernplan: ${done}/${total}</div>` : ""}
     </div></div>`;
 }
@@ -360,15 +360,15 @@ function viewToday() {
   const answered = day && !day.del;
   const enteredToday = all("hw").filter((h) => h.created === t);
   let check = "";
-  if (end || enteredToday.length || answered) {
+  if (end || enteredToday.length || (answered && day.status === "none")) {
     if (answered && day.status === "none" && !enteredToday.length) {
       check = `<div class="card check done"><div class="row" style="align-items:center"><div style="flex:1"><b>✓ Heute keine HÜ</b><div class="small muted">Gemerkt. Schönen Nachmittag!</div></div><button class="btn" data-undo-day>Doch HÜ</button></div></div>`;
     } else if (enteredToday.length) {
       check = `<div class="card check done"><div class="row" style="align-items:center"><div style="flex:1"><b>✓ ${enteredToday.length} HÜ${enteredToday.length > 1 ? "s" : ""} heute eingetragen</b></div><button class="btn soft" data-add-hw>+ Noch eine</button></div></div>`;
     } else {
-      const after = nowMin() >= toMin(end);
+      const after = !end || nowMin() >= toMin(end);
       check = `<div class="card check"><h2>${after ? "Schule aus! 🎒" : "HÜ-Check"}</h2>
-        <p>${after ? "Hast du heute eine HÜ bekommen?" : `Um ${end} frage ich dich, ob du HÜ bekommen hast. Du kannst auch jetzt schon eintragen.`}</p>
+        <p>${after ? "Hast du heute eine HÜ bekommen?" : `Um ${esc(end)} frage ich dich, ob du HÜ bekommen hast. Du kannst auch jetzt schon eintragen.`}</p>
         <div class="row"><button class="btn big ok" data-no-hw>Keine HÜ</button><button class="btn big primary" data-add-hw>HÜ eintragen</button></div></div>`;
     }
   }
@@ -377,7 +377,7 @@ function viewToday() {
   for (const test of all("test")) for (const [i, p] of (test.plan || []).entries()) if (p.date === t && test.date > t) learn.push({ test, p, i });
   const learnHtml = learn.length ? `<div class="section-head"><h2>Heute lernen</h2></div><div class="list">${learn.map(({ test, p, i }) => `
     <div class="item ${p.done ? "done" : ""}"><button class="tick" data-toggle-plan="${test.id}:${i}">${ICON_CHECK}</button>
-    <div class="main" data-edit-test="${test.id}"><div class="title">${esc(p.task)}</div><div class="meta">${subjTag(test.subject)}<span class="pill soon">${test.kind} ${fmtRel(test.date)}</span></div></div></div>`).join("")}</div>` : "";
+    <div class="main" data-edit-test="${test.id}"><div class="title">${esc(p.task)}</div><div class="meta">${subjTag(test.subject)}<span class="pill soon">${esc(test.kind)} ${fmtRel(test.date)}</span></div></div></div>`).join("")}</div>` : "";
 
   const due = all("hw").filter((h) => !h.done && h.due <= addDays(t, 2)).sort((a, b) => a.due.localeCompare(b.due));
   const dueHtml = `<div class="section-head"><h2>Bald fällig</h2><button class="btn soft" data-add-hw>+ HÜ</button></div>
@@ -414,10 +414,10 @@ function lessonList(s) {
     const now = isToday && m >= toMin(x.s) && m < toMin(x.e);
     const test = tests.find((t) => t.subject === x.f);
     const hw = hws.filter((h) => h.subject === x.f);
-    return `<div class="lesson ${now ? "now" : ""}"><div class="t">${x.s}<br>${x.e}</div>
+    return `<div class="lesson ${now ? "now" : ""}"><div class="t">${esc(x.s)}<br>${esc(x.e)}</div>
       <div><div class="n">${subjTag(x.f)} ${subjName(x.f) !== x.f ? esc(subjName(x.f)) : ""}</div>
       ${[x.r, x.t].filter(Boolean).length ? `<div class="small muted">${[x.r, x.t].filter(Boolean).map(esc).join(" · ")}</div>` : ""}
-      ${test ? `<div class="flag">📝 ${esc(test.kind)}${test.time ? ` um ${test.time}` : ""}</div>` : ""}
+      ${test ? `<div class="flag">📝 ${esc(test.kind)}${test.time ? ` um ${esc(test.time)}` : ""}</div>` : ""}
       ${hw.length ? `<div class="flag" style="color:var(--warn)">✏️ HÜ fällig: ${hw.map((h) => esc(h.text)).join("; ")}</div>` : ""}
       </div></div>`;
   }).join("");
@@ -477,10 +477,10 @@ function viewTimetable() {
     const h = holiday(d);
     return `<div class="col"><h3 style="${d === t ? "color:var(--accent)" : ""}">${WD_LONG[dow(d)]} ${parse(d).getDate()}.${parse(d).getMonth() + 1}.</h3>
       ${h ? `<div class="note">🌴 ${esc(h[2])}</div>` : ""}
-      ${l.map((x) => `<div class="cell subj-cell" style="--h:${hue(x.f)}"><b>${esc(x.f)}${tests.some((q) => q.subject === x.f) ? " 📝" : ""}</b>${x.s}–${x.e} · ${esc(x.r)}</div>`).join("")}
-      ${l.length ? `<div class="small muted">Schluss ${schoolEnd(d)}</div>` : ""}</div>`;
+      ${l.map((x) => `<div class="cell subj-cell" style="--h:${hue(x.f)}"><b>${esc(x.f)}${tests.some((q) => q.subject === x.f) ? " 📝" : ""}</b>${esc(x.s)}–${esc(x.e)}${x.r ? ` · ${esc(x.r)}` : ""}</div>`).join("")}
+      ${l.length ? `<div class="small muted">Schluss ${esc(schoolEnd(d))}</div>` : ""}</div>`;
   }).join("")}</div>`;
-  const dayview = `<div class="dayview card" style="padding:6px 16px">${lessonList(planDay)}${lessonsOn(planDay).length ? `<div class="small muted" style="padding:8px 0">Schulschluss ${schoolEnd(planDay)}</div>` : ""}</div>`;
+  const dayview = `<div class="dayview card" style="padding:6px 16px">${lessonList(planDay)}${lessonsOn(planDay).length ? `<div class="small muted" style="padding:8px 0">Schulschluss ${esc(schoolEnd(planDay))}</div>` : ""}</div>`;
   const src = records.timetable?.source;
   return nav + pick + week + dayview + `<div class="row tools" style="margin-top:4px"><button class="btn" data-tt="edit">Bearbeiten</button>${src?.type === "ical" ? `<button class="btn" data-tt="refresh">Neu laden</button>` : ""}<button class="btn" data-tt="start">Andere Quelle</button></div>
     <p class="small muted">Vertretungen und Ausfälle siehst du weiterhin in deinem Schulsystem. Wenn sich der Stundenplan ändert (z. B. neues Semester), lade ihn hier neu.</p>`;
@@ -562,7 +562,7 @@ function markNoHw() {
 // ---------- Dialog: Test ----------
 function openTestDialog(id, { focusStoff = false } = {}) {
   const x = id ? structuredClone(records[id]) : { id: `test-${uid()}`, type: "test", subject: "", kind: "Test", date: addDays(today(), 7), time: "", title: "", stoff: "", plan: [] };
-  const isNew = !id;
+  let isNew = !id;
   const kinds = ["Test", "Schularbeit", "Mündlich", "Abgabe"];
   const planHtml = () => (x.plan || []).length ? `<div class="plan">${x.plan.map((p, i) => `
       <div class="item ${p.done ? "done" : ""}"><button type="button" class="tick" data-plan-tick="${i}">${ICON_CHECK}</button>
@@ -570,7 +570,7 @@ function openTestDialog(id, { focusStoff = false } = {}) {
 
   openDialog(`
     <div class="head"><h2>${isNew ? "Test eintragen" : `${esc(x.subject)} ${esc(x.kind)}`}</h2>${closeBtn}</div>
-    ${!isNew ? `<div class="muted small" style="margin-top:-6px">${fmtShort(x.date)}${x.time ? `, ${x.time}` : ""} · noch ${Math.max(0, diffDays(today(), x.date))} Tage</div>` : ""}
+    ${!isNew ? `<div class="muted small" style="margin-top:-6px">${fmtShort(x.date)}${x.time ? `, ${esc(x.time)}` : ""} · noch ${Math.max(0, diffDays(today(), x.date))} Tage</div>` : ""}
     <details ${isNew ? "open" : ""}><summary class="small muted" style="cursor:pointer;font-weight:600">Details ${isNew ? "" : "ändern"}</summary>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
         <div class="row">
@@ -618,6 +618,7 @@ function openTestDialog(id, { focusStoff = false } = {}) {
       try {
         x.plan = await makePlan(x);
         put(structuredClone(x));
+        isNew = false; // ab jetzt gespeichert, Häkchen im Plan werden sofort übernommen
         $("#t-plan-list", root).innerHTML = planHtml();
         btn.textContent = "Lernplan neu erstellen";
         toast("Lernplan fertig ✓");
@@ -746,7 +747,7 @@ document.addEventListener("click", (e) => {
 // ---------- Start ----------
 function handleUrl() {
   const p = new URLSearchParams(location.search);
-  if (!p.size) return;
+  if (![...p.keys()].length) return;
   const a = p.get("a"), id = p.get("id"), t = p.get("tab");
   history.replaceState(null, "", location.pathname);
   if (t && TITLES[t]) setTab(t);
@@ -755,9 +756,26 @@ function handleUrl() {
   else if ((a === "stoff" || a === "test") && records[id]) { setTab("tests"); openTestDialog(id, { focusStoff: a === "stoff" }); }
 }
 
+async function refreshPush() {
+  if (!API || !pushSupported || !localStorage.getItem(K.push) || Notification.permission !== "granted") return;
+  const last = Number(localStorage.getItem("sp.pushRefreshed") || 0);
+  if (Date.now() - last < 12 * 3600 * 1000) return;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      const { key } = await fetch(`${API}/api/vapid`).then((r) => r.json());
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(key) });
+    }
+    const res = await fetch(`${API}/api/subscribe`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, sub: sub.toJSON(), device: deviceName() }) });
+    if (res.ok) localStorage.setItem("sp.pushRefreshed", String(Date.now()));
+  } catch (e) { console.warn("Push auffrischen", e); }
+}
+
 render();
 handleUrl();
 if (API) sync();
+refreshPush();
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { render(); sync(); } });
 setInterval(() => { if (document.visibilityState === "visible") { sync(); if (!dlg.open) render(); } }, 30000);
 window.addEventListener("storage", (e) => { if (e.key === K.records) { records = JSON.parse(e.newValue); render(); } });

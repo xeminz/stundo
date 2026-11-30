@@ -1,6 +1,6 @@
 // Service Worker: Offline-Start, Push-Mitteilungen und Klicks darauf.
 importScripts("app/config.js"); // setzt self.SP_CONFIG
-const CACHE = "stundo-v2";
+const CACHE = "stundo-v3";
 const SHELL = ["./", "./app/", "./app/app.js", "./app/timetable.js", "./app/config.js", "./manifest.webmanifest", "./fonts/fonts.css",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/favicon-32.png", "./icons/badge-96.png"];
 
