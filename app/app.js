@@ -849,9 +849,20 @@ async function refreshPush() {
   } catch (e) { console.warn("Push auffrischen", e); }
 }
 
+// Vom iPhone-Widget geöffnet (#c=SYNCCODE): gleich mit diesem Code verbinden, ohne Eintippen
+async function takeCodeFromLink() {
+  const m = location.hash.match(/^#c=([A-Za-z2-7]{20})$/);
+  if (!m) return false;
+  history.replaceState(null, "", location.pathname + location.search);
+  if (m[1].toUpperCase() === code || !API) return false;
+  try { await joinCode(m[1]); render(); toast("Mit deinem Widget verbunden ✓"); } catch (e) { console.warn("Code aus Link", e); }
+  return true;
+}
+
 render();
+const fromLink = takeCodeFromLink();
 handleUrl();
-if (API) sync();
+fromLink.then((joined) => { if (API && !joined) sync(); });
 refreshPush();
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { render(); sync(); } });
 setInterval(() => { if (document.visibilityState === "visible") { sync(); if (!dlg.open) render(); } }, 30000);

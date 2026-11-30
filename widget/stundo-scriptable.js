@@ -67,6 +67,8 @@ async function load() {
   }
 }
 const runUrl = (action) => `scriptable:///run/${encodeURIComponent(Script.name())}?action=${action}`;
+// Antippen öffnet Stundo (in Safari), der Sync-Code steht nur im #-Teil und geht nicht an den Server
+const appUrl = (q = "") => `${APP}${q}#c=${CODE}`;
 
 // ---------- Nach Schulschluss fragen: Mitteilung mit „Nein“ / „Ja, eintragen“ ----------
 const ASK_ID = "stundo-hue";
@@ -96,7 +98,7 @@ async function planAsk(d) {
     + (due.length ? `\nMorgen fällig: ${[...new Set(due)].join(", ")}` : "")
     + "\nGedrückt halten für Ja / Nein";
   n.sound = "default";
-  n.openURL = runUrl("menu");
+  n.openURL = appUrl("?a=hue");
   n.addAction("👍 Nein, keine HÜ", runUrl("none"));
   n.addAction("✏️ Ja, eintragen", runUrl("add"));
   if (when.getTime() > Date.now()) n.setTriggerDate(when);
@@ -176,9 +178,10 @@ function small(w, d) {
     q.font = Font.boldSystemFont(15);
     q.textColor = C.ink;
     w.addSpacer();
-    w.url = runUrl("menu");
-    const r = w.addStack(); r.spacing = 6;
-    button(r, "Nein", "none", false); button(r, "+ HÜ", "add", true);
+    w.url = appUrl("?a=hue");
+    const h = w.addText("Tippen: Ja · Nein");
+    h.font = Font.systemFont(12);
+    h.textColor = C.muted;
     return;
   }
   const big = w.addText(String(d.hwSoon));
@@ -195,10 +198,11 @@ function small(w, d) {
     s.textColor = t.days <= 7 ? C.warn : C.ink;
     s.lineLimit = 2;
   }
-  w.url = runUrl("add");
+  w.url = appUrl();
 }
 
 function medium(w, d, large) {
+  w.url = appUrl(askNow(d) ? "?a=hue" : ""); // Knöpfe im Widget tragen weiter direkt ein
   header(w, d);
   w.addSpacer(large ? 10 : 6);
   if (askNow(d)) {
@@ -256,7 +260,7 @@ function accessory(w, d, family) {
     if (d.hw[0] && !askNow(d)) { const b = w.addText(`${d.hw[0].subject}: ${d.hw[0].text || "HÜ"}`); b.font = Font.systemFont(12); b.lineLimit = 1; }
     if (t0) { const c = w.addText(`${t0.subject} ${t0.kind} ${t0.days === 0 ? "heute" : t0.days === 1 ? "morgen" : `in ${t0.days} Tagen`}`); c.font = Font.systemFont(12); c.lineLimit = 1; }
   }
-  w.url = runUrl(askNow(d) ? "menu" : "add");
+  w.url = appUrl(askNow(d) ? "?a=hue" : "");
 }
 
 async function buildWidget() {
@@ -286,7 +290,7 @@ async function say(msg) {
   const n = new Notification();
   n.title = "Stundo";
   n.body = msg;
-  n.openURL = APP;
+  n.openURL = appUrl();
   await n.schedule();
 }
 
