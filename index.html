@@ -182,6 +182,9 @@
     .pill { padding: 0 14px; }
   }
 </style>
+<link rel="stylesheet" href="motion.css">
+<script>document.documentElement.classList.add("motion");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("m-ok"))d.classList.remove("motion")},3000)</script>
+<script src="motion.js" defer></script>
 </head>
 <body>
 
@@ -223,7 +226,7 @@
         <div class="entry"><i class="box"></i><span>Integrale S. 88, Nr. 4–7</span><span class="tag w">morgen</span></div>
         <div class="entry"><i class="box"></i><span>Essay „My hometown“</span><span class="tag">Fr</span></div>
         <div class="entry"><i class="box"></i><span>Programm Übung 3 abgeben</span><span class="tag">Do</span></div>
-        <div class="test"><b>2</b><span>Tage bis zum Mathe-Test</span></div>
+        <div class="test"><b data-count-from="9" data-count-delay="1500">2</b><span>Tage bis zum Mathe-Test</span></div>
       </div>
       <div class="notif">
         <img src="icons/icon-192.png" alt="">
@@ -233,10 +236,17 @@
           <p>Hast du heute eine Hausübung bekommen?</p>
         </div>
       </div>
-      <div class="stamp"><small>Schularbeit</small><b>17</b> <span>Tage · Lernplan 3/9</span></div>
+      <div class="stamp"><small>Schularbeit</small><b data-count-from="30" data-count-delay="1200">17</b> <span>Tage · Lernplan 3/9</span></div>
     </div>
   </header>
 </div>
+
+<div class="wrap"><div class="m-stats">
+  <div><b>0&nbsp;<em>€</em></b><span>Kostenlos, ohne Konto, ohne Werbung</span></div>
+  <div><b>&lt;<i data-count-from="60" data-count-delay="150">10</i>&nbsp;<em>s</em></b><span>dauert es, eine Hausübung einzutragen</span></div>
+  <div><b><i data-count-from="0" data-count-delay="300">7</i>&nbsp;<em>Tage</em></b><span>vor dem Test fragt Stundo nach dem Stoff</span></div>
+  <div><b><i data-count-from="0" data-count-delay="450">1</i>&nbsp;<em>Frage</em></b><span>nach Schulschluss, kein Spam</span></div>
+</div></div>
 
 <section id="ablauf" style="padding-top:24px">
   <div class="wrap">

@@ -1,0 +1,246 @@
+/* Animationen der Website (gleiche Datei bei ClipCards und Stundo).
+   Versteckt wird nur, solange motion.js läuft (Klasse .motion am <html>) und
+   niemand im System „Bewegung reduzieren“ eingestellt hat. Ohne JavaScript ist alles sofort sichtbar. */
+
+:root { --ease: cubic-bezier(.16, 1, .3, 1); --ease-io: cubic-bezier(.65, 0, .35, 1); --spring: cubic-bezier(.34, 1.56, .64, 1); }
+section[id] { scroll-margin-top: 90px; }
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+
+/* ---------- Hintergrund oben: Punktraster und Licht, das der Maus folgt ---------- */
+.m-bg { position: absolute; left: 0; right: 0; top: 0; height: min(1100px, 120vh); z-index: -1; pointer-events: none; overflow: hidden;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1.6px); background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 62% at 50% 28%, #000 25%, transparent 78%); mask-image: radial-gradient(ellipse 75% 62% at 50% 28%, #000 25%, transparent 78%);
+  transition: opacity 1.6s var(--ease); }
+.m-bg::before { content: ""; position: absolute; width: 760px; aspect-ratio: 1; left: var(--gx, 72%); top: var(--gy, 38%); translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 17%, transparent), transparent); transition: left 1.4s var(--ease), top 1.4s var(--ease); }
+
+/* ---------- Lesefortschritt oben ---------- */
+.m-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 40%, transparent), var(--accent));
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+/* ---------- Navigation ---------- */
+.nav .bar { transition: box-shadow .5s var(--ease), background-color .5s, opacity 1s var(--ease), translate 1s var(--ease); }
+.nav.scrolled .bar { background: color-mix(in srgb, var(--card) 76%, transparent); box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 24px 50px -22px rgba(0,0,0,.4); }
+.nav .links { position: relative; isolation: isolate; }
+.nav .links a { position: relative; transition: color .3s, background-color .3s; }
+.nav .links a.active { color: var(--accent); }
+.m-ind { position: absolute; left: 0; top: 0; width: var(--w, 0); height: var(--h, 0); transform: translate(var(--x, 0), var(--y, 0));
+  border-radius: 999px; background: var(--accent-soft); z-index: -1; opacity: 0; pointer-events: none;
+  transition: transform .55s var(--ease), width .55s var(--ease), height .55s var(--ease), opacity .3s; }
+.m-ind.on { opacity: 1; }
+.logo img { transition: transform .7s var(--spring); }
+.logo:hover img { transform: rotate(-12deg) scale(1.08); }
+
+/* ---------- Buttons: Lichtreflex, Magnet, Welle beim Klick ---------- */
+.btn, .pill, .try button { position: relative; overflow: hidden; isolation: isolate;
+  transition: transform .2s var(--ease), box-shadow .2s, scale .2s var(--ease), translate .45s var(--ease); }
+.pill::after, .btn.dark::after, .btn.blue::after, .btn.light::after, .try button::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.38) 50%, transparent 70%); transform: translateX(-130%); }
+.btn:active, .pill:active, .try button:active { scale: .97; }
+.m-ripple { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .22; translate: -50% -50%; scale: 0;
+  animation: m-ripple .7s var(--ease) forwards; }
+.try { transition: box-shadow .35s, border-color .35s; }
+.try:focus-within { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent), var(--shadow); }
+
+/* ---------- Kennzahlen unter dem Hero ---------- */
+.m-stats { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: -32px 0 48px; }
+.m-stats::before, .m-stats::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--line); transition: transform 1.4s var(--ease-io); }
+.m-stats::before { top: 0; } .m-stats::after { bottom: 0; }
+.m-stats > div { position: relative; padding: 30px 28px 28px; }
+.m-stats > div:first-child { padding-left: 0; }
+.m-stats > div + div::before { content: ""; position: absolute; left: 0; top: 26px; bottom: 26px; width: 1px; background: var(--line);
+  transform-origin: 50% 0; transition: transform 1s var(--ease) calc(var(--d, 0s) + .3s); }
+.m-stats b { display: block; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(36px, 4vw, 50px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.m-stats b i { font-style: normal; }
+.m-stats b em { font-style: italic; font-weight: 500; color: var(--accent); font-size: .62em; letter-spacing: -.01em; }
+.m-stats span { display: block; margin-top: 12px; font-size: 14.5px; line-height: 1.45; color: var(--muted); max-width: 17em; }
+@media (max-width: 960px) {
+  .m-stats { grid-template-columns: 1fr 1fr; margin-top: -8px; }
+  .m-stats > div { padding: 24px 20px; }
+  .m-stats > div:nth-child(odd) { padding-left: 0; }
+  .m-stats > div:nth-child(3)::before { display: none; }
+  .m-stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* ---------- Kacheln: 3D-Neigung, Licht und leuchtender Rand ---------- */
+.tile, .moment { position: relative; isolation: isolate; }
+.tile::before, .moment::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 11%, transparent), transparent 60%);
+  opacity: 0; transition: opacity .45s; }
+.tile::after, .moment::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .45s; }
+.tile .ic { transition: transform .6s var(--spring), background-color .4s, color .4s; }
+.faq details { transition: box-shadow .3s, border-color .3s; }
+.faq details:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+
+/* Symbole zeichnen sich selbst (JS setzt pathLength="1") */
+.m-draw > * { stroke-dasharray: 1 1.5; stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s var(--ease-io) var(--sd, .35s); }
+
+/* ---------- Dunkle Box: wandernder und mausfolgender Schimmer ---------- */
+.dl { position: relative; overflow: hidden; isolation: isolate; }
+.dl::before { content: ""; position: absolute; width: 560px; aspect-ratio: 1; right: -200px; top: -260px; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 50%, transparent), transparent); opacity: .45; }
+.dl::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s;
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+.dl:hover::after { opacity: 1; }
+.plats > div, .dl .step { transition: background-color .3s, opacity .9s var(--ease) var(--d, 0s), translate .9s var(--ease) var(--d, 0s), scale .9s var(--ease) var(--d, 0s); }
+.plats > div:hover, .dl .step:hover { background: color-mix(in srgb, var(--on-dark) 13%, transparent); }
+
+/* ---------- Hero ---------- */
+.mw { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em .1em; margin: -.14em -.1em; }
+.mw > span { display: inline-block; transition: translate 1.1s var(--ease) var(--d, 0s), opacity 1.1s var(--ease) var(--d, 0s); }
+[data-h] { transition: opacity 1s var(--ease) var(--d, 0s), translate 1s var(--ease) var(--d, 0s), filter 1s var(--ease) var(--d, 0s); }
+.try[data-h] { transition: opacity 1s var(--ease) var(--d, 0s), translate 1s var(--ease) var(--d, 0s), filter 1s var(--ease) var(--d, 0s), box-shadow .35s, border-color .35s; }
+[data-hv] { transition: opacity 1.2s var(--ease) var(--d, 0s), translate 1.3s var(--ease) var(--d, 0s), scale 1.3s var(--ease) var(--d, 0s); }
+.kicker::before { transition: width .9s var(--ease) .25s; }
+.hero > div:first-child { transform: translateY(calc(var(--hs, 0) * -60px)); opacity: calc(1 - var(--hs, 0) * .75); }
+
+/* Handgezeichnete Linie unter dem farbigen Wort */
+.m-em { position: relative; display: inline-block; }
+.m-swoosh { position: absolute; left: 1%; width: 98%; bottom: -.1em; height: .26em; overflow: visible; pointer-events: none; }
+.m-swoosh path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; opacity: .85;
+  stroke-dasharray: 1 1.5; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease-io) var(--d, 1s); }
+
+/* Bühne rechts: Neigung zur Maus, Parallaxe beim Scrollen, weicher Lichthof */
+.deck, .scene { transform: translateY(calc(var(--hs, 0) * 80px)) perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .8s var(--ease); }
+.deck::before, .scene::before { content: ""; position: absolute; inset: 0 -6% -4% 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 20%, transparent), transparent); filter: blur(24px); }
+.ix.c .face { overflow: hidden; }
+.ix.c .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%);
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, #fff 28%, transparent) 50%, transparent 65%); }
+.notif::after { content: ""; position: absolute; left: 15px; top: 13px; width: 36px; height: 36px; border-radius: 9px; pointer-events: none; }
+
+/* Stundo: Häkchen in der Heft-Seite */
+.entry .box { transition: background-color .35s var(--ease) 2s, border-color .35s 2s; }
+.entry.done .box::after { transition: scale .5s var(--spring) 2.15s; }
+.entry.done span:not(.tag) { transition: color .5s 2.25s, text-decoration-color .5s 2.25s; }
+.page .entry, .page .test { transition: opacity .8s var(--ease) var(--d, 0s), translate .8s var(--ease) var(--d, 0s); }
+.page .tag { transition: scale .5s var(--spring) var(--d, 0s), opacity .4s var(--d, 0s); }
+
+/* ---------- Beim Scrollen einblenden ---------- */
+[data-r] { transition: opacity .9s var(--ease) var(--d, 0s), translate .9s var(--ease) var(--d, 0s), scale .9s var(--ease) var(--d, 0s), filter .9s var(--ease) var(--d, 0s),
+  transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s; }
+.tile[data-r]:hover, .moment[data-r]:hover { transition: opacity .9s var(--ease), translate .9s var(--ease), scale .9s var(--ease), filter .9s var(--ease),
+  transform .25s var(--ease), box-shadow .5s var(--ease), border-color .5s; }
+
+/* ClipCards: Wiederholungs-Balken, Quiz, Ablauf-Linie */
+.sched div { transition: height 1.2s var(--ease); }
+.sched div:nth-child(1) { transition-delay: .25s; } .sched div:nth-child(2) { transition-delay: .35s; } .sched div:nth-child(3) { transition-delay: .45s; }
+.sched div:nth-child(4) { transition-delay: .55s; } .sched div:nth-child(5) { transition-delay: .65s; }
+.sched span { transition: opacity .6s .9s; }
+.quiz div { transition: opacity .7s var(--ease) .3s, translate .7s var(--ease) .3s, border-color .5s 1.1s, background-color .5s 1.1s, color .5s 1.1s; }
+.quiz div:nth-child(2) { transition-delay: .42s, .42s, 1.1s, 1.1s, 1.1s; }
+.steps::before { transform-origin: 0 50%; transition: transform 1.6s var(--ease-io) .2s; }
+.step .n { transition: scale .7s var(--spring) calc(var(--d, 0s) + .15s), background-color .3s, color .3s; }
+#ablauf .step { z-index: 1; }
+#ablauf .step:hover .n { background: var(--accent); color: var(--card); }
+#ablauf .steps::after { content: ""; position: absolute; top: 22px; left: 8%; width: 10px; height: 10px; border-radius: 50%; z-index: 0; opacity: 0; pointer-events: none;
+  background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 20%, transparent), 0 0 18px var(--accent); }
+@media (max-width: 640px) { #ablauf .steps::after { display: none; } }
+
+/* Stundo: Lernplan hakt sich ab, Uhrzeiten */
+.plan div { transition: opacity .7s var(--ease), translate .7s var(--ease); }
+.plan div:nth-child(1) { transition-delay: .2s; } .plan div:nth-child(2) { transition-delay: .3s; } .plan div:nth-child(3) { transition-delay: .4s; } .plan div:nth-child(4) { transition-delay: .5s; }
+.plan i { transition: background-color .35s, border-color .35s; }
+.plan span:last-child { transition: color .4s, text-decoration-color .4s; }
+.plan div:nth-child(1) i, .plan div:nth-child(1) span:last-child { transition-delay: 1s; }
+.plan div:nth-child(2) i, .plan div:nth-child(2) span:last-child { transition-delay: 1.45s; }
+.sources span { transition: opacity .6s var(--ease), translate .6s var(--spring), background-color .3s, color .3s, border-color .3s; }
+.sources span:nth-child(1) { transition-delay: .3s; } .sources span:nth-child(2) { transition-delay: .38s; } .sources span:nth-child(3) { transition-delay: .46s; }
+.sources span:nth-child(4) { transition-delay: .54s; } .sources span:nth-child(5) { transition-delay: .62s; }
+.sources span:hover { background: var(--accent-soft); color: var(--accent); border-color: transparent; transition-delay: 0s; }
+
+/* Seitenwechsel: kurz ausblenden */
+body { transition: opacity .28s var(--ease-io), translate .28s var(--ease-io); }
+.m-leave body { opacity: 0; translate: 0 -10px; }
+
+/* ================= Nur mit Bewegung ================= */
+@media (prefers-reduced-motion: no-preference) {
+  .pill:hover::after, .btn.dark:hover::after, .btn.blue:hover::after, .btn.light:hover::after, .try button:hover::after {
+    transform: translateX(130%); transition: transform .9s var(--ease); }
+
+  @media (hover: hover) {
+    .tile:hover, .moment:hover { transform: perspective(1000px) rotateX(var(--trx, 0deg)) rotateY(var(--try, 0deg)) translateY(-5px);
+      box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+    .tile:hover::before, .moment:hover::before, .tile:hover::after, .moment:hover::after { opacity: 1; }
+    .tile:hover .ic { transform: rotate(-8deg) scale(1.12); background: var(--accent); color: var(--card); }
+  }
+
+  .dl::before { animation: m-drift 18s ease-in-out infinite alternate; }
+  .deck::before, .scene::before { animation: m-breathe 9s ease-in-out infinite alternate; }
+  .hint svg { animation: m-tap 2.6s ease-in-out infinite; transform-origin: 50% 80%; }
+  #ablauf .steps.m-in::after { animation: m-travel 5.5s var(--ease-io) 1.9s infinite; }
+
+  /* Hero-Auftritt */
+  .motion:not(.hero-in) .m-bg { opacity: 0; }
+  .motion:not(.hero-in) .nav .bar { opacity: 0; translate: 0 -24px; }
+  .motion:not(.hero-in) .hero .mw > span { translate: 0 112%; opacity: 0; }
+  .motion:not(.hero-in) .m-swoosh path { stroke-dashoffset: 1.25; }
+  .motion:not(.hero-in) [data-h] { opacity: 0; translate: 0 22px; filter: blur(6px); }
+  .motion:not(.hero-in) [data-hv] { opacity: 0; translate: 0 56px; scale: .9; }
+  .motion:not(.hero-in) .hero .kicker::before { width: 0; }
+  .motion:not(.hero-in) .hero .m-draw > * { stroke-dashoffset: 1.25; }
+  .motion:not(.hero-in) .page .entry, .motion:not(.hero-in) .page .test { opacity: 0; translate: -14px 0; }
+  .motion:not(.hero-in) .page .tag { opacity: 0; scale: .4; }
+  .motion:not(.hero-in) .entry.done .box { background: var(--card); border-color: var(--line); }
+  .motion:not(.hero-in) .entry.done .box::after { scale: 0; }
+  .motion:not(.hero-in) .entry.done span:not(.tag) { color: var(--ink); text-decoration-color: transparent; }
+  .motion .notif { animation: drop 1s 1s both var(--ease); }
+  .motion .m-stats:not(.m-in)::before, .motion .m-stats:not(.m-in)::after { transform: scaleX(0); }
+  .motion .m-stats > div:not(.m-in)::before { transform: scaleY(0); }
+
+  /* Danach: Schweben, Glanz, Mitteilung meldet sich */
+  .hero-done .ix.a { animation: m-float 6.5s ease-in-out infinite alternate; }
+  .hero-done .ix.b { animation: m-float 8s ease-in-out 1s infinite alternate; }
+  .hero-done .ix.c { animation: m-float 7s ease-in-out .5s infinite alternate; }
+  .hero-done .ix.c .face::after { animation: m-sheen 7s ease-in-out 1.5s infinite; }
+  .hero-done .stamp { animation: m-float 6.5s ease-in-out infinite alternate; }
+  .hero-done .notif { animation: m-float 8s ease-in-out .6s infinite alternate, m-nudge 7s ease-in-out 1s infinite; }
+  .hero-done .notif::after { animation: m-ping 7s ease-out 1s infinite; }
+
+  /* Einblenden beim Scrollen */
+  .motion [data-r]:not(.m-in) { opacity: 0; translate: 0 30px; }
+  .motion .tile[data-r]:not(.m-in), .motion .moment[data-r]:not(.m-in), .motion details[data-r]:not(.m-in) { scale: .96; }
+  .motion .plats > div[data-r]:not(.m-in) { translate: 30px 0; }
+  .motion [data-r]:not(.m-in) .mw > span { translate: 0 112%; opacity: 0; }
+  .motion [data-r]:not(.m-in) .m-draw > * { stroke-dashoffset: 1.25; }
+  .motion .head:not(.m-in) .kicker::before { width: 0; }
+  .motion .tile:not(.m-in) .sched div { height: 4%; }
+  .motion .tile:not(.m-in) .sched span { opacity: 0; }
+  .motion .tile:not(.m-in) .quiz div { opacity: 0; translate: -14px 0; }
+  .motion .tile:not(.m-in) .quiz div.ok { border-color: var(--line); background: var(--paper); color: var(--ink); }
+  .motion .steps:not(.m-in)::before { transform: scaleX(0); }
+  .motion .step:not(.m-in) .n { scale: .4; }
+  .motion .tile:not(.m-in) .plan div { opacity: 0; translate: 16px 0; }
+  .motion .tile:not(.m-in) .plan .on i { background: transparent; border-color: var(--line); }
+  .motion .tile:not(.m-in) .plan .on span:last-child { color: var(--ink); text-decoration-color: transparent; }
+  .motion .tile:not(.m-in) .sources span { opacity: 0; translate: 0 10px; }
+
+  /* FAQ klappt weich auf (Chrome, Edge; andere Browser öffnen wie bisher) */
+  @supports (interpolate-size: allow-keywords) {
+    :root { interpolate-size: allow-keywords; }
+    details::details-content { block-size: 0; overflow-y: clip; transition: block-size .5s var(--ease), content-visibility .5s allow-discrete; }
+    details[open]::details-content { block-size: auto; }
+    details p { transition: opacity .5s var(--ease) .05s, translate .5s var(--ease) .05s; }
+    details:not([open]) p { opacity: 0; translate: 0 -8px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero > div:first-child, .deck, .scene { transform: none; opacity: 1; }
+  body { transition: none; }
+}
+
+@keyframes m-float { from { translate: 0 0; } to { translate: 0 -10px; } }
+@keyframes m-breathe { from { opacity: .6; scale: .92; } to { opacity: 1; scale: 1.06; } }
+@keyframes m-drift { to { translate: -260px 280px; scale: 1.3; } }
+@keyframes m-tap { 0%, 60%, 100% { transform: none; } 70% { transform: translateY(2px) scale(.9); } 80% { transform: none; } }
+@keyframes m-ripple { to { scale: 1; opacity: 0; } }
+@keyframes m-sheen { 0%, 72% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+@keyframes m-nudge { 0%, 86%, 100% { scale: 1; } 90% { scale: 1.035; } 94% { scale: .99; } }
+@keyframes m-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 14%, 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes m-travel { 0% { left: 8%; opacity: 0; } 10%, 88% { opacity: 1; } 100% { left: calc(92% - 10px); opacity: 0; } }
