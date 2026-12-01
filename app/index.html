@@ -202,6 +202,8 @@
   .spin { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
   @keyframes spin { to { transform: rotate(360deg); } }
 </style>
+<link rel="stylesheet" href="motion.css">
+<script>document.documentElement.classList.add("m-st","m-boot")</script>
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -236,5 +238,6 @@
 <script src="config.js"></script>
 <script src="timetable.js"></script>
 <script src="app.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
