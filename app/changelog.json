@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.2.0",
+    "date": "2026-12-01",
+    "title": "Alles bewegt sich jetzt flüssiger",
+    "items": [
+      "Beim Wechseln zwischen Heute, HÜs, Tests und Stundenplan baut sich alles sanft nacheinander auf",
+      "Abhaken einer Hausübung mit kleinem Funkenregen",
+      "Fenster öffnen und schließen weich, am Handy gleiten sie von unten herein",
+      "Unten in der Leiste gleitet die Markierung zum aktiven Bereich, Buttons geben beim Antippen Feedback",
+      "Mit „Bewegung reduzieren“ im System bleibt alles ruhig"
+    ]
+  },
+  {
     "version": "1.1.3",
     "date": "2026-11-30",
     "title": "Fehlerbehebung",

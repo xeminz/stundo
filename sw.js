@@ -3,10 +3,10 @@
 // Neue Version veröffentlichen: VERSION hier erhöhen und einen Eintrag oben in app/changelog.json ergänzen.
 // Die App lädt die neue Version dann im Hintergrund und zeigt einen Update-Knopf mit „Was ist neu“.
 // Erst wenn man darauf tippt, wird gewechselt. Vorher läuft die bisherige Version unverändert weiter.
-const VERSION = "1.1.3";
+const VERSION = "1.2.0";
 importScripts("app/config.js"); // setzt self.SP_CONFIG
 const CACHE = `stundo-${VERSION}`;
-const SHELL = ["./app/", "./app/app.js", "./app/timetable.js", "./app/config.js", "./manifest.webmanifest", "./fonts/fonts.css",
+const SHELL = ["./app/", "./app/app.js", "./app/timetable.js", "./app/config.js", "./app/motion.css", "./app/motion.js", "./manifest.webmanifest", "./fonts/fonts.css",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/favicon-32.png", "./icons/badge-96.png"];
 
 self.addEventListener("install", (e) => {
