@@ -669,7 +669,6 @@ function openSettings(focus) {
         <li>Scriptable öffnen → <b>+</b> oben rechts → einfügen → oben den Namen auf <b>Stundo</b> ändern → Fertig.</li>
         <li><b>Widget:</b> Home-Bildschirm lange drücken → <b>+</b> → Scriptable → Größe wählen → Widget antippen → bei „Script“ <b>Stundo</b> wählen. Das mittlere Widget hat die Knöpfe „Keine HÜ“ und „+ HÜ eintragen“.</li>
         <li><b>Sperrbildschirm:</b> Sperrbildschirm lange drücken → Anpassen → Widgets → Scriptable → das <b>rechteckige</b> Widget → Script <b>Stundo</b>.</li>
-        <li><b>Frage nach Schulschluss:</b> Sobald ein Stundo-Widget eingerichtet ist, kommt nach der letzten Stunde „🎒 Schule aus! Hast du heute HÜ bekommen?“. Mitteilung gedrückt halten → <b>Nein, keine HÜ</b> oder <b>Ja, eintragen</b>. Beim ersten Mal Mitteilungen für Scriptable erlauben.</li>
         <li><b>Siri &amp; Action-Button:</b> Kurzbefehle-App → <b>+</b> → Aktion „Script ausführen“ (Scriptable) → Script <b>Stundo</b>, Parameter <b>none</b> → Name „Keine HÜ“. Genauso mit Parameter <b>add</b> und Name „HÜ eintragen“. Dann z. B. „Hey Siri, HÜ eintragen“, oder in Einstellungen → Action-Button → Kurzbefehl wählen. Ab iOS 18 kannst du den Kurzbefehl auch unten auf den Sperrbildschirm legen.</li>
       </ol></details>
     <div class="row"><button type="button" class="btn soft" id="s-widget">📋 Widget-Skript kopieren</button></div>

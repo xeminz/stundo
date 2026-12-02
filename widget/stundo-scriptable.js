@@ -58,7 +58,7 @@ async function call(path, body = {}) {
 }
 async function load() {
   try {
-    const data = await call("/api/widget", { ask: true });
+    const data = await call("/api/widget");
     fm.writeString(cachePath, JSON.stringify(data));
     return data;
   } catch (e) {
@@ -70,40 +70,15 @@ const runUrl = (action) => `scriptable:///run/${encodeURIComponent(Script.name()
 // Antippen öffnet Stundo (in Safari), der Sync-Code steht nur im #-Teil und geht nicht an den Server
 const appUrl = (q = "") => `${APP}${q}#c=${CODE}`;
 
-// ---------- Nach Schulschluss fragen: Mitteilung mit „Nein“ / „Ja, eintragen“ ----------
+// ---------- Alte Scriptable-Mitteilungen ----------
 const ASK_ID = "stundo-hue";
 const askPath = fm.joinPath(fm.documentsDirectory(), "stundo-ask.txt");
 
-async function planAsk(d) {
-  if (d.offline) return;
-  const at = d.school.askAt;
-  if (!at || d.answered) {
-    // schon beantwortet oder heute nichts: geplante/offene Frage wegräumen
-    Notification.removePending([ASK_ID]);
-    if (d.answered) Notification.removeDelivered([ASK_ID]);
-    return;
-  }
-  const mark = `${d.date}@${at}`;
-  if (fm.fileExists(askPath) && fm.readString(askPath) === mark) return; // schon geplant
-  const [h, m] = at.split(":").map(Number);
-  const when = new Date(); when.setHours(h, m, 0, 0);
-  if (Date.now() - when.getTime() > 4 * 3600 * 1000) return; // zu spät, heute nicht mehr fragen
-  const n = new Notification();
-  n.identifier = ASK_ID;
-  n.threadIdentifier = "stundo";
-  n.title = "🎒 Schule aus!";
-  n.subtitle = "Hast du heute HÜ bekommen?";
-  const due = d.hw.filter((x) => x.days === 1).map((x) => x.subject);
-  n.body = (d.school.today.length ? `Heute: ${[...new Set(d.school.today)].join(", ")}` : "")
-    + (due.length ? `\nMorgen fällig: ${[...new Set(due)].join(", ")}` : "")
-    + "\nGedrückt halten für Ja / Nein";
-  n.sound = "default";
-  n.openURL = appUrl("?a=hue");
-  n.addAction("👍 Nein, keine HÜ", runUrl("none"));
-  n.addAction("✏️ Ja, eintragen", runUrl("add"));
-  if (when.getTime() > Date.now()) n.setTriggerDate(when);
-  await n.schedule();
-  fm.writeString(askPath, mark);
+// Mitteilungen kommen nur noch von Stundo selbst. Hier nur alte Scriptable-Fragen wegräumen.
+async function planAsk() {
+  Notification.removePending([ASK_ID]);
+  Notification.removeDelivered([ASK_ID]);
+  if (fm.fileExists(askPath)) fm.remove(askPath);
 }
 
 // ---------- Widget ----------
@@ -274,7 +249,7 @@ async function buildWidget() {
     t.font = Font.systemFont(12);
     return w;
   }
-  try { await planAsk(d); } catch (e) { console.log("Frage planen: " + e.message); }
+  try { await planAsk(); } catch (e) { console.log("Aufräumen: " + e.message); }
   if (family.startsWith("accessory")) { accessory(w, d, family); return w; }
   w.backgroundColor = C.bg;
   w.setPadding(14, 14, 12, 14);
@@ -287,11 +262,8 @@ async function buildWidget() {
 async function say(msg) {
   if (config.runsWithSiri || config.runsInActionExtension) { Speech.speak(msg); }
   Script.setShortcutOutput(msg);
-  const n = new Notification();
-  n.title = "Stundo";
-  n.body = msg;
-  n.openURL = appUrl();
-  await n.schedule();
+  // keine eigene Mitteilung mehr, nur kurz in Scriptable bestätigen
+  if (config.runsInApp) { const a = new Alert(); a.title = "Stundo"; a.message = msg; a.addAction("OK"); await a.present(); }
 }
 
 async function actionNone() {
