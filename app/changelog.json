@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.2.1",
+    "date": "2026-12-02",
+    "title": "Nur noch eine Mitteilung",
+    "items": [
+      "Mitteilungen kommen nur noch von Stundo, nicht mehr zusätzlich von Scriptable (Widget-Skript neu kopieren)"
+    ]
+  },
+  {
     "version": "1.2.0",
     "date": "2026-12-01",
     "title": "Alles bewegt sich jetzt flüssiger",
