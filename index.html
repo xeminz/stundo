@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stundo: Hausübungen, Tests und Stundenplan</title>
 <meta name="description" content="Stundo fragt dich nach Schulschluss nach deiner Hausübung, zählt die Tage bis zum nächsten Test und erstellt dir einen Lernplan. Kostenlos, ohne Konto, für iPhone, Android und Laptop.">
+<link rel="canonical" href="https://xeminz.github.io/stundo/">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Stundo">
 <meta property="og:description" content="Hausübungen, Tests und Stundenplan. Mit Frage nach Schulschluss und Lernplan.">
+<meta property="og:url" content="https://xeminz.github.io/stundo/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <meta property="og:image" content="https://xeminz.github.io/stundo/icons/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
@@ -136,7 +140,7 @@
   .tile h3 { font-size: 28px; line-height: 1.14; letter-spacing: -.03em; }
   .tile .art { margin-top: auto; padding-bottom: 30px; }
   .arrows { display: flex; justify-content: flex-end; gap: 14px; width: min(980px, 100% - 44px); margin: 6px auto 0; }
-  .arrows button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--grey) 18%, transparent); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background-color .2s, opacity .2s; }
+  .arrows button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--grey) 18%, transparent); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background-color .2s, opacity .2s; }
   .arrows button:hover { background: color-mix(in srgb, var(--grey) 28%, transparent); }
   .arrows button:disabled { opacity: .35; cursor: default; }
   .arrows svg { width: 16px; height: 16px; }
@@ -158,8 +162,8 @@
   .plan i { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent); flex: none; position: relative; }
   .plan .on i { background: var(--ok); border-color: var(--ok); }
   .plan .on i::after { content: ""; position: absolute; left: 4.5px; top: 1.5px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; rotate: 45deg; }
-  .plan .on span { opacity: .55; text-decoration: line-through; }
-  .plan em { font-style: normal; font-size: 12px; font-weight: 600; opacity: .6; min-width: 64px; }
+  .plan .on span { opacity: .7; text-decoration: line-through; }
+  .plan em { font-style: normal; font-size: 12px; font-weight: 600; opacity: .7; min-width: 64px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tags span { font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 980px; background: color-mix(in srgb, currentColor 9%, transparent); }
   .code { font: 600 22px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .08em; text-align: center; padding: 18px 10px; border-radius: 16px; background: color-mix(in srgb, currentColor 8%, transparent); }
@@ -219,9 +223,9 @@
 
   /* Installieren */
   .seg { display: inline-flex; padding: 4px; border-radius: 980px; background: color-mix(in srgb, var(--grey) 14%, transparent); margin-bottom: 40px; }
-  .seg button { border: 0; background: none; font: inherit; font-size: 15px; color: var(--ink); padding: 8px 20px; border-radius: 980px; cursor: pointer; }
-  .seg button[aria-selected="true"] { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
-  @media (prefers-color-scheme: dark) { .seg button[aria-selected="true"] { background: #424245; } }
+  .seg button { border: 0; background: none; font: inherit; font-size: 15px; color: var(--ink); padding: 8px 20px; min-height: 44px; border-radius: 980px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { background: #424245; } }
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; text-align: left; }
   .steps[hidden] { display: none; }
   .steps li { background: var(--card); border-radius: 24px; padding: 28px 24px; counter-increment: s; }
@@ -280,7 +284,7 @@
     .phone { position: relative; bottom: auto; width: 54%; max-width: 230px; margin: -48px auto 0; }
     .section { padding: 72px 0; }
     .head { margin-bottom: 32px; }
-    .tile { height: 500px; padding: 28px 24px 0; }
+    .tile { min-height: 500px; padding: 28px 24px 0; }
     .tile h3 { font-size: 24px; }
     .big-num { font-size: 96px; }
     .stats { grid-template-columns: 1fr 1fr; gap: 40px 16px; }
@@ -301,6 +305,7 @@
 </style>
 </head>
 <body>
+<a class="sr skip" href="#main">Zum Inhalt</a>
 
 <header class="nav">
   <div class="wrap">
@@ -315,7 +320,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <!-- Hero -->
 <section class="hero">
@@ -394,7 +399,7 @@
   <div class="wrap head" data-r>
     <h2 id="h-glance">Auf einen Blick</h2>
   </div>
-  <div class="rail" id="rail" tabindex="0" aria-label="Funktionen im Überblick, seitlich scrollbar">
+  <div class="rail" id="rail" role="region" tabindex="0" aria-label="Funktionen im Überblick, seitlich scrollbar">
     <article class="tile">
       <p class="k">Nach Schulschluss</p>
       <h3>Eine Frage, kurz nach der letzten Stunde.</h3>
@@ -518,9 +523,9 @@
       <p>Stundo hat keine Konten, keine Cookies, keine Werbung und kein Tracking.</p>
     </div>
     <ul class="trust">
-      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Nur mit deinem Code</h3><p>Deine Einträge liegen auf deinem Gerät und, für den Sync, auf einem Server bei Cloudflare. Erreichbar sind sie nur über deinen zufälligen Sync-Code.</p></li>
-      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg><h3>Ohne Name und E-Mail</h3><p>Stundo speichert weder Name noch E-Mail-Adresse noch Passwort. Gelöschte Einträge werden nach 60 Tagen endgültig entfernt.</p></li>
-      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M14 5l-4 14"/></svg><h3>Offener Quellcode</h3><p>Der ganze Code ist auf GitHub einsehbar. Details stehen in der <a href="datenschutz/">Datenschutzerklärung</a>.</p></li>
+      <li data-r><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Nur mit deinem Code</h3><p>Deine Einträge liegen auf deinem Gerät und, für den Sync, auf einem Server bei Cloudflare. Erreichbar sind sie nur über deinen zufälligen Sync-Code.</p></li>
+      <li data-r><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg><h3>Ohne Name und E-Mail</h3><p>Stundo speichert weder Name noch E-Mail-Adresse noch Passwort. Gelöschte Einträge werden nach 60 Tagen endgültig entfernt.</p></li>
+      <li data-r><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M14 5l-4 14"/></svg><h3>Offener Quellcode</h3><p>Der ganze Code ist auf GitHub einsehbar. Details stehen in der <a href="datenschutz/">Datenschutzerklärung</a>.</p></li>
     </ul>
   </div>
 </section>
@@ -532,19 +537,19 @@
       <h2 id="h-inst">In einer Minute eingerichtet.</h2>
       <p>Stundo ist eine Web-App. Du brauchst keinen App Store und startest sie trotzdem vom Home-Bildschirm.</p>
     </div>
-    <div class="seg seg-tabs no-js-hide" role="tablist" aria-label="Gerät">
-      <button type="button" role="tab" aria-selected="true" aria-controls="t-ios" data-t="ios">iPhone</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="t-desk" data-t="desk">Laptop und Android</button>
+    <div class="seg seg-tabs no-js-hide" aria-label="Gerät">
+      <button type="button" aria-pressed="true" aria-controls="t-ios" data-t="ios">iPhone</button>
+      <button type="button" aria-pressed="false" aria-controls="t-desk" data-t="desk">Laptop und Android</button>
     </div>
     <h3 class="no-js-title">iPhone</h3>
-    <ol class="steps" id="t-ios" role="tabpanel">
+    <ol class="steps" id="t-ios">
       <li><h3>In Safari öffnen</h3><p>Diese Seite auf dem iPhone in Safari aufrufen.</p></li>
       <li><h3>Zum Home-Bildschirm</h3><p>„Teilen“ antippen, dann „Zum Home-Bildschirm“.</p></li>
       <li><h3>Mitteilungen erlauben</h3><p>Stundo vom Home-Bildschirm starten und in den Einstellungen einschalten.<sup>1</sup></p></li>
       <li><h3>Stundenplan verbinden</h3><p>WebUntis-Link einfügen oder ein Foto machen. Optional den Sync-Code vom Laptop.</p></li>
     </ol>
     <h3 class="no-js-title">Laptop und Android</h3>
-    <ol class="steps" id="t-desk" role="tabpanel">
+    <ol class="steps" id="t-desk">
       <li><h3>App öffnen</h3><p><a href="app/">Stundo</a> in Chrome oder Edge aufrufen.</p></li>
       <li><h3>Installieren</h3><p>Installieren-Symbol in der Adressleiste. Auf Android: Menü → „App installieren“.</p></li>
       <li><h3>Mitteilungen erlauben</h3><p>In den Einstellungen einschalten. Hier antwortest du direkt mit Knöpfen in der Mitteilung.</p></li>
@@ -633,7 +638,7 @@
 
   // Installieren: iPhone oder Laptop
   const tabs = $$(".seg button");
-  const show = (t) => { tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.t === t))); $("#t-ios").hidden = t !== "ios"; $("#t-desk").hidden = t !== "desk"; };
+  const show = (t) => { tabs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $("#t-ios").hidden = t !== "ios"; $("#t-desk").hidden = t !== "desk"; };
   tabs.forEach((b) => b.addEventListener("click", () => show(b.dataset.t)));
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   show(ios ? "ios" : "desk");

@@ -22,7 +22,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #000; --bg-2: #000; --card: #1d1d1f; --ink: #f5f5f7; --grey: #86868b; --line: #424245;
-    --accent: #3a6df0; --accent-hover: #5583f5; --link: #7ea2ff;
+    --accent: #3a6df0; --accent-hover: #2f5fd9; --link: #7ea2ff;
     --dark: #1d1d1f; --dark-2: #2a2a2d;
     --warn: #ff8a4c; --ok: #5cc28a;
     --grad: linear-gradient(100deg, #7ea2ff 0%, #a98bff 55%, #ff8a4c 100%);
@@ -46,6 +46,7 @@ img { display: block; }
 .wrap { width: min(980px, 100% - 44px); margin-inline: auto; }
 .wide { width: min(1260px, 100% - 44px); margin-inline: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip:focus { position: fixed; left: 12px; top: 8px; z-index: 100; width: auto; height: auto; clip: auto; padding: 8px 14px; border-radius: 980px; background: var(--accent); color: var(--on-accent); }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
 
 /* Leiste oben */
@@ -91,7 +92,7 @@ img { display: block; }
 .doc { padding: 72px 0 96px; }
 .doc .wrap { max-width: 692px; }
 .doc .eyebrow { color: var(--accent); font-size: 17px; font-weight: 600; margin-bottom: 8px; }
-.doc h1 { font-size: clamp(40px, 7vw, 56px); line-height: 1.07; letter-spacing: -.028em; margin-bottom: 12px; }
+.doc h1 { font-size: clamp(34px, 9vw, 56px); line-height: 1.07; letter-spacing: -.028em; margin-bottom: 12px; overflow-wrap: anywhere; hyphens: auto; }
 .doc .lead { color: var(--grey); font-size: 21px; line-height: 1.38; margin-bottom: 40px; }
 .doc h2 { font-size: 24px; line-height: 1.17; letter-spacing: -.02em; margin: 44px 0 10px; }
 .doc p, .doc li { color: var(--ink); }
