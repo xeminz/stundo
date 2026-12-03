@@ -6,21 +6,27 @@
 <title>Datenschutz – Stundo</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="../icons/favicon-32.png">
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../legal.css">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../site.css">
 </head>
 <body>
-<div class="nav"><div class="bar">
-  <a class="logo" href="../"><img src="../icons/icon-192.png" alt="">Stundo</a>
-  <a href="../impressum/">Impressum</a>
-  <a href="../datenschutz/" aria-current="page">Datenschutz</a>
-  <a class="pill" href="../app/">App öffnen</a>
-</div></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icons/icon-192.png" alt="" width="26" height="26">Stundo</a>
+    <nav aria-label="Rechtliches">
+      <a href="../impressum/">Impressum</a>
+      <a href="../datenschutz/" aria-current="page">Datenschutz</a>
+    </nav>
+    <a class="small-btn" href="../app/">Öffnen</a>
+  </div>
+</header>
 
-<main>
-  <div class="kicker">Rechtliches</div>
+<main class="doc">
+<div class="wrap">
+  <p class="eyebrow">Rechtliches</p>
   <h1>Datenschutzerklärung</h1>
-  <p class="muted">Stand: November 2026</p>
+  <p class="lead">Stand: November 2026</p>
 
   <div class="box">
     <p><b>Kurz gesagt:</b> Stundo hat keine Konten, keine Cookies, keine Werbung und kein Tracking. Deine HÜs und Tests liegen in deinem Browser und, damit Laptop und Handy dasselbe sehen, auf einem kleinen Server bei Cloudflare. Dort sind sie nur über deinen geheimen Sync-Code erreichbar. Alle Verbindungen sind verschlüsselt (HTTPS).</p>
@@ -54,13 +60,19 @@
 
   <h2>8. Deine Rechte</h2>
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Deine Daten kannst du jederzeit in der App sichern (⚙️ → Sichern) und Einträge löschen. Für eine vollständige Löschung am Server schreib mir an die oben genannte Adresse und nenne deinen Sync-Code. Beschweren kannst du dich bei der österreichischen <a href="https://www.dsb.gv.at/">Datenschutzbehörde</a>.</p>
+</div>
 </main>
 
-<footer>
-  <span>© 2026 Stundo</span>
-  <a href="../">Startseite</a>
-  <a href="../app/">App</a>
-  <a href="../impressum/">Impressum</a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Stundo</h3><ul><li><a href="../app/">App öffnen</a></li><li><a href="../#ueberblick">Überblick</a></li><li><a href="../#funktionen">Funktionen</a></li></ul></div>
+      <div><h3>Einrichten</h3><ul><li><a href="../#installieren">Installieren</a></li><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini-Schlüssel</a></li><li><a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a></li></ul></div>
+      <div><h3>Hilfe</h3><ul><li><a href="../#fragen">Häufige Fragen</a></li><li><a href="https://github.com/xeminz/stundo/issues" target="_blank" rel="noopener">Problem melden</a></li><li><a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener">Quellcode</a></li></ul></div>
+      <div><h3>Rechtliches</h3><ul><li><a href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Stundo · gebaut von xeminz</span><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  </div>
 </footer>
 </body>
 </html>
