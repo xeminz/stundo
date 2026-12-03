@@ -4,382 +4,615 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stundo – Hausübungen, Tests und Stundenplan</title>
-<meta name="description" content="Stundo erinnert dich nach Schulschluss an deine Hausübungen, zählt die Tage bis zum nächsten Test und erstellt dir einen Lernplan. Für iPhone, Android und Laptop.">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Stundo fragt dich nach Schulschluss nach deiner Hausübung, zählt die Tage bis zum nächsten Test und erstellt dir einen Lernplan. Kostenlos, ohne Konto, für iPhone, Android und Laptop.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Stundo">
-<meta property="og:description" content="Hausübungen, Tests und Stundenplan. Mit Erinnerung nach Schulschluss und Lernplan.">
+<meta property="og:description" content="Hausübungen, Tests und Stundenplan. Mit Frage nach Schulschluss und Lernplan.">
 <meta property="og:image" content="https://xeminz.github.io/stundo/icons/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" href="fonts/inter-normal-latin-7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js")</script>
 <style>
-  /* Stil: Stundenplan. Klare Raster, Linien, eine Farbe und ein Textmarker. */
-  :root {
-    --bg: #f7f8fa; --bg-2: #eef0f4; --card: #ffffff; --ink: #11141b; --ink-2: #464b58; --muted: #7b8090;
-    --line: #dfe2e8; --line-2: #c9cdd6; --blue: #1f4fd1; --blue-soft: #e5ecfc; --on-blue: #ffffff;
-    --band: #1f4fd1; --on-band: #ffffff; --orange: #d24e0e; --orange-soft: #fde9dc; --green: #1f8a4c; --green-soft: #dcf1e4; --marker: #ffe45c;
-  }
+  /* ---------- Hero ---------- */
+  .hero { text-align: center; padding: 64px 0 0; }
+  .hero .name { color: var(--accent); font-size: 21px; font-weight: 600; letter-spacing: .01em; margin-bottom: 6px; }
+  @media (prefers-color-scheme: dark) { .hero .name { color: var(--link); } }
+  .hero h1 { font-size: clamp(44px, 8.4vw, 96px); line-height: 1.04; letter-spacing: -.045em; max-width: 11em; margin-inline: auto; }
+  .hero .sub { color: var(--grey); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.33; letter-spacing: -.015em; max-width: 30em; margin: 20px auto 30px; }
+  .hero .ctas { margin-bottom: 14px; }
+  .hero .facts { color: var(--grey); font-size: 14px; }
+
+  /* Geräte: Laptop und Handy mit echter Stundo-Oberfläche */
+  .stage { position: relative; width: min(1060px, 100% - 44px); margin: 56px auto 0; padding-bottom: 40px; }
+  .laptop { width: 86%; margin-left: 2%; }
+  .screen { background: #0b0b0c; border-radius: 18px 18px 6px 6px; padding: 12px; box-shadow: 0 0 0 1px #2c2c2e inset; }
+  .base { height: 16px; margin: 0 -7%; background: linear-gradient(#d8d8dc, #a9a9ae); border-radius: 0 0 16px 16px; position: relative; }
+  .base::before { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 6px; translate: -50% 0; background: #bdbdc2; border-radius: 0 0 8px 8px; }
+  @media (prefers-color-scheme: dark) { .base { background: linear-gradient(#55555a, #2e2e31); } .base::before { background: #3c3c40; } }
+
+  /* Oberfläche der App (nachgebaut aus HTML) */
+  .ui { --p: #f6f1e7; --c: #fffefb; --i: #191b22; --m: #747785; --l: #e2d9ca; --a: #2457d6; --as: #e3eafc; --w: #c2410c; --ws: #fde8da;
+    background: radial-gradient(600px 300px at 95% -10%, color-mix(in srgb, var(--a) 13%, transparent), transparent 70%), var(--p);
+    color: var(--i); border-radius: 8px; overflow: hidden; text-align: left; letter-spacing: -.01em; font-size: 13px; line-height: 1.4; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f1117; --bg-2: #161923; --card: #171a24; --ink: #eef0f5; --ink-2: #bfc4d1; --muted: #888e9e;
-      --line: #262a36; --line-2: #343948; --blue: #7d9dff; --blue-soft: #1c2643; --on-blue: #0b1230;
-      --band: #1b3793; --on-band: #eef0f5; --orange: #ff8c50; --orange-soft: #3a2316; --green: #58c58a; --green-soft: #183224; --marker: #8a7300;
-    }
+    .ui { --p: #14161c; --c: #1d2029; --i: #eef0f6; --m: #8f94a3; --l: #2c303c; --a: #7ea2ff; --as: #1f2a46; --w: #ff8a4c; --ws: #3a2316; }
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; }
-  a { color: inherit; }
-  p, h1, h2, h3, ol, ul { margin: 0; padding: 0; }
-  ol, ul { list-style: none; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
-  section[id] { scroll-margin-top: 64px; }
-  .num { font-variant-numeric: tabular-nums; }
-  .hl { background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%); padding: 0 .06em; }
+  .ui .bar { display: flex; justify-content: space-between; align-items: flex-start; padding: 18px 22px 10px; }
+  .ui .bar b { font-size: 22px; letter-spacing: -.03em; display: block; }
+  .ui .bar small { color: var(--m); font-size: 12px; }
+  .ui .gear { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--l); display: grid; place-items: center; color: var(--m); }
+  .ui .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; padding: 4px 22px 18px; }
+  .ui .uc { background: var(--c); border: 1px solid var(--l); border-radius: 14px; padding: 14px 16px; }
+  .ui .ask { background: linear-gradient(135deg, var(--as), var(--c) 70%); border-color: color-mix(in srgb, var(--a) 40%, var(--l)); }
+  .ui .ask b { font-size: 15px; display: block; }
+  .ui .ask p { color: var(--m); margin: 2px 0 10px; }
+  .ui .btns { display: flex; gap: 8px; }
+  .ui .btns span { flex: 1; text-align: center; padding: 7px 0; border-radius: 10px; font-weight: 600; border: 1px solid var(--l); background: var(--c); }
+  .ui .btns span + span { background: var(--a); border-color: var(--a); color: #fff; }
+  @media (prefers-color-scheme: dark) { .ui .btns span + span { color: #0b1230; } }
+  .ui h4 { margin: 14px 0 8px; font-size: 14px; letter-spacing: -.02em; }
+  .ui h4:first-child { margin-top: 0; }
+  .ui .row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--l); }
+  .ui .row:first-of-type { border-top: 0; }
+  .ui .row .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ui .row em { font-style: normal; color: var(--m); font-size: 12px; font-weight: 600; }
+  .ui .row em.soon { color: var(--w); }
+  .ui .box { width: 15px; height: 15px; border-radius: 5px; border: 1.5px solid var(--l); flex: none; }
+  .ui .chip { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: hsl(var(--h) 75% 91%); color: hsl(var(--h) 55% 28%); }
+  @media (prefers-color-scheme: dark) { .ui .chip { background: hsl(var(--h) 35% 24%); color: hsl(var(--h) 70% 80%); } }
+  .ui .test { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--l); }
+  .ui .test:first-of-type { border-top: 0; }
+  .ui .test strong { font-size: 24px; letter-spacing: -.04em; line-height: 1; min-width: 28px; color: var(--w); }
+  .ui .test small { display: block; color: var(--m); font-size: 11.5px; }
+  .ui .lessons { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ui .lessons span { padding: 4px 8px; border-radius: 8px; background: var(--c); border: 1px solid var(--l); font-size: 12px; }
+  .ui .lessons span.now { border-color: var(--a); color: var(--a); font-weight: 600; }
+  .ui .tabs { display: flex; justify-content: space-around; border-top: 1px solid var(--l); padding: 8px 0 10px; color: var(--m); font-size: 11px; }
+  .ui .tabs span.on { color: var(--a); font-weight: 600; }
 
-  /* Kopfzeile */
-  .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .top .wrap { display: flex; align-items: center; height: 60px; gap: 8px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -.01em; text-decoration: none; margin-right: 24px; }
-  .logo img { width: 28px; height: 28px; border-radius: 7px; }
-  .top nav { display: flex; }
-  .top nav a { font-size: 14.5px; font-weight: 500; color: var(--ink-2); text-decoration: none; padding: 6px 12px; border-radius: 6px; }
-  .top nav a:hover { background: var(--bg-2); color: var(--ink); }
-  .top nav a.active { color: var(--blue); }
-  .top .btn { margin-left: auto; height: 38px; font-size: 14.5px; padding: 0 16px; }
+  .phone { position: absolute; right: 0; bottom: 0; width: 21%; min-width: 150px; aspect-ratio: 9 / 19.2; border-radius: 15% / 7.2%; background: #0b0b0c; padding: 3.2%;
+    box-shadow: 0 0 0 1px #3a3a3c inset, 0 30px 60px -30px rgba(0,0,0,.6); container-type: inline-size; }
+  .lock { height: 100%; border-radius: 12.5% / 6%; overflow: hidden; position: relative; color: #fff; text-align: center;
+    background: radial-gradient(120% 70% at 20% 0%, #4b6fd8 0%, transparent 60%), radial-gradient(100% 70% at 100% 100%, #c2410c 0%, transparent 60%), #1a1c2e; }
+  .lock .island { width: 34%; height: 4.2%; background: #000; border-radius: 99px; margin: 5% auto 0; }
+  .lock .date { font-size: 5.6cqi; font-weight: 500; opacity: .85; margin-top: 7%; }
+  .lock .time { font-size: 24cqi; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+  .noti { position: absolute; left: 5%; right: 5%; bottom: 16%; text-align: left; display: flex; gap: 7px; padding: 8px 9px; border-radius: 14px;
+    background: rgba(245, 245, 247, .78); color: #1d1d1f; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 5.2cqi; line-height: 1.3; }
+  .noti img { width: 22%; max-width: 30px; height: auto; aspect-ratio: 1; border-radius: 22%; flex: none; }
+  .noti b { display: flex; justify-content: space-between; font-size: 1.05em; }
+  .noti b span { font-weight: 400; color: #6e6e73; }
+  .lock .bar2 { position: absolute; bottom: 3%; left: 50%; translate: -50% 0; width: 34%; height: 1.2%; border-radius: 9px; background: rgba(255,255,255,.8); }
 
-  /* Buttons */
-  .btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 6px; font: 600 15.5px/1 Inter, sans-serif; text-decoration: none; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; transition: background-color .15s, border-color .15s; }
-  .btn:hover { border-color: var(--ink-2); }
-  .btn.blue { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
-  .btn.blue:hover { background: color-mix(in srgb, var(--blue) 88%, #000); }
-  .btn svg { width: 16px; height: 16px; transition: translate .2s; }
-  .btn:hover svg { translate: 3px 0; }
+  .js .stage .laptop, .js .stage .phone { transition: opacity 1.2s var(--ease-out), scale 1.4s var(--ease-out), translate 1.4s var(--ease-out); }
+  .js .stage .phone { transition-delay: .25s; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .stage:not(.in) .laptop { opacity: 0; scale: .94; }
+    .js .stage:not(.in) .phone { opacity: 0; translate: 0 40px; }
+  }
 
-  /* Hero */
-  .hero { display: grid; grid-template-columns: .92fr 1.08fr; gap: 64px; align-items: center; padding: 76px 0 84px; }
-  .label { display: inline-flex; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
-  .label span + span::before { content: "/"; margin-right: 10px; color: var(--line-2); }
-  .hero h1 { font-weight: 600; font-size: clamp(44px, 6.2vw, 78px); line-height: 1; letter-spacing: -.045em; }
-  .lead { font-size: 19px; color: var(--ink-2); margin: 26px 0 32px; max-width: 29em; line-height: 1.55; }
-  .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-  .works { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--muted); }
-  .works b { color: var(--ink-2); font-weight: 600; }
+  /* ---------- Abschnitte ---------- */
+  .section { padding: 120px 0; }
+  .head { margin-bottom: 44px; }
+  .head h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.07; letter-spacing: -.035em; }
+  .head p { color: var(--grey); font-size: clamp(19px, 2vw, 21px); line-height: 1.38; max-width: 34em; margin-top: 14px; }
+  .center { text-align: center; }
+  .center p { margin-inline: auto; }
 
-  /* Stundenplan im Hero */
-  .plan-wrap { position: relative; padding-bottom: 76px; }
-  .tt { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(17,20,27,.05), 0 20px 40px -28px rgba(17,20,27,.35); }
-  .tt-head { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .tt-head b { font-weight: 600; font-size: 15px; }
-  .tt-head span { color: var(--muted); }
-  .grid { display: grid; grid-template-columns: 54px repeat(5, 1fr); font-size: 13.5px; }
-  .grid > div { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); height: 46px; padding: 6px 8px; position: relative; }
-  .grid > div:nth-child(6n) { border-right: 0; }
-  .grid .h { height: 34px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; display: flex; align-items: center; }
-  .grid .h.today { color: var(--blue); }
-  .grid .t { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
-  .grid .t b { display: block; color: var(--ink-2); font-size: 12.5px; }
-  .grid .s { font-weight: 600; }
-  .grid .s small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); line-height: 1.2; }
-  .grid .td { background: color-mix(in srgb, var(--blue-soft) 55%, transparent); }
-  .grid .hu::after { content: "HÜ"; position: absolute; top: 6px; right: 6px; font-size: 9.5px; font-weight: 700; letter-spacing: .03em; color: var(--blue); background: var(--blue-soft); border-radius: 3px; padding: 1px 4px; }
-  .grid .test { background: var(--orange-soft); }
-  .grid .test::after { content: "Test"; position: absolute; top: 6px; right: 6px; font-size: 9.5px; font-weight: 700; color: #fff; background: var(--orange); border-radius: 3px; padding: 1px 4px; }
-  .grid .free { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--bg-2) 6px 7px); }
-  .grid > div:nth-last-child(-n+6) { border-bottom: 0; }
-  .notif { position: absolute; right: -18px; bottom: 0; width: 310px; display: flex; gap: 12px; padding: 13px 14px; border-radius: 16px;
-    background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--line); box-shadow: 0 24px 48px -20px rgba(17,20,27,.45); }
-  .notif img { width: 38px; height: 38px; border-radius: 9px; flex: none; }
-  .notif .meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
-  .notif b { display: block; font-size: 14.5px; font-weight: 600; }
-  .notif p { font-size: 14px; color: var(--ink-2); line-height: 1.35; }
-  .notif .acts { display: flex; gap: 6px; margin-top: 9px; }
-  .notif .acts span { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: var(--bg-2); }
-  .notif .acts span:last-child { background: var(--blue); color: var(--on-blue); }
-  .count { position: absolute; left: -22px; bottom: 54px; background: var(--ink); color: var(--bg); border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 40px -20px rgba(17,20,27,.5); }
-  .count b { font-size: 34px; font-weight: 600; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .count span { font-size: 13px; line-height: 1.3; opacity: .8; }
+  /* Auf einen Blick: Karten zum Scrollen */
+  .glance { background: var(--bg-2); overflow: hidden; }
+  @media (prefers-color-scheme: dark) { .glance { background: #000; } }
+  .rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px max(22px, (100% - 980px) / 2) 24px; scroll-padding-inline: max(22px, (100% - 980px) / 2); overscroll-behavior-x: contain; }
+  .rail::-webkit-scrollbar { display: none; }
+  .tile { flex: none; width: min(370px, 82vw); height: 560px; border-radius: 28px; padding: 34px 30px 0; scroll-snap-align: start; display: flex; flex-direction: column; position: relative; overflow: hidden;
+    background: var(--card); color: var(--ink); }
+  .tile.dark { background: #000; color: #f5f5f7; }
+  @media (prefers-color-scheme: dark) { .tile { background: #1d1d1f; } .tile.dark { background: #f5f5f7; color: #1d1d1f; } }
+  .tile .k { font-size: 14px; font-weight: 600; color: var(--grey); margin-bottom: 8px; }
+  .tile.dark .k { color: #86868b; }
+  @media (prefers-color-scheme: dark) { .tile.dark .k { color: #6e6e73; } }
+  .tile h3 { font-size: 28px; line-height: 1.14; letter-spacing: -.03em; }
+  .tile .art { margin-top: auto; padding-bottom: 30px; }
+  .arrows { display: flex; justify-content: flex-end; gap: 14px; width: min(980px, 100% - 44px); margin: 6px auto 0; }
+  .arrows button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--grey) 18%, transparent); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background-color .2s, opacity .2s; }
+  .arrows button:hover { background: color-mix(in srgb, var(--grey) 28%, transparent); }
+  .arrows button:disabled { opacity: .35; cursor: default; }
+  .arrows svg { width: 16px; height: 16px; }
+  html:not(.js) .no-js-hide { display: none; }
+  .js .no-js-hide { display: flex; }
+  .js .seg.no-js-hide { display: inline-flex; }
 
-  /* Abschnitte */
-  .block { padding: 100px 0; border-top: 1px solid var(--line); }
-  .sec { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 56px; }
-  .sec h2 { font-weight: 600; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -.04em; }
-  .sec p { font-size: 18px; color: var(--ink-2); max-width: 30em; }
-  .label.small { margin-bottom: 14px; }
+  /* Bilder in den Karten (reines HTML) */
+  .mini { background: color-mix(in srgb, currentColor 7%, transparent); border-radius: 18px; padding: 14px 16px; font-size: 14px; line-height: 1.35; }
+  .mini b { display: block; }
+  .mini p { opacity: .7; }
+  .mini .two { display: flex; gap: 8px; margin-top: 12px; }
+  .mini .two span { flex: 1; text-align: center; padding: 8px 0; border-radius: 12px; font-weight: 600; background: color-mix(in srgb, currentColor 10%, transparent); }
+  .mini .two span + span { background: var(--accent); color: #fff; }
+  .big-num { font-size: 120px; font-weight: 600; letter-spacing: -.06em; line-height: .9; }
+  .big-num small { font-size: 22px; letter-spacing: -.02em; font-weight: 500; display: block; margin-top: 10px; opacity: .7; }
+  .plan li { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); font-size: 14px; }
+  .plan li:first-child { border-top: 0; }
+  .plan i { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent); flex: none; position: relative; }
+  .plan .on i { background: var(--ok); border-color: var(--ok); }
+  .plan .on i::after { content: ""; position: absolute; left: 4.5px; top: 1.5px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; rotate: 45deg; }
+  .plan .on span { opacity: .55; text-decoration: line-through; }
+  .plan em { font-style: normal; font-size: 12px; font-weight: 600; opacity: .6; min-width: 64px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 980px; background: color-mix(in srgb, currentColor 9%, transparent); }
+  .code { font: 600 22px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .08em; text-align: center; padding: 18px 10px; border-radius: 16px; background: color-mix(in srgb, currentColor 8%, transparent); }
+  .code + p { text-align: center; font-size: 14px; opacity: .65; margin-top: 10px; }
+  .wgt { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .wgt div { aspect-ratio: 1; border-radius: 22px; padding: 14px; background: color-mix(in srgb, currentColor 7%, transparent); font-size: 12px; display: flex; flex-direction: column; }
+  .wgt b { font-size: 13px; color: var(--accent); }
+  .wgt strong { font-size: 40px; letter-spacing: -.04em; line-height: 1; margin-top: 8px; color: var(--warn); }
+  .wgt small { opacity: .65; }
+  .wgt .q { font-weight: 600; font-size: 14px; margin-top: 8px; line-height: 1.25; }
+  .wgt span { margin-top: auto; font-weight: 600; }
 
-  /* Nachmittag als Fahrplan */
-  .day { border-top: 2px solid var(--ink); }
-  .day li { display: grid; grid-template-columns: 160px 1fr 1.3fr; gap: 32px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); position: relative; }
-  .day time { font-size: 42px; font-weight: 600; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .day li:nth-child(2) time { color: var(--blue); }
-  .day h3 { font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
-  .day p { color: var(--ink-2); }
+  /* Zahlen */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+  .stats strong { display: block; white-space: nowrap; font-size: clamp(44px, 5.2vw, 68px); font-weight: 600; letter-spacing: -.05em; line-height: 1.05; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stats span { display: block; color: var(--grey); font-size: 17px; line-height: 1.35; margin-top: 8px; }
 
-  /* Funktionen: Raster mit Linien */
-  .cells { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-  .cell { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 30px 28px 34px; background: var(--card); }
-  .cell.wide.full { grid-column: 1 / -1; }
-  .cell.wide { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .cell .no { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 40px; font-variant-numeric: tabular-nums; }
-  .cell h3 { font-size: 20px; font-weight: 600; letter-spacing: -.015em; margin-bottom: 8px; }
-  .cell p { color: var(--ink-2); font-size: 15.5px; }
-  .lp { align-self: end; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 14px; }
-  .lp div { display: grid; grid-template-columns: 22px 72px 1fr; gap: 8px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-  .lp div:last-child { border-bottom: 0; }
-  .lp i { width: 16px; height: 16px; border-radius: 4px; border: 1.6px solid var(--line-2); position: relative; transition: background-color .3s, border-color .3s; transition-delay: var(--dd, 0s); }
-  .lp .on i { background: var(--green); border-color: var(--green); }
-  .lp .on i::after { content: ""; position: absolute; left: 4.5px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; rotate: 45deg; }
-  .lp em { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .lp .on span { color: var(--muted); text-decoration: line-through; }
-  .lp .last { background: var(--orange-soft); }
-  .lp .last em { color: var(--orange); }
-  .src { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-  .src span { font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 4px; border: 1px solid var(--line); color: var(--ink-2); }
+  /* Schwarzer Abschnitt: Frage nach Schulschluss */
+  .black { background: #000; color: #f5f5f7; }
+  .black .head p { color: #86868b; }
+  .black .head .name { color: #7ea2ff; font-size: 21px; font-weight: 600; margin-bottom: 10px; }
+  .day { position: relative; margin-top: 64px; }
+  .track { display: grid; grid-template-columns: repeat(6, 1fr) 1.6fr; gap: 6px; }
+  .track > div { height: 74px; border-radius: 14px; background: #1d1d1f; padding: 10px 12px; font-size: 13px; color: #86868b; display: flex; flex-direction: column; justify-content: space-between; }
+  .track > div b { color: #f5f5f7; font-size: 15px; font-weight: 600; }
+  .track .after { background: linear-gradient(100deg, #2457d6, #6b4fe0); color: #e8ecff; }
+  .track .after b { color: #fff; }
+  .times { display: grid; grid-template-columns: repeat(6, 1fr) 1.6fr; gap: 6px; margin-top: 10px; font-size: 12px; color: #86868b; }
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 64px; }
+  .flow li { border-top: 1px solid #424245; padding-top: 22px; }
+  .flow time { display: block; font-size: 40px; font-weight: 600; letter-spacing: -.04em; line-height: 1; margin-bottom: 14px; background: linear-gradient(100deg, #7ea2ff, #a98bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .flow h3 { font-size: 21px; letter-spacing: -.02em; margin-bottom: 6px; }
+  .flow p { color: #86868b; }
+  .js .track > div { transition: opacity .6s var(--ease-out) var(--d, 0s), translate .6s var(--ease-out) var(--d, 0s); }
+  @media (prefers-reduced-motion: no-preference) { .js .day:not(.in) .track > div { opacity: 0; translate: 0 14px; } }
 
-  /* Installieren: blaues Band */
-  .band { background: var(--band); color: var(--on-band); padding: 96px 0; }
-  .band .sec { margin-bottom: 44px; }
-  .band .sec p { color: inherit; opacity: .82; }
-  .band .label { color: inherit; opacity: .7; }
-  .band .label span + span::before { color: inherit; }
-  .seg { display: inline-flex; border: 1px solid color-mix(in srgb, var(--on-band) 40%, transparent); border-radius: 8px; padding: 3px; margin-bottom: 28px; }
-  .seg button { border: 0; background: none; font: 600 14.5px Inter, sans-serif; color: inherit; padding: 8px 16px; border-radius: 5px; cursor: pointer; opacity: .8; }
-  .seg button[aria-selected="true"] { background: var(--on-band); color: var(--band); opacity: 1; }
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid color-mix(in srgb, var(--on-band) 35%, transparent); counter-reset: s; }
+  /* Kacheln für weitere Funktionen */
+  .grey { background: var(--bg-2); }
+  @media (prefers-color-scheme: dark) { .grey { background: #000; } }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .card { background: var(--card); border-radius: 28px; padding: 36px 34px; grid-column: span 3; display: flex; flex-direction: column; gap: 14px; min-height: 280px; }
+  .card.w4 { grid-column: span 4; } .card.w2 { grid-column: span 2; } .card.w6 { grid-column: span 6; }
+  .card .k { font-size: 14px; font-weight: 600; color: var(--grey); }
+  .card h3 { font-size: 28px; line-height: 1.14; letter-spacing: -.03em; }
+  .card p { color: var(--grey); }
+  .card .bottom { margin-top: auto; }
+  .card.split { flex-direction: row; gap: 40px; align-items: center; }
+  .card.split > * { flex: 1; }
+
+  /* Vertrauen */
+  .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .trust li { border-top: 1px solid var(--line); padding-top: 22px; }
+  .trust svg { width: 30px; height: 30px; color: var(--accent); margin-bottom: 14px; }
+  @media (prefers-color-scheme: dark) { .trust svg { color: var(--link); } }
+  .trust h3 { font-size: 21px; letter-spacing: -.02em; margin-bottom: 6px; }
+  .trust p { color: var(--grey); }
+
+  /* Installieren */
+  .seg { display: inline-flex; padding: 4px; border-radius: 980px; background: color-mix(in srgb, var(--grey) 14%, transparent); margin-bottom: 40px; }
+  .seg button { border: 0; background: none; font: inherit; font-size: 15px; color: var(--ink); padding: 8px 20px; border-radius: 980px; cursor: pointer; }
+  .seg button[aria-selected="true"] { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .seg button[aria-selected="true"] { background: #424245; } }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; text-align: left; }
   .steps[hidden] { display: none; }
-  .step { padding: 22px 24px 0 0; counter-increment: s; }
-  .step::before { content: counter(s, decimal-leading-zero); display: block; font-size: 13px; font-weight: 600; opacity: .7; margin-bottom: 22px; font-variant-numeric: tabular-nums; }
-  .step h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
-  .step p { font-size: 15px; opacity: .82; }
-  .step a { color: inherit; }
-  .band .note { font-size: 14px; opacity: .7; margin-top: 40px; }
+  .steps li { background: var(--card); border-radius: 24px; padding: 28px 24px; counter-increment: s; }
+  .grey .steps li { background: var(--card); }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 600; font-size: 15px; margin-bottom: 18px; }
+  .steps h3 { font-size: 19px; letter-spacing: -.02em; margin-bottom: 6px; }
+  .steps p { color: var(--grey); font-size: 15px; line-height: 1.4; }
+  .js .no-js-title { display: none; }
+  .no-js-title { font-size: 21px; margin: 40px 0 16px; }
+  .note { color: var(--grey); font-size: 14px; margin-top: 28px; }
 
   /* Fragen */
-  .faq { border-top: 2px solid var(--ink); }
+  .faq { max-width: 820px; margin-inline: auto; border-top: 1px solid var(--line); }
   .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 24px; gap: 24px; padding: 22px 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: ""; width: 10px; height: 10px; border: solid var(--ink-2); border-width: 0 2px 2px 0; rotate: 45deg; justify-self: center; margin-top: 4px; transition: rotate .25s; }
-  .faq details[open] summary::after { rotate: 225deg; margin-top: 10px; }
-  .faq summary:hover { color: var(--blue); }
-  .faq details p { color: var(--ink-2); padding: 0 48px 24px 0; max-width: 46em; }
-  .faq a { color: var(--blue); }
-  .faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; }
-  .faq-grid .sec { display: block; }
-  .faq-grid .sec p { margin-top: 16px; font-size: 16px; }
-
-  footer { border-top: 1px solid var(--line); padding: 30px 0 48px; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
-  footer .sp { flex: 1; display: flex; align-items: center; gap: 10px; }
-  footer img { width: 22px; height: 22px; border-radius: 6px; }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--ink); }
-
-  @media (max-width: 1000px) {
-    .hero { grid-template-columns: 1fr; gap: 48px; padding: 52px 0 64px; }
-    .plan-wrap { max-width: 620px; }
-    .notif { right: 0; }
-    .count { left: 0; }
-    .top nav { display: none; }
-    .sec, .faq-grid { grid-template-columns: 1fr; gap: 16px; }
-    .cells { grid-template-columns: 1fr 1fr; }
-    .steps { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .faq summary::after { content: ""; flex: none; width: 22px; height: 22px; background:
+    linear-gradient(currentColor, currentColor) center / 14px 1.6px no-repeat, linear-gradient(currentColor, currentColor) center / 1.6px 14px no-repeat; transition: rotate .3s var(--ease); }
+  .faq details[open] summary::after { rotate: 45deg; }
+  .faq details p { color: var(--grey); padding: 0 46px 26px 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      :root { interpolate-size: allow-keywords; }
+      .faq details::details-content { block-size: 0; overflow-y: clip; transition: block-size .35s var(--ease), content-visibility .35s allow-discrete; }
+      .faq details[open]::details-content { block-size: auto; }
+    }
   }
-  @media (max-width: 680px) {
-    .wrap { padding: 0 18px; }
-    .block, .band { padding: 64px 0; }
-    .day li { grid-template-columns: 1fr; gap: 6px; }
-    .day time { font-size: 34px; }
-    .cells { grid-template-columns: 1fr; }
-    .cell.wide, .cell.full { grid-column: auto; grid-template-columns: 1fr; }
-    .cell .no { margin-bottom: 20px; }
+
+  /* Abschluss */
+  .end { text-align: center; padding: 120px 0 130px; }
+  .end img { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 28px; box-shadow: 0 20px 40px -20px rgba(36,87,214,.6); }
+  .end h2 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.06; letter-spacing: -.04em; margin-bottom: 14px; }
+  .end p { color: var(--grey); font-size: 21px; margin-bottom: 30px; }
+
+  /* Einblenden beim Scrollen. Ohne JavaScript ist alles sichtbar. */
+  .js [data-r] { transition: opacity .9s var(--ease-out) var(--d, 0s), translate .9s var(--ease-out) var(--d, 0s); }
+  @media (prefers-reduced-motion: no-preference) { .js [data-r]:not(.in) { opacity: 0; translate: 0 28px; } }
+
+  /* ---------- Tablet und Handy ---------- */
+  @media (max-width: 1068px) {
+    .section { padding: 96px 0; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .card, .card.w4, .card.w2 { grid-column: span 1; }
+    .card.w6, .card.split { grid-column: span 2; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 734px) {
+    .hero { padding-top: 44px; }
+    .stage { margin-top: 40px; padding-bottom: 0; }
+    .laptop { width: 100%; margin: 0; }
+    .screen { padding: 6px; border-radius: 12px 12px 4px 4px; }
+    .base { height: 10px; }
+    .ui .cols { grid-template-columns: 1fr; padding: 4px 12px 12px; }
+    .ui .bar { padding: 12px 14px 6px; }
+    .ui .side { display: none; }
+    .phone { position: relative; width: 54%; max-width: 230px; margin: -48px auto 0; }
+    .section { padding: 72px 0; }
+    .head { margin-bottom: 32px; }
+    .tile { height: 500px; padding: 28px 24px 0; }
+    .tile h3 { font-size: 24px; }
+    .big-num { font-size: 96px; }
+    .stats { grid-template-columns: 1fr 1fr; gap: 40px 16px; }
+    .track { grid-template-columns: repeat(3, 1fr); }
+    .track > div:nth-child(-n+3) { display: none; }
+    .track .after { grid-column: 1 / -1; height: auto; gap: 4px; }
+    .times { display: none; }
+    .flow { grid-template-columns: 1fr; gap: 28px; margin-top: 44px; }
+    .bento { grid-template-columns: 1fr; gap: 16px; }
+    .card, .card.w4, .card.w2, .card.w6, .card.split { grid-column: auto; padding: 30px 26px; min-height: 0; }
+    .card.split { flex-direction: column; align-items: stretch; gap: 22px; }
+    .card h3 { font-size: 24px; }
+    .trust { grid-template-columns: 1fr; gap: 28px; }
     .steps { grid-template-columns: 1fr; }
-    .grid { grid-template-columns: 40px repeat(5, 1fr); font-size: 12px; }
-    .grid > div { padding: 5px; height: 44px; }
-    .grid .s small, .grid .t span { display: none; }
-    .grid .hu::after, .grid .test::after { top: auto; bottom: 4px; right: 4px; font-size: 8.5px; }
-    .plan-wrap { padding-bottom: 0; }
-    .count { position: relative; left: 0; bottom: 0; display: inline-flex; margin: 12px 0 0; padding: 10px 14px; }
-    .count b { font-size: 28px; }
-    .notif { position: relative; right: 0; width: auto; margin-top: 10px; }
+    .faq summary { font-size: 18px; }
+    .end { padding: 88px 0 96px; }
   }
 </style>
-<link rel="stylesheet" href="motion.css">
-<script>document.documentElement.classList.add("motion");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("m-ok"))d.classList.remove("motion")},3000)</script>
-<script src="motion.js" defer></script>
 </head>
 <body>
 
-<header class="top">
+<header class="nav">
   <div class="wrap">
-    <a class="logo" href="./"><img src="icons/icon-192.png" alt="">Stundo</a>
-    <nav>
-      <a href="#ablauf">Ablauf</a>
+    <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="26" height="26">Stundo</a>
+    <nav aria-label="Abschnitte">
+      <a href="#ueberblick">Überblick</a>
       <a href="#funktionen">Funktionen</a>
       <a href="#installieren">Installieren</a>
       <a href="#fragen">Fragen</a>
     </nav>
-    <a class="btn blue" href="app/">App öffnen</a>
+    <a class="small-btn" href="app/">Öffnen</a>
   </div>
 </header>
 
 <main>
-<div class="wrap">
-  <div class="hero">
-    <div class="hero-text">
-      <p class="label"><span>Hausübungen</span><span>Tests</span><span>Stundenplan</span></p>
-      <h1>Nie wieder eine <span class="hl">HÜ</span> vergessen.</h1>
-      <p class="lead">Stundo fragt dich nach Schulschluss, ob du eine Hausübung bekommen hast, zählt die Tage bis zum nächsten Test und plant mit dir, wann du was lernst.</p>
-      <div class="hero-btns">
-        <a class="btn blue" href="app/">App öffnen
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a class="btn" href="#installieren">Aufs Handy holen</a>
-      </div>
-      <p class="works"><span><b>Gratis</b>, ohne Konto, ohne Werbung</span><span>iPhone, Android und Laptop</span></p>
-    </div>
 
-    <div class="plan-wrap" aria-hidden="true">
-      <div class="tt">
-        <div class="tt-head"><b>Stundenplan · 3B</b><span class="num">KW 49</span></div>
-        <div class="grid">
-          <div class="h"></div><div class="h today">Mo</div><div class="h">Di</div><div class="h">Mi</div><div class="h">Do</div><div class="h">Fr</div>
-          <div class="t"><b>1</b><span>08:00</span></div><div class="s td">D<small>Deutsch</small></div><div class="s">M<small>Mathe</small></div><div class="s">E<small>Englisch</small></div><div class="s">Bio</div><div class="s">M<small>Mathe</small></div>
-          <div class="t"><b>2</b><span>08:50</span></div><div class="s td hu">Bio</div><div class="s">GW</div><div class="s">D<small>Deutsch</small></div><div class="s">Inf<small>Informatik</small></div><div class="s">E<small>Englisch</small></div>
-          <div class="t"><b>3</b><span>09:55</span></div><div class="s td hu">M<small>Mathe</small></div><div class="s">Ph<small>Physik</small></div><div class="s">M<small>Mathe</small></div><div class="s">D<small>Deutsch</small></div><div class="s">BSP<small>Sport</small></div>
-          <div class="t"><b>4</b><span>10:45</span></div><div class="s td">E<small>Englisch</small></div><div class="s">Inf<small>Informatik</small></div><div class="s test">M<small>Mathe</small></div><div class="s hu">E<small>Englisch</small></div><div class="s">BSP<small>Sport</small></div>
-          <div class="t"><b>5</b><span>11:40</span></div><div class="s td">GW</div><div class="s">Bio</div><div class="s">Ch<small>Chemie</small></div><div class="s">M<small>Mathe</small></div><div class="free"></div>
-          <div class="t"><b>6</b><span>12:30</span></div><div class="s td">Inf<small>Informatik</small></div><div class="free"></div><div class="free"></div><div class="s">GW</div><div class="free"></div>
-        </div>
-      </div>
-      <div class="count"><b class="num" data-count-from="9">2</b><span>Tage bis zum<br>Mathe-Test</span></div>
-      <div class="notif">
-        <img src="icons/icon-192.png" alt="">
-        <div style="flex:1">
-          <div class="meta"><span>STUNDO</span><span class="num">13:20</span></div>
-          <b>Schule aus!</b>
-          <p>Hast du heute eine Hausübung bekommen?</p>
-          <div class="acts"><span>Keine HÜ</span><span>HÜ eintragen</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section class="block" id="ablauf">
+<!-- Hero -->
+<section class="hero">
   <div class="wrap">
-    <div class="sec">
-      <div><p class="label small"><span>Ablauf</span></p><h2>Eintragen dauert keine zehn Sekunden.</h2></div>
-      <p>Stundo kennt deinen Stundenplan und meldet sich genau dann, wenn du die Hausübung noch im Kopf hast.</p>
+    <p class="name">Stundo</p>
+    <h1>Hausübungen, Tests und Stundenplan an einem Ort.</h1>
+    <p class="sub">Stundo fragt dich nach der letzten Stunde, ob du eine Hausübung bekommen hast, zählt die Tage bis zum nächsten Test und plant, wann du lernst.</p>
+    <div class="ctas">
+      <a class="pill" href="app/">App öffnen</a>
+      <a class="more" href="#installieren">Aufs Handy holen</a>
     </div>
-    <ol class="day">
-      <li><time class="num">13:15</time><h3>Die letzte Stunde ist aus</h3><p>Stundo weiß, wann an jedem Tag dein Unterricht endet. In den Ferien und am Wochenende bleibt es still.</p></li>
-      <li><time class="num">13:20</time><h3>Eine kurze Frage</h3><p>„Hast du heute eine Hausübung bekommen?“ Nur diese eine Mitteilung am Tag, sonst nichts.</p></li>
-      <li><time class="num">13:21</time><h3>Ein Tipp, erledigt</h3><p>„Keine HÜ“ oder Fach wählen und kurz notieren. Das Abgabedatum schlägt Stundo selbst vor: die nächste Stunde im Fach.</p></li>
-    </ol>
+    <p class="facts">Kostenlos. Ohne Konto. Für iPhone, Android und Laptop.</p>
   </div>
-</section>
 
-<section class="block" id="funktionen">
-  <div class="wrap">
-    <div class="sec">
-      <div><p class="label small"><span>Funktionen</span></p><h2>Alles für die Schule an einem Ort.</h2></div>
-      <p>Hausübungen, Tests und Stundenplan hängen zusammen. Darum stehen sie bei Stundo auch zusammen.</p>
+  <div class="stage" aria-label="Vorschau: Stundo am Laptop und auf dem Sperrbildschirm des Handys" role="img">
+    <div class="laptop" aria-hidden="true">
+      <div class="screen">
+        <div class="ui">
+          <div class="bar"><div><b>Heute</b><small>Montag, 7.12.</small></div><span class="gear">⚙</span></div>
+          <div class="cols">
+            <div>
+              <div class="uc ask"><b>Schule aus. Hast du heute eine HÜ bekommen?</b><p>Letzte Stunde: Informatik bis 13:15</p><div class="btns"><span>Keine HÜ</span><span>+ HÜ eintragen</span></div></div>
+              <h4 style="margin-top:16px">Bald fällig</h4>
+              <div class="uc" style="padding:4px 14px">
+                <div class="row"><i class="box"></i><span class="chip" style="--h:215">M</span><span class="t">Buch S. 42, Nr. 3–5</span><em class="soon">morgen</em></div>
+                <div class="row"><i class="box"></i><span class="chip" style="--h:140">E</span><span class="t">Vokabeln Unit 4</span><em>Do</em></div>
+                <div class="row"><i class="box"></i><span class="chip" style="--h:20">D</span><span class="t">Erörterung fertig schreiben</span><em>Fr</em></div>
+              </div>
+            </div>
+            <div class="side">
+              <h4>Nächste Tests</h4>
+              <div class="uc" style="padding:4px 14px">
+                <div class="test"><strong class="num">2</strong><div><b>Mathe-Test</b><small>Integralrechnung · Lernplan 2 von 4</small></div></div>
+                <div class="test"><strong class="num">9</strong><div><b>Englisch-Schularbeit</b><small>Stoff fehlt noch</small></div></div>
+              </div>
+              <h4>Heute lernen</h4>
+              <div class="uc"><div class="row" style="padding:0"><i class="box"></i><span class="chip" style="--h:215">M</span><span class="t">Flächen zwischen Kurven</span></div></div>
+              <h4>Morgen</h4>
+              <div class="lessons"><span>M</span><span>Ph</span><span>Inf</span><span>E</span><span>Bio</span></div>
+            </div>
+          </div>
+          <div class="tabs"><span class="on">Heute</span><span>HÜs</span><span>Tests</span><span>Stundenplan</span></div>
+        </div>
+      </div>
+      <div class="base"></div>
     </div>
-    <div class="cells">
-      <div class="cell wide">
-        <div>
-          <span class="no">01</span>
-          <h3>Lernplan bis zum Test</h3>
-          <p>Stoff eintragen, und Stundo verteilt ihn auf die Tage bis zum Test. Andere Tests und offene Hausübungen werden mitgedacht. Die Aufgabe für heute kommt als Mitteilung.</p>
-        </div>
-        <div class="lp" aria-hidden="true">
-          <div class="on"><i></i><em>Di 08.12.</em><span>Stammfunktionen, 10 Beispiele</span></div>
-          <div class="on"><i></i><em>Mi 09.12.</em><span>Bestimmtes Integral, 6.2</span></div>
-          <div><i></i><em>Fr 11.12.</em><span>Flächen zwischen Kurven</span></div>
-          <div class="last"><i></i><em>Mi 16.12.</em><span>Mathe-Test</span></div>
-        </div>
-      </div>
-      <div class="cell"><span class="no">02</span><h3>Tests mit Countdown</h3><p>Sieben Tage vorher fragt Stundo nach dem Stoff, am Vortag kommt eine Erinnerung.</p></div>
-      <div class="cell">
-        <span class="no">03</span><h3>Dein Stundenplan, verbunden</h3>
-        <p>Per Kalender-Link, als Foto oder selbst eingetragen. Tests und fällige Hausübungen stehen direkt in der Stunde.</p>
-        <div class="src"><span>WebUntis</span><span>EduPage</span><span>Google Kalender</span><span>Foto</span></div>
-      </div>
-      <div class="cell"><span class="no">04</span><h3>Hausübungen</h3><p>Eintragen, abhaken, sortiert nach Fälligkeit. Was überfällig ist, fällt auf.</p></div>
-      <div class="cell"><span class="no">05</span><h3>Laptop und Handy synchron</h3><p>Ein Sync-Code verbindet deine Geräte. Kein Konto, keine E-Mail, kein Passwort.</p></div>
-      <div class="cell wide full">
-        <div><span class="no">06</span><h3>Widgets fürs iPhone</h3></div>
-        <p>Hausübungen und Tests auf dem Home- und Sperrbildschirm. „Keine HÜ“ und „HÜ eintragen“ gehen direkt im Widget, mit Siri oder über den Action-Button.</p>
+    <div class="phone" aria-hidden="true">
+      <div class="lock">
+        <div class="island"></div>
+        <div class="date">Montag, 7. Dezember</div>
+        <div class="time num">13:20</div>
+        <div class="noti"><img src="icons/icon-192.png" alt=""><div style="flex:1"><b>Stundo <span>jetzt</span></b>Schule aus. Hast du heute eine HÜ bekommen?</div></div>
+        <div class="bar2"></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="installieren">
-  <div class="wrap">
-    <div class="sec">
-      <div><p class="label small"><span>Installieren</span></p><h2>In einer Minute eingerichtet.</h2></div>
-      <p>Stundo ist eine Web-App. Du brauchst keinen App Store und startest sie trotzdem wie jede andere App vom Home-Bildschirm.</p>
-    </div>
-    <div class="seg" role="tablist">
-      <button role="tab" aria-selected="true" data-t="ios">iPhone</button>
-      <button role="tab" aria-selected="false" data-t="desk">Laptop &amp; Android</button>
-    </div>
-    <ol class="steps" id="t-ios">
-      <li class="step"><h3>In Safari öffnen</h3><p>Diese Seite auf dem iPhone in Safari aufrufen.</p></li>
-      <li class="step"><h3>Zum Home-Bildschirm</h3><p>„Teilen“ antippen, dann „Zum Home-Bildschirm“.</p></li>
-      <li class="step"><h3>Mitteilungen erlauben</h3><p>Stundo vom Home-Bildschirm starten und in den Einstellungen einschalten.</p></li>
-      <li class="step"><h3>Stundenplan verbinden</h3><p>WebUntis-Link einfügen oder ein Foto machen. Optional den Sync-Code vom Laptop.</p></li>
-    </ol>
-    <ol class="steps" id="t-desk" hidden>
-      <li class="step"><h3>App öffnen</h3><p><a href="app/">Stundo</a> in Chrome oder Edge aufrufen.</p></li>
-      <li class="step"><h3>Installieren</h3><p>Installieren-Symbol in der Adressleiste (Android: Menü → „App installieren“).</p></li>
-      <li class="step"><h3>Mitteilungen erlauben</h3><p>In den Einstellungen einschalten. Hier mit Knöpfen zum direkten Antworten.</p></li>
-      <li class="step"><h3>Lernplan aktivieren</h3><p>Einen kostenlosen <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini-Schlüssel</a> eintragen.</p></li>
-    </ol>
-    <p class="note">Mitteilungen auf dem iPhone gehen ab iOS 16.4 und nur, wenn Stundo vom Home-Bildschirm gestartet wird.</p>
+<!-- Auf einen Blick -->
+<section class="section glance" id="ueberblick" aria-labelledby="h-glance">
+  <div class="wrap head" data-r>
+    <h2 id="h-glance">Auf einen Blick</h2>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Funktionen im Überblick, seitlich scrollbar">
+    <article class="tile">
+      <p class="k">Nach Schulschluss</p>
+      <h3>Eine Frage, kurz nach der letzten Stunde.</h3>
+      <div class="art"><div class="mini"><b>Schule aus.</b><p>Hast du heute eine Hausübung bekommen?</p><div class="two"><span>Keine HÜ</span><span>Eintragen</span></div></div></div>
+    </article>
+    <article class="tile dark">
+      <p class="k">Abgabedatum</p>
+      <h3>Stundo schlägt die nächste Stunde im Fach vor.</h3>
+      <div class="art"><div class="mini"><b>HÜ in Mathe</b><p>Bis wann?</p><div class="two"><span>Morgen</span><span>Do, nächste Stunde</span></div></div></div>
+    </article>
+    <article class="tile">
+      <p class="k">Tests</p>
+      <h3>Ein Countdown für jeden Test.</h3>
+      <div class="art"><p class="big-num num">2<small>Tage bis zum Mathe-Test</small></p></div>
+    </article>
+    <article class="tile dark">
+      <p class="k">Lernplan mit KI</p>
+      <h3>Der Stoff, verteilt auf die Tage davor.</h3>
+      <div class="art"><ul class="plan">
+        <li class="on"><i></i><em>Di 1.12.</em><span>Stammfunktionen</span></li>
+        <li class="on"><i></i><em>Mi 2.12.</em><span>Bestimmtes Integral</span></li>
+        <li><i></i><em>Fr 4.12.</em><span>Flächen zwischen Kurven</span></li>
+        <li><i></i><em>Mi 9.12.</em><span>Mathe-Test</span></li>
+      </ul></div>
+    </article>
+    <article class="tile">
+      <p class="k">Stundenplan</p>
+      <h3>Per Link, Datei, Foto oder von Hand.</h3>
+      <div class="art"><div class="tags"><span>WebUntis</span><span>iCal-Link</span><span>.ics-Datei</span><span>EduPage per Foto</span><span>Screenshot</span><span>Selbst eintragen</span></div></div>
+    </article>
+    <article class="tile dark">
+      <p class="k">Sync</p>
+      <h3>Laptop und Handy mit einem Code verbunden.</h3>
+      <div class="art"><div class="code">K7Q2 · M4XA · …</div><p>Kein Konto, keine E-Mail, kein Passwort.</p></div>
+    </article>
+    <article class="tile">
+      <p class="k">iPhone-Widgets</p>
+      <h3>HÜs und Tests auf dem Home-Bildschirm.</h3>
+      <div class="art"><div class="wgt">
+        <div><b>Stundo</b><strong class="num">1</strong><small>HÜ bis morgen</small><span>Mathe-Test in 2 Tagen</span></div>
+        <div><b>Stundo</b><p class="q">Schule aus. HÜ bekommen?</p><span>Tippen: Ja · Nein</span></div>
+      </div></div>
+    </article>
+  </div>
+  <div class="arrows no-js-hide" aria-hidden="false">
+    <button type="button" data-dir="-1" aria-label="Zurück"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button type="button" data-dir="1" aria-label="Weiter"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button>
   </div>
 </section>
 
-<section class="block" id="fragen">
-  <div class="wrap faq-grid">
-    <div class="sec">
-      <div><p class="label small"><span>Fragen</span></p><h2>Häufige Fragen</h2></div>
-      <p>Noch etwas offen? Schreib ein Issue auf <a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener" style="color:var(--blue)">GitHub</a>.</p>
+<!-- Zahlen -->
+<section class="section" aria-label="Stundo in Zahlen">
+  <div class="wrap">
+    <ul class="stats">
+      <li data-r><strong class="num">0 €</strong><span>Kosten, keine Werbung</span></li>
+      <li data-r><strong class="num">5 Min.</strong><span>nach der letzten Stunde kommt die Frage</span></li>
+      <li data-r><strong class="num">7 Tage</strong><span>vor jedem Test fragt Stundo nach dem Stoff</span></li>
+      <li data-r><strong class="num">0</strong><span>Konten, E-Mails und Passwörter</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Wichtigste Funktion -->
+<section class="section black" id="schulschluss" aria-labelledby="h-ask">
+  <div class="wrap">
+    <div class="head" data-r>
+      <p class="name">Frage nach Schulschluss</p>
+      <h2 id="h-ask">Stundo meldet sich, wenn die Schule aus ist.</h2>
+      <p>Stundo kennt deinen Stundenplan. Fünf Minuten nach der letzten Stunde kommt eine Frage, genau dann, wenn du die Hausübung noch im Kopf hast. In den Ferien und am Wochenende bleibt es still.</p>
     </div>
+    <div class="day" id="day" aria-hidden="true">
+      <div class="track">
+        <div><span>1.</span><b>D</b></div><div><span>2.</span><b>Bio</b></div><div><span>3.</span><b>M</b></div>
+        <div><span>4.</span><b>E</b></div><div><span>5.</span><b>GW</b></div><div><span>6.</span><b>Inf</b></div>
+        <div class="after"><span>13:20 · Stundo</span><b>Hast du heute eine HÜ bekommen?</b></div>
+      </div>
+      <div class="times"><span>08:00</span><span>08:50</span><span>09:55</span><span>10:45</span><span>11:40</span><span>12:30</span><span>13:15 Schulschluss</span></div>
+    </div>
+    <ol class="flow">
+      <li data-r><time class="num">13:15</time><h3>Die letzte Stunde endet</h3><p>Stundo weiß, wann an jedem Tag dein Unterricht aus ist.</p></li>
+      <li data-r><time class="num">13:20</time><h3>Eine Frage</h3><p>„Hast du heute eine HÜ bekommen?“ Hast du schon geantwortet, kommt nichts.</p></li>
+      <li data-r><time class="num">13:21</time><h3>Erledigt</h3><p>„Keine HÜ“ antippen oder Fach wählen und kurz notieren. Das Abgabedatum ist schon vorgeschlagen.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Weitere Funktionen -->
+<section class="section grey" id="funktionen" aria-labelledby="h-more">
+  <div class="wrap">
+    <div class="head center" data-r>
+      <h2 id="h-more">Weitere Funktionen</h2>
+      <p>Hausübungen, Tests und Stundenplan hängen zusammen. Darum stehen sie bei Stundo an einem Ort.</p>
+    </div>
+    <div class="bento">
+      <article class="card w4 split" data-r>
+        <div><p class="k">Lernplan</p><h3>Von heute bis zum Test.</h3><p style="margin-top:12px">Stoff eintragen, und die KI (Google Gemini) verteilt ihn auf die Tage bis zum Test. Andere Tests und offene Hausübungen werden mitgedacht. Die Aufgabe für heute kommt als Mitteilung.</p></div>
+        <ul class="plan">
+          <li class="on"><i></i><em>Di 1.12.</em><span>Stammfunktionen, 10 Beispiele</span></li>
+          <li class="on"><i></i><em>Mi 2.12.</em><span>Bestimmtes Integral</span></li>
+          <li><i></i><em>Fr 4.12.</em><span>Flächen zwischen Kurven</span></li>
+          <li><i></i><em>Mi 9.12.</em><span>Mathe-Test</span></li>
+        </ul>
+      </article>
+      <article class="card w2" data-r><p class="k">Tests</p><h3>Erinnerung zweimal.</h3><p>Sieben Tage vorher fragt Stundo nach dem Stoff, am Vortag kommt eine Erinnerung.</p></article>
+      <article class="card w2" data-r><p class="k">Hausübungen</p><h3>Sortiert nach Fälligkeit.</h3><p>Eintragen, bearbeiten, abhaken. Was überfällig ist, fällt auf.</p></article>
+      <article class="card w2" data-r><p class="k">Stundenplan</p><h3>Tests und HÜs in der Stunde.</h3><p>Im Stundenplan steht direkt, in welcher Stunde ein Test ist und welche HÜ fällig ist. Ferien und Pausen für Mitteilungen lassen sich einstellen.</p></article>
+      <article class="card w2" data-r><p class="k">Offline</p><h3>Startet wie eine App.</h3><p>Stundo liegt auf dem Home-Bildschirm und öffnet auch ohne Netz. Sobald du wieder online bist, wird abgeglichen.</p></article>
+      <article class="card w6 split" data-r>
+        <div><p class="k">iPhone-Extras</p><h3>Widgets, Siri und Action-Button.</h3></div>
+        <p>Mit der kostenlosen App Scriptable zeigt Stundo deine HÜs und Tests auf dem Home- und Sperrbildschirm. „Keine HÜ“ und „HÜ eintragen“ gehen auch über Kurzbefehle, Siri und den Action-Button. Anleitung und Skript stehen in der App unter Einstellungen → iPhone-Extras.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Datenschutz -->
+<section class="section" aria-labelledby="h-trust">
+  <div class="wrap">
+    <div class="head" data-r>
+      <h2 id="h-trust">Deine Daten bleiben deine.</h2>
+      <p>Stundo hat keine Konten, keine Cookies, keine Werbung und kein Tracking.</p>
+    </div>
+    <ul class="trust">
+      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Nur mit deinem Code</h3><p>Deine Einträge liegen auf deinem Gerät und, für den Sync, auf einem Server bei Cloudflare. Erreichbar sind sie nur über deinen zufälligen Sync-Code.</p></li>
+      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg><h3>Kein Name, keine E-Mail</h3><p>Stundo speichert weder Name noch E-Mail-Adresse noch Passwort. Gelöschte Einträge werden nach 60 Tagen endgültig entfernt.</p></li>
+      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M14 5l-4 14"/></svg><h3>Offener Quellcode</h3><p>Der ganze Code ist auf GitHub einsehbar. Details stehen in der <a href="datenschutz/">Datenschutzerklärung</a>.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Installieren -->
+<section class="section grey" id="installieren" aria-labelledby="h-inst">
+  <div class="wrap center">
+    <div class="head" data-r>
+      <h2 id="h-inst">In einer Minute eingerichtet.</h2>
+      <p>Stundo ist eine Web-App. Du brauchst keinen App Store und startest sie trotzdem vom Home-Bildschirm.</p>
+    </div>
+    <div class="seg seg-tabs no-js-hide" role="tablist" aria-label="Gerät">
+      <button type="button" role="tab" aria-selected="true" aria-controls="t-ios" data-t="ios">iPhone</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="t-desk" data-t="desk">Laptop und Android</button>
+    </div>
+    <h3 class="no-js-title">iPhone</h3>
+    <ol class="steps" id="t-ios" role="tabpanel">
+      <li><h3>In Safari öffnen</h3><p>Diese Seite auf dem iPhone in Safari aufrufen.</p></li>
+      <li><h3>Zum Home-Bildschirm</h3><p>„Teilen“ antippen, dann „Zum Home-Bildschirm“.</p></li>
+      <li><h3>Mitteilungen erlauben</h3><p>Stundo vom Home-Bildschirm starten und in den Einstellungen einschalten.<sup>1</sup></p></li>
+      <li><h3>Stundenplan verbinden</h3><p>WebUntis-Link einfügen oder ein Foto machen. Optional den Sync-Code vom Laptop.</p></li>
+    </ol>
+    <h3 class="no-js-title">Laptop und Android</h3>
+    <ol class="steps" id="t-desk" role="tabpanel">
+      <li><h3>App öffnen</h3><p><a href="app/">Stundo</a> in Chrome oder Edge aufrufen.</p></li>
+      <li><h3>Installieren</h3><p>Installieren-Symbol in der Adressleiste. Auf Android: Menü → „App installieren“.</p></li>
+      <li><h3>Mitteilungen erlauben</h3><p>In den Einstellungen einschalten. Hier antwortest du direkt mit Knöpfen in der Mitteilung.</p></li>
+      <li><h3>Lernplan aktivieren</h3><p>Einen kostenlosen <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini-Schlüssel</a> eintragen.<sup>2</sup></p></li>
+    </ol>
+    <p class="ctas" style="margin-top:48px"><a class="pill" href="app/">App öffnen</a></p>
+  </div>
+</section>
+
+<!-- Fragen -->
+<section class="section" id="fragen" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="head center" data-r><h2 id="h-faq">Häufige Fragen</h2></div>
     <div class="faq">
       <details><summary>Kostet Stundo etwas?</summary><p>Nein. Stundo ist kostenlos und hat keine Werbung. Für den Lernplan nutzt du einen eigenen, kostenlosen Schlüssel von Google Gemini.</p></details>
-      <details><summary>Funktioniert Stundo mit meinem Stundenplan?</summary><p>Ja. Mit WebUntis und allen Systemen, die einen Kalender-Link (iCal) anbieten, verbindest du ihn direkt. Bei EduPage, Schoolfox oder einem Stundenplan auf Papier machst du ein Foto oder einen Screenshot, und die KI liest ihn aus. Du kannst ihn auch selbst eintragen.</p></details>
+      <details><summary>Funktioniert Stundo mit meinem Stundenplan?</summary><p>Mit WebUntis und allen Systemen, die einen Kalender-Link (iCal) anbieten, verbindest du ihn direkt. Bei EduPage, Schoolfox oder einem Stundenplan auf Papier machst du ein Foto oder einen Screenshot, und die KI liest ihn aus. Du kannst ihn auch selbst eintragen.</p></details>
       <details><summary>Brauche ich ein Konto?</summary><p>Nein. Deine Geräte werden über einen zufälligen Sync-Code verbunden. Es werden weder Name noch E-Mail-Adresse gespeichert.</p></details>
       <details><summary>Warum hat die Mitteilung am iPhone keine Knöpfe?</summary><p>Apple erlaubt Knöpfe in Mitteilungen nur für Apps aus dem App Store. Auf dem iPhone öffnet ein Tipp auf die Mitteilung direkt das Fenster mit „Keine HÜ“ und „HÜ eintragen“. Am Laptop und auf Android antwortest du direkt in der Mitteilung.</p></details>
-      <details><summary>Gibt es Widgets fürs iPhone?</summary><p>Ja. Mit der kostenlosen App Scriptable bekommst du Stundo-Widgets für Home- und Sperrbildschirm. Das mittlere Widget hat die Knöpfe „Keine HÜ“ und „HÜ eintragen“, und über Kurzbefehle geht es auch mit Siri und dem Action-Button. Die Anleitung und das fertige Skript findest du in der App unter ⚙️ → iPhone-Extras.</p></details>
+      <details><summary>Gibt es Widgets fürs iPhone?</summary><p>Ja. Mit der kostenlosen App Scriptable bekommst du Stundo-Widgets für Home- und Sperrbildschirm. Das mittlere Widget hat die Knöpfe „Keine HÜ“ und „HÜ eintragen“, und über Kurzbefehle geht es auch mit Siri und dem Action-Button. Anleitung und Skript findest du in der App unter Einstellungen → iPhone-Extras.</p></details>
       <details><summary>Wo sind meine Daten gespeichert?</summary><p>Auf deinem Gerät und, damit der Sync funktioniert, auf einem Server bei Cloudflare. Mehr dazu in der <a href="datenschutz/">Datenschutzerklärung</a>.</p></details>
     </div>
   </div>
 </section>
+
+<!-- Abschluss -->
+<section class="end grey">
+  <div class="wrap" data-r>
+    <img src="icons/icon-512.png" alt="" width="96" height="96">
+    <h2>Bereit für die nächste HÜ.</h2>
+    <p>Kostenlos, ohne Konto, in einer Minute eingerichtet.</p>
+    <div class="ctas"><a class="pill" href="app/">App öffnen</a><a class="more" href="#installieren">Anleitung</a></div>
+  </div>
+</section>
+
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <span class="sp"><img src="icons/icon-192.png" alt="">Stundo · gebaut von xeminz</span>
-    <a href="app/">App</a>
-    <a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener">GitHub</a>
-    <a href="impressum/">Impressum</a>
-    <a href="datenschutz/">Datenschutz</a>
+    <div class="notes">
+      <ol>
+        <li>Mitteilungen auf dem iPhone gehen ab iOS 16.4 und nur, wenn Stundo vom Home-Bildschirm gestartet wird.</li>
+        <li>Lernplan und das Auslesen von Stundenplan-Fotos laufen über Google Gemini mit deinem eigenen Schlüssel. Die KI kann Fehler machen.</li>
+      </ol>
+      <p>Erinnerungen werden nach bestem Wissen verschickt. Verlass dich bei wichtigen Terminen nicht allein auf Stundo.</p>
+    </div>
+    <div class="cols">
+      <div><h3>Stundo</h3><ul><li><a href="app/">App öffnen</a></li><li><a href="#ueberblick">Überblick</a></li><li><a href="#funktionen">Funktionen</a></li></ul></div>
+      <div><h3>Einrichten</h3><ul><li><a href="#installieren">Installieren</a></li><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini-Schlüssel</a></li><li><a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a></li></ul></div>
+      <div><h3>Hilfe</h3><ul><li><a href="#fragen">Häufige Fragen</a></li><li><a href="https://github.com/xeminz/stundo/issues" target="_blank" rel="noopener">Problem melden</a></li><li><a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener">Quellcode</a></li></ul></div>
+      <div><h3>Rechtliches</h3><ul><li><a href="impressum/">Impressum</a></li><li><a href="datenschutz/">Datenschutz</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Stundo · gebaut von xeminz</span><a href="impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></div>
   </div>
 </footer>
 
 <script>
-  document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-    document.getElementById("t-ios").hidden = b.dataset.t !== "ios";
-    document.getElementById("t-desk").hidden = b.dataset.t !== "desk";
-  }));
-  if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))
-    document.querySelector('.seg [data-t="desk"]').click();
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+
+  // Geräte im Hero sanft hereinskalieren
+  requestAnimationFrame(() => requestAnimationFrame(() => $(".stage")?.classList.add("in")));
+
+  // Einblenden beim Scrollen
+  const io = new IntersectionObserver((es) => {
+    let i = 0;
+    for (const e of es) if (e.isIntersecting) { e.target.style.setProperty("--d", Math.min(i++, 4) * 90 + "ms"); e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -12% 0px" });
+  $$("[data-r]").forEach((el) => io.observe(el));
+  const day = $("#day");
+  if (day) { $$(".track > div").forEach((d, i) => d.style.setProperty("--d", i * 120 + (i === 6 ? 300 : 0) + "ms")); io.observe(day); }
+
+  // Karten-Leiste mit Pfeilen
+  const rail = $("#rail"), [prev, next] = $$(".arrows button");
+  const tiles = [...rail.querySelectorAll(".tile")];
+  const upd = () => { prev.disabled = rail.scrollLeft < 8; next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; };
+  // genau zur nächsten bzw. vorigen Karte springen (verträgt sich mit dem Einrasten)
+  const go = (dir) => {
+    const base = tiles[0].offsetLeft, x = rail.scrollLeft;
+    const pos = tiles.map((t) => t.offsetLeft - base);
+    const i = dir > 0 ? pos.findIndex((p) => p > x + 4) : pos.findLastIndex((p) => p < x - 4);
+    const t = tiles[i < 0 ? (dir > 0 ? tiles.length - 1 : 0) : i];
+    rail.scrollTo({ left: t.offsetLeft - base, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  [prev, next].forEach((b) => b.addEventListener("click", () => go(+b.dataset.dir)));
+  rail.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+
+  // Installieren: iPhone oder Laptop
+  const tabs = $$(".seg button");
+  const show = (t) => { tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.t === t))); $("#t-ios").hidden = t !== "ios"; $("#t-desk").hidden = t !== "desk"; };
+  tabs.forEach((b) => b.addEventListener("click", () => show(b.dataset.t)));
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  show(ios ? "ios" : "desk");
+
+  // Aktiven Abschnitt in der Leiste markieren
+  const links = $$('.nav nav a[href^="#"]'), secs = links.map((a) => document.getElementById(a.hash.slice(1)));
+  const onScroll = () => { let cur = -1; secs.forEach((s, k) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = k; });
+    links.forEach((a, k) => k === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+})();
 </script>
 </body>
 </html>

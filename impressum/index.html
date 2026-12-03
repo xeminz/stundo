@@ -6,19 +6,25 @@
 <title>Impressum – Stundo</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="../icons/favicon-32.png">
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../legal.css">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../site.css">
 </head>
 <body>
-<div class="nav"><div class="bar">
-  <a class="logo" href="../"><img src="../icons/icon-192.png" alt="">Stundo</a>
-  <a href="../impressum/" aria-current="page">Impressum</a>
-  <a href="../datenschutz/">Datenschutz</a>
-  <a class="pill" href="../app/">App öffnen</a>
-</div></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icons/icon-192.png" alt="" width="26" height="26">Stundo</a>
+    <nav aria-label="Rechtliches">
+      <a href="../impressum/" aria-current="page">Impressum</a>
+      <a href="../datenschutz/">Datenschutz</a>
+    </nav>
+    <a class="small-btn" href="../app/">Öffnen</a>
+  </div>
+</header>
 
-<main>
-  <div class="kicker">Rechtliches</div>
+<main class="doc">
+<div class="wrap">
+  <p class="eyebrow">Rechtliches</p>
   <h1>Impressum</h1>
 
   <div class="box">
@@ -41,13 +47,19 @@
 
   <h2>Urheberrecht</h2>
   <p>Texte, Gestaltung und Quellcode von Stundo stammen von mir. Die verwendeten Schriften (Fraunces, Inter) stehen unter der SIL Open Font License. WebUntis, EduPage und andere genannte Namen sind Marken ihrer jeweiligen Inhaber. Stundo steht in keiner Verbindung zu diesen Anbietern.</p>
+</div>
 </main>
 
-<footer>
-  <span>© 2026 Stundo</span>
-  <a href="../">Startseite</a>
-  <a href="../app/">App</a>
-  <a href="../datenschutz/">Datenschutz</a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Stundo</h3><ul><li><a href="../app/">App öffnen</a></li><li><a href="../#ueberblick">Überblick</a></li><li><a href="../#funktionen">Funktionen</a></li></ul></div>
+      <div><h3>Einrichten</h3><ul><li><a href="../#installieren">Installieren</a></li><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini-Schlüssel</a></li><li><a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a></li></ul></div>
+      <div><h3>Hilfe</h3><ul><li><a href="../#fragen">Häufige Fragen</a></li><li><a href="https://github.com/xeminz/stundo/issues" target="_blank" rel="noopener">Problem melden</a></li><li><a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener">Quellcode</a></li></ul></div>
+      <div><h3>Rechtliches</h3><ul><li><a href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Stundo · gebaut von xeminz</span><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+  </div>
 </footer>
 </body>
 </html>
