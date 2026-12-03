@@ -80,40 +80,44 @@
 
   .phone { position: absolute; right: 0; bottom: -2%; width: 21%; min-width: 150px; aspect-ratio: 1 / 2.05; container-type: inline-size;
     border-radius: 14.6% / 7.1%;
-    background: linear-gradient(90deg, #5e4b3d 0%, #dcc8b4 1.1%, #9c826d 3%, #b39a85 50%, #9c826d 97%, #dcc8b4 98.9%, #5e4b3d 100%);
-    box-shadow: inset 0 0 0 .5px rgba(50, 36, 26, .7), inset 0 1.5px .5px rgba(255, 246, 236, .6), inset 0 -1px .5px rgba(60, 44, 32, .5),
-      0 2px 3px rgba(0, 0, 0, .12), 0 24px 40px -18px rgba(0, 0, 0, .38), 0 60px 80px -50px rgba(0, 0, 0, .45); }
+    background: linear-gradient(90deg, #1c1c1e 0%, #8e8e93 1.1%, #3a3a3c 3%, #4a4a4d 50%, #3a3a3c 97%, #8e8e93 98.9%, #1c1c1e 100%);
+    box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .8), inset 0 1.5px .5px rgba(255, 255, 255, .32), inset 0 -1px .5px rgba(0, 0, 0, .6),
+      0 2px 3px rgba(0, 0, 0, .14), 0 24px 40px -18px rgba(0, 0, 0, .42), 0 60px 80px -50px rgba(0, 0, 0, .5); }
   .phone .bezel { position: absolute; inset: .54% 1.1%; border-radius: 13.8% / 6.66%; background: #000; padding: 2%; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .08); }
-  .phone .key { position: absolute; width: .9%; border-radius: 1px; background: linear-gradient(90deg, #8d7562, #c9b29c); }
+  .phone .key { position: absolute; width: .9%; border-radius: 1px; background: linear-gradient(90deg, #2c2c2e, #6e6e73); }
   .phone .key.act { left: -.75%; top: 17%; height: 3.4%; }
   .phone .key.vup { left: -.75%; top: 23.5%; height: 6.6%; }
   .phone .key.vdn { left: -.75%; top: 31.5%; height: 6.6%; }
-  .phone .key.pwr { right: -.75%; top: 26%; height: 10.5%; background: linear-gradient(270deg, #8d7562, #c9b29c); }
-  .lock { position: relative; height: 100%; border-radius: 12.3% / 5.8%; overflow: hidden; color: #fff; text-align: center; background: #b89c82; }
+  .phone .key.pwr { right: -.75%; top: 26%; height: 10.5%; background: linear-gradient(270deg, #2c2c2e, #6e6e73); }
+  .lock { position: relative; height: 100%; border-radius: 12.3% / 5.8%; overflow: hidden; color: #fff; text-align: center; background: #050505; }
   .lock .wp { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .lock .status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 11.6cqi; padding: 2.6cqi 7.4cqi 0 9.4cqi;
+  .lock .status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 11.6cqi; padding: 2.6cqi 7.6cqi 0 9cqi;
     font-size: 3.9cqi; font-weight: 600; letter-spacing: -.01em; }
-  .lock .status .icons { display: flex; align-items: center; gap: 1.4cqi; }
+  .lock .status > span { display: flex; align-items: center; gap: 1.4cqi; }
   .lock .status svg { height: 2.9cqi; width: auto; fill: #fff; }
+  .lock .status .bell { height: 3.3cqi; }
+  .lock .bat { position: relative; display: grid; place-items: center; width: 6.6cqi; height: 3.3cqi; margin-right: .8cqi; border-radius: 1.1cqi;
+    background: linear-gradient(90deg, #fff 80%, rgba(255, 255, 255, .38) 80%); color: #000; font-size: 2.5cqi; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .lock .bat::after { content: ""; position: absolute; right: -.85cqi; top: 50%; translate: 0 -50%; width: .55cqi; height: 1.2cqi; border-radius: 0 1px 1px 0; background: rgba(255, 255, 255, .45); }
   .lock .island { position: absolute; z-index: 1; top: 2.9cqi; left: 50%; translate: -50% 0; width: 30%; height: 8.6cqi; border-radius: 99px; background: #000; }
   .lock .island::after { content: ""; position: absolute; right: 7%; top: 50%; translate: 0 -50%; width: 3.4cqi; height: 3.4cqi; border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #3b4a6b 0%, #141a2a 45%, #07080c 70%); box-shadow: 0 0 0 .4cqi #0c0c0e; }
   .lock .date, .lock .time, .noti, .lock .quick, .lock .bar2 { z-index: 1; }
-  .lock .date { position: relative; margin-top: 5.4cqi; font-size: 4.4cqi; font-weight: 600; letter-spacing: -.005em; color: rgba(255, 255, 255, .82);
-    text-shadow: 0 0 6px rgba(60, 40, 20, .18); }
-  .lock .time { position: relative; font-size: 22cqi; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.02;
-    color: rgba(255, 255, 255, .9); text-shadow: 0 1px 12px rgba(70, 45, 20, .16); }
-  .noti { position: absolute; left: 3.2%; right: 3.2%; bottom: 22.5%; display: flex; align-items: center; gap: 2.8cqi; padding: 3.2cqi 3.6cqi 3.4cqi; border-radius: 5.6cqi;
-    text-align: left; color: #1d1d1f; background: rgba(246, 242, 238, .62); backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%);
-    font-size: 3.9cqi; line-height: 1.3; letter-spacing: -.01em; box-shadow: 0 1px 6px rgba(60, 40, 20, .08); }
+  .lock .date { position: relative; margin-top: 8.6cqi; font-size: 4.7cqi; font-weight: 600; letter-spacing: -.005em; color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+  .lock .time { position: relative; display: block; width: 100%; height: auto; margin-top: 1.2cqi; overflow: visible; }
+  .noti { position: absolute; left: 3.2%; right: 3.2%; bottom: 23%; display: flex; align-items: center; gap: 2.8cqi; padding: 3.2cqi 3.6cqi 3.4cqi; border-radius: 5.6cqi;
+    text-align: left; color: #fff; background: rgba(38, 38, 40, .58); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+    font-size: 3.9cqi; line-height: 1.3; letter-spacing: -.01em; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .12), 0 2px 10px rgba(0, 0, 0, .3); }
   .noti img { width: 9cqi; height: 9cqi; border-radius: 2.1cqi; flex: none; align-self: flex-start; margin-top: .3cqi; }
   .noti .txt { flex: 1; min-width: 0; }
   .noti b { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
-  .noti b span { font-weight: 400; color: rgba(60, 60, 67, .6); font-size: .9em; }
-  .lock .quick { position: absolute; left: 10.5%; right: 10.5%; bottom: 6.6%; display: flex; justify-content: space-between; }
-  .lock .quick span { width: 12cqi; height: 12cqi; border-radius: 50%; display: grid; place-items: center; background: rgba(40, 28, 18, .26);
+  .noti b span { font-weight: 400; color: rgba(235, 235, 245, .6); font-size: .9em; }
+  .lock .quick { position: absolute; left: 11.4%; right: 11.4%; bottom: 6%; display: flex; justify-content: space-between; }
+  .lock .quick span { width: 14cqi; height: 14cqi; border-radius: 50%; display: grid; place-items: center; background: rgba(44, 44, 46, .5);
+    box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .16), inset 0 1px 1px rgba(255, 255, 255, .08);
     backdrop-filter: blur(10px) saturate(150%); -webkit-backdrop-filter: blur(10px) saturate(150%); }
-  .lock .quick svg { width: 5cqi; height: 5cqi; fill: #fff; }
+  .lock .quick svg { width: 6.4cqi; height: 6.4cqi; fill: #fff; }
   .lock .bar2 { position: absolute; bottom: 2%; left: 50%; translate: -50% 0; width: 35%; height: 1.3cqi; border-radius: 9px; background: rgba(255, 255, 255, .92); }
 
   .js .stage .laptop, .js .stage .phone { transition: opacity 1.2s var(--ease-out), scale 1.4s var(--ease-out), translate 1.4s var(--ease-out); }
@@ -379,37 +383,47 @@
         <div class="lock">
           <svg class="wp" viewBox="0 0 100 205" preserveAspectRatio="xMidYMid slice">
             <defs>
-              <linearGradient id="wpBg" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#8a6d55"/><stop offset=".3" stop-color="#a88b71"/><stop offset="1" stop-color="#c3a88e"/></linearGradient>
-              <linearGradient id="wpF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f0e6"/><stop offset=".14" stop-color="#e0cbb3"/><stop offset=".6" stop-color="#b0927a"/><stop offset="1" stop-color="#836650"/></linearGradient>
-              <linearGradient id="wpF1" href="#wpF" gradientUnits="userSpaceOnUse" x1="0" y1="68" x2="0" y2="160"/>
-              <linearGradient id="wpF2" href="#wpF" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="215"/>
-              <path id="wpP1" d="M-10 92C35 60 60 130 110 78V215H-10Z"/>
-              <path id="wpP2" d="M-10 165C40 135 65 190 110 150V215H-10Z"/>
-              <path id="wpP3" d="M40 215C55 196 80 196 110 176V215Z"/>
-              <linearGradient id="wpF3" href="#wpF" gradientUnits="userSpaceOnUse" x1="0" y1="178" x2="0" y2="225"/>
-              <radialGradient id="wpSheen" cx=".7" cy=".3" r=".8" gradientTransform="translate(.7 .3) scale(1 .6) rotate(-25) translate(-.7 -.3)"><stop offset="0" stop-color="#fff6ea" stop-opacity=".24"/><stop offset="1" stop-color="#fff6ea" stop-opacity="0"/></radialGradient>
-              <filter id="wpShade" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
-              <filter id="wpSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".35"/></filter>
+              <filter id="wpB2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.5"/></filter>
+              <filter id="wpB3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".15"/></filter>
+              <filter id="wpN" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="1" seed="4"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0"/></filter>
+              <radialGradient id="wpOrb" cx=".3" cy=".36" r=".75"><stop offset="0" stop-color="#4c4c50"/><stop offset=".5" stop-color="#232325"/><stop offset="1" stop-color="#080808"/></radialGradient>
+              <linearGradient id="wpRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <path id="wpT2" d="M90-12C80 22 118 44 98 78S112 104 120 108"/><path id="wpT4" d="M60-12C56 30 36 62 44 84S78 84 72 62"/><path id="wpT3" d="M62-12C76 30 16 50 30 98S84 138 120 148"/><path id="wpT5" d="M-16 110C14 102 26 136 8 162S-6 182 -16 186"/><path id="wpT6" d="M-16 166C22 140 54 182 118 190"/><path id="wpT7" d="M28 218C46 198 76 206 118 176"/>
             </defs>
-            <rect width="100" height="205" fill="url(#wpBg)"/>
-            <g filter="url(#wpSoft)">
-              <use href="#wpP1" y="-3" fill="#4a3526" fill-opacity=".3" filter="url(#wpShade)"/><use href="#wpP1" fill="url(#wpF1)"/>
-              <use href="#wpP2" y="-3" fill="#4a3526" fill-opacity=".3" filter="url(#wpShade)"/><use href="#wpP2" fill="url(#wpF2)"/>
-              <use href="#wpP3" y="-3" fill="#4a3526" fill-opacity=".3" filter="url(#wpShade)"/><use href="#wpP3" fill="url(#wpF3)"/>
-            </g>
-            <rect width="100" height="205" fill="url(#wpSheen)"/>
+            <rect width="100" height="205" fill="#060606"/>
+            <circle cx="108" cy="122" r="31" fill="url(#wpOrb)"/>
+            <path d="M82 152C74 128 82 104 104 92" fill="none" stroke="url(#wpRim)" stroke-width=".3"/>
+            <g fill="none" stroke-linecap="round"><g filter="url(#wpB2)"><use href="#wpT2" stroke="#0b0b0c" stroke-width="13"/><use href="#wpT2" stroke="#202022" stroke-width="9.36" x="-1.82" y="-0.91"/><use href="#wpT2" stroke="#333336" stroke-width="5.85" x="-3.12" y="-1.56"/><use href="#wpT2" stroke="#4e4e52" stroke-width="2.6" x="-4.03" y="-2.02"/></g><use href="#wpT2" stroke="url(#wpRim)" stroke-width=".3" x="6.11" y="2.86" filter="url(#wpB3)"/><g filter="url(#wpB2)"><use href="#wpT4" stroke="#0b0b0c" stroke-width="7"/><use href="#wpT4" stroke="#202022" stroke-width="5.04" x="-0.98" y="-0.49"/><use href="#wpT4" stroke="#333336" stroke-width="3.15" x="-1.68" y="-0.84"/><use href="#wpT4" stroke="#4e4e52" stroke-width="1.4" x="-2.17" y="-1.08"/></g><use href="#wpT4" stroke="url(#wpRim)" stroke-width=".3" x="3.29" y="1.54" filter="url(#wpB3)"/><g filter="url(#wpB2)"><use href="#wpT3" stroke="#0b0b0c" stroke-width="22"/><use href="#wpT3" stroke="#202022" stroke-width="15.84" x="-3.08" y="-1.54"/><use href="#wpT3" stroke="#333336" stroke-width="9.9" x="-5.28" y="-2.64"/><use href="#wpT3" stroke="#4e4e52" stroke-width="4.4" x="-6.82" y="-3.41"/></g><use href="#wpT3" stroke="url(#wpRim)" stroke-width=".3" x="10.34" y="4.84" filter="url(#wpB3)"/><g filter="url(#wpB2)"><use href="#wpT5" stroke="#0b0b0c" stroke-width="11"/><use href="#wpT5" stroke="#202022" stroke-width="7.92" x="-1.54" y="-0.77"/><use href="#wpT5" stroke="#333336" stroke-width="4.95" x="-2.64" y="-1.32"/><use href="#wpT5" stroke="#4e4e52" stroke-width="2.2" x="-3.41" y="-1.71"/></g><use href="#wpT5" stroke="url(#wpRim)" stroke-width=".3" x="5.17" y="2.42" filter="url(#wpB3)"/><g filter="url(#wpB2)"><use href="#wpT6" stroke="#0b0b0c" stroke-width="20"/><use href="#wpT6" stroke="#202022" stroke-width="14.4" x="-2.8" y="-1.4"/><use href="#wpT6" stroke="#333336" stroke-width="9" x="-4.8" y="-2.4"/><use href="#wpT6" stroke="#4e4e52" stroke-width="4" x="-6.2" y="-3.1"/></g><use href="#wpT6" stroke="url(#wpRim)" stroke-width=".3" x="9.4" y="4.4" filter="url(#wpB3)"/><g filter="url(#wpB2)"><use href="#wpT7" stroke="#0b0b0c" stroke-width="10"/><use href="#wpT7" stroke="#202022" stroke-width="7.2" x="-1.4" y="-0.7"/><use href="#wpT7" stroke="#333336" stroke-width="4.5" x="-2.4" y="-1.2"/><use href="#wpT7" stroke="#4e4e52" stroke-width="2" x="-3.1" y="-1.55"/></g><use href="#wpT7" stroke="url(#wpRim)" stroke-width=".3" x="4.7" y="2.2" filter="url(#wpB3)"/></g>
+            <rect width="100" height="205" filter="url(#wpN)"/>
           </svg>
           <div class="island"></div>
           <div class="status">
-            <span>A1</span>
-            <span class="icons">
-              <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <span>A1 WiFi<svg class="bell" viewBox="0 0 14 14"><path d="M7 1.4c-2.2 0-3.8 1.7-3.8 3.9v2.4L2 9.8h10L10.8 7.7V5.3C10.8 3.1 9.2 1.4 7 1.4Zm-1.5 9.3a1.5 1.5 0 0 0 3 0Z"/><path d="M1.6 1.6 12.4 12.4" stroke="#000" stroke-width="2.4"/><path d="M1.6 1.6 12.4 12.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+            <span>
+              <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg>
               <svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg>
-              <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.6"/><rect x="24" y="4" width="1.8" height="4" rx=".9" fill-opacity=".5"/></svg>
+              <b class="bat">80</b>
             </span>
           </div>
-          <div class="date">Montag, 7. Dezember</div>
-          <div class="time num">13:20</div>
+          <div class="date">Mo. 7. Dez.</div>
+          <svg class="time" viewBox="0 0 100 64">
+            <defs>
+              <g id="ckD" fill="none">
+                <path d="M9.6 14.2 14.6 4.5H17V62"/>
+                <path d="M25 12v-1a6.5 6.5 0 0 1 13 0v13a7 7 0 0 1-7 7h-3.5M27.5 31H31a7 7 0 0 1 7 7v15a6.5 6.5 0 0 1-13 0v-1"/>
+                <path d="M47 19.5h0M47 44.5h0" stroke-linecap="round"/>
+                <path d="M56 12v-1a6.5 6.5 0 0 1 13 0v9c0 4-1 7-2.6 11L56 59.5h15.5"/>
+                <rect x="77" y="4.5" width="13" height="55" rx="6.5"/>
+              </g>
+              <linearGradient id="ckBody" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#9c9ca1"/><stop offset=".5" stop-color="#7a7a7f"/><stop offset="1" stop-color="#5e5e63"/></linearGradient>
+              <filter id="ckSh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy=".6" stdDeviation=".8" flood-color="#000" flood-opacity=".55"/></filter>
+            </defs>
+            <g opacity=".76" filter="url(#ckSh)">
+              <use href="#ckD" stroke="#202022" stroke-width="5" x=".3" y=".4"/>
+              <use href="#ckD" stroke="#c4c4c9" stroke-width="5" x="-.2" y="-.25"/>
+              <use href="#ckD" stroke="url(#ckBody)" stroke-width="4.3" x=".12" y=".12"/>
+            </g>
+          </svg>
           <div class="noti"><img src="icons/icon-192.png" alt=""><div class="txt"><b>Stundo <span>jetzt</span></b>Schule aus. Hast du heute eine HÜ bekommen?</div></div>
           <div class="quick">
             <span><svg viewBox="0 0 24 24"><path d="M8 2h8v4l-2 3v13h-4V9L8 6V2Zm3 10v3h2v-3h-2Z"/></svg></span>
