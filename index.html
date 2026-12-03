@@ -74,19 +74,37 @@
   .ui .tabs { display: flex; justify-content: space-around; border-top: 1px solid var(--l); padding: 8px 0 10px; color: var(--m); font-size: 11px; }
   .ui .tabs span.on { color: var(--a); font-weight: 600; }
 
-  .phone { position: absolute; right: 0; bottom: 0; width: 21%; min-width: 150px; aspect-ratio: 9 / 19.2; border-radius: 15% / 7.2%; background: #0b0b0c; padding: 3.2%;
-    box-shadow: 0 0 0 1px #3a3a3c inset, 0 30px 60px -30px rgba(0,0,0,.6); container-type: inline-size; }
-  .lock { height: 100%; border-radius: 12.5% / 6%; overflow: hidden; position: relative; color: #fff; text-align: center;
-    background: radial-gradient(120% 70% at 20% 0%, #4b6fd8 0%, transparent 60%), radial-gradient(100% 70% at 100% 100%, #c2410c 0%, transparent 60%), #1a1c2e; }
-  .lock .island { width: 34%; height: 4.2%; background: #000; border-radius: 99px; margin: 5% auto 0; }
-  .lock .date { font-size: 5.6cqi; font-weight: 500; opacity: .85; margin-top: 7%; }
-  .lock .time { font-size: 24cqi; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
-  .noti { position: absolute; left: 5%; right: 5%; bottom: 16%; text-align: left; display: flex; gap: 7px; padding: 8px 9px; border-radius: 14px;
-    background: rgba(245, 245, 247, .78); color: #1d1d1f; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 5.2cqi; line-height: 1.3; }
-  .noti img { width: 22%; max-width: 30px; height: auto; aspect-ratio: 1; border-radius: 22%; flex: none; }
-  .noti b { display: flex; justify-content: space-between; font-size: 1.05em; }
-  .noti b span { font-weight: 400; color: #6e6e73; }
-  .lock .bar2 { position: absolute; bottom: 3%; left: 50%; translate: -50% 0; width: 34%; height: 1.2%; border-radius: 9px; background: rgba(255,255,255,.8); }
+  .phone { position: absolute; right: 0; bottom: -2%; width: 21%; min-width: 150px; aspect-ratio: 1 / 2.05; container-type: inline-size;
+    border-radius: 17% / 8.3%; padding: 1.3%;
+    background: linear-gradient(135deg, #8e8e93 0%, #3a3a3c 18%, #5a5a5e 50%, #2c2c2e 82%, #7c7c80 100%);
+    box-shadow: inset 0 0 0 .6px rgba(255,255,255,.35), 0 50px 80px -40px rgba(0,0,0,.65), 0 20px 30px -20px rgba(0,0,0,.35); }
+  .phone .bezel { height: 100%; border-radius: 15.8% / 7.7%; background: #050505; padding: 3.4%; box-shadow: inset 0 0 0 1px #1c1c1e; }
+  .phone .key { position: absolute; width: 1.6%; border-radius: 2px; background: linear-gradient(90deg, #2c2c2e, #6e6e73); }
+  .phone .key.act { left: -1.1%; top: 16%; height: 4%; }
+  .phone .key.vup { left: -1.1%; top: 23.5%; height: 8%; }
+  .phone .key.vdn { left: -1.1%; top: 33%; height: 8%; }
+  .phone .key.pwr { right: -1.1%; top: 26%; height: 12.5%; background: linear-gradient(270deg, #2c2c2e, #6e6e73); }
+  .lock { position: relative; height: 100%; border-radius: 13% / 6.2%; overflow: hidden; color: #fff; text-align: center;
+    background: radial-gradient(90% 60% at 15% 5%, #5b7cfa 0%, transparent 65%), radial-gradient(90% 55% at 95% 95%, #e0622a 0%, transparent 60%),
+      radial-gradient(80% 60% at 80% 35%, #7a4fe0 0%, transparent 70%), #141631; }
+  .lock .status { display: flex; align-items: center; justify-content: space-between; padding: 5.2cqi 8cqi 0 9cqi; font-size: 4.1cqi; font-weight: 600; letter-spacing: 0; }
+  .lock .status .icons { display: flex; align-items: center; gap: 1.6cqi; }
+  .lock .status svg { height: 3.4cqi; width: auto; fill: #fff; }
+  .lock .island { position: absolute; top: 3.6cqi; left: 50%; translate: -50% 0; width: 32%; height: 9.6cqi; border-radius: 99px; background: #000; }
+  .lock .date { margin-top: 10cqi; font-size: 5cqi; font-weight: 600; opacity: .9; letter-spacing: -.01em; }
+  .lock .time { font-size: 25cqi; font-weight: 700; letter-spacing: -.035em; line-height: 1; margin-top: .5cqi; opacity: .95; }
+  .noti { position: absolute; left: 3.5%; right: 3.5%; bottom: 23%; display: flex; align-items: flex-start; gap: 3cqi; padding: 3.4cqi 3.8cqi; border-radius: 6.2cqi;
+    text-align: left; color: #1d1d1f; background: rgba(250, 250, 252, .72); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+    font-size: 4.3cqi; line-height: 1.28; letter-spacing: -.01em; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+  .noti img { width: 10cqi; height: 10cqi; border-radius: 2.3cqi; flex: none; }
+  .noti .txt { flex: 1; min-width: 0; }
+  .noti b { display: flex; justify-content: space-between; font-weight: 600; }
+  .noti b span { font-weight: 400; color: #6e6e73; font-size: .92em; }
+  .lock .quick { position: absolute; left: 11%; right: 11%; bottom: 7.5%; display: flex; justify-content: space-between; }
+  .lock .quick span { width: 13cqi; height: 13cqi; border-radius: 50%; display: grid; place-items: center; background: rgba(20, 20, 30, .42);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .lock .quick svg { width: 5.4cqi; height: 5.4cqi; fill: #fff; }
+  .lock .bar2 { position: absolute; bottom: 2.2%; left: 50%; translate: -50% 0; width: 36%; height: 1.5cqi; border-radius: 9px; background: #fff; }
 
   .js .stage .laptop, .js .stage .phone { transition: opacity 1.2s var(--ease-out), scale 1.4s var(--ease-out), translate 1.4s var(--ease-out); }
   .js .stage .phone { transition-delay: .25s; }
@@ -156,7 +174,7 @@
 
   /* Zahlen */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
-  .stats strong { display: block; white-space: nowrap; font-size: clamp(44px, 5.2vw, 68px); font-weight: 600; letter-spacing: -.05em; line-height: 1.05; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stats strong { display: block; white-space: nowrap; font-size: clamp(44px, 5.2vw, 68px); font-weight: 600; letter-spacing: -.05em; line-height: 1.15; padding-bottom: .08em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .stats span { display: block; color: var(--grey); font-size: 17px; line-height: 1.35; margin-top: 8px; }
 
   /* Schwarzer Abschnitt: Frage nach Schulschluss */
@@ -259,7 +277,7 @@
     .ui .cols { grid-template-columns: 1fr; padding: 4px 12px 12px; }
     .ui .bar { padding: 12px 14px 6px; }
     .ui .side { display: none; }
-    .phone { position: relative; width: 54%; max-width: 230px; margin: -48px auto 0; }
+    .phone { position: relative; bottom: auto; width: 54%; max-width: 230px; margin: -48px auto 0; }
     .section { padding: 72px 0; }
     .head { margin-bottom: 32px; }
     .tile { height: 500px; padding: 28px 24px 0; }
@@ -345,12 +363,27 @@
       <div class="base"></div>
     </div>
     <div class="phone" aria-hidden="true">
-      <div class="lock">
-        <div class="island"></div>
-        <div class="date">Montag, 7. Dezember</div>
-        <div class="time num">13:20</div>
-        <div class="noti"><img src="icons/icon-192.png" alt=""><div style="flex:1"><b>Stundo <span>jetzt</span></b>Schule aus. Hast du heute eine HÜ bekommen?</div></div>
-        <div class="bar2"></div>
+      <i class="key act"></i><i class="key vup"></i><i class="key vdn"></i><i class="key pwr"></i>
+      <div class="bezel">
+        <div class="lock">
+          <div class="island"></div>
+          <div class="status">
+            <span>A1</span>
+            <span class="icons">
+              <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg>
+              <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.6"/><rect x="24" y="4" width="1.8" height="4" rx=".9" fill-opacity=".5"/></svg>
+            </span>
+          </div>
+          <div class="date">Montag, 7. Dezember</div>
+          <div class="time num">13:20</div>
+          <div class="noti"><img src="icons/icon-192.png" alt=""><div class="txt"><b>Stundo <span>jetzt</span></b>Schule aus. Hast du heute eine HÜ bekommen?</div></div>
+          <div class="quick">
+            <span><svg viewBox="0 0 24 24"><path d="M8 2h8v4l-2 3v13h-4V9L8 6V2Zm3 10v3h2v-3h-2Z"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M9 4 7.6 6H4.5A2.5 2.5 0 0 0 2 8.5v9A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 19.5 6h-3.1L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg></span>
+          </div>
+          <div class="bar2"></div>
+        </div>
       </div>
     </div>
   </div>
