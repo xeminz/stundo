@@ -52,7 +52,7 @@ export function dueMessages(records, now) {
   const at = toMin(cfg.testTime || "17:00");
   if (cfg.notifyTests !== false && !paused && now.minutes >= at && now.minutes < at + WINDOW) {
     const planToday = [];
-    for (const t of all.filter((r) => r.type === "test")) {
+    for (const t of all.filter((r) => r.type === "test" && /^\d{4}-\d{2}-\d{2}$/.test(r.date || ""))) {
       const diff = dayNum(t.date) - dayNum(now.date);
       const name = `${label(t.subject)} ${t.kind || "Test"}`.trim();
       if (diff === 7) {

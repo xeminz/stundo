@@ -143,7 +143,8 @@ function testRow(w, x) {
   k.textColor = C.muted;
   k.lineLimit = 1;
 }
-const askNow = (d) => d.school.over && !d.answered;
+// askAt = null heißt: Server fragt nicht (Mitteilung aus oder pausiert)
+const askNow = (d) => d.school.over && !d.answered && d.school.askAt !== null;
 
 function small(w, d) {
   header(w, d);

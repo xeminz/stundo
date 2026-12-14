@@ -110,3 +110,42 @@ test("Widget-Kurzfassung und schnelle Aktionen", async () => {
   assert.equal(d.records[hw.id].done, true);
   assert.throws(() => quickAction(r, now, { action: "hw", subject: "" }));
 });
+
+test("SSRF-Filter blockiert private und lokale Adressen", async () => {
+  const { isBlockedHost } = await import("../src/index.js");
+  for (const h of ["localhost", "127.0.0.1", "10.1.2.3", "192.168.0.5", "172.16.0.1", "172.31.255.1", "169.254.169.254", "0.0.0.0", "100.64.0.1", "[::1]", "::1", "fd00::1", "intranet", "drucker.local", "2130706433"])
+    assert.equal(isBlockedHost(h), true, h);
+  for (const h of ["stundo.example.org", "8.8.8.8", "172.32.0.1", "web.push.apple.com", "fcm.googleapis.com"])
+    assert.equal(isBlockedHost(h), false, h);
+  assert.equal(isBlockedHost(new URL("http://2130706433/").hostname), true); // Kurzschreibweise von 127.0.0.1
+});
+
+test("Unvollständige Einträge bringen weder Mitteilungen noch Widget-Kurzfassung zum Absturz", async () => {
+  const { summary, quickAction } = await import("../src/quick.js");
+  const r = base();
+  r.t1 = { id: "t1", u: 1, type: "test", subject: "AM" }; // ohne Datum
+  r.h1 = { id: "h1", u: 1, type: "hw", subject: "M", done: false }; // ohne Fälligkeit
+  const now = { date: "2026-12-10", dow: 4, minutes: 17 * 60 + 1 };
+  assert.doesNotThrow(() => dueMessages(r, now));
+  assert.doesNotThrow(() => summary(r, now));
+  // ungültiges Datum fällt auf die nächste Stunde / morgen zurück
+  const a = quickAction(r, now, { action: "hw", subject: "LWS3", due: "2026-99-99" });
+  assert.match(Object.values(a.records).find((x) => x.type === "hw").due, /^2026-12-1\d$/);
+});
+
+test("Wiederholung: gescheiterter Push (5xx) wird beim nächsten Lauf erneut versucht", async () => {
+  const { runReminders } = await import("../src/index.js");
+  const code = "A".repeat(20);
+  const store = new Map([[`subs:${code}`, JSON.stringify([{ sub: { endpoint: "https://push.example.org/x", keys: { p256dh: "x", auth: "y" } } }])],
+    [`data:${code}`, JSON.stringify(base())]]);
+  const env = { SP: {
+    get: async (k, t) => (store.has(k) ? (t === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null),
+    put: async (k, v) => { store.set(k, v); }, delete: async (k) => { store.delete(k); },
+    list: async ({ prefix }) => ({ keys: [...store.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }),
+  } };
+  // Verschlüsselung scheitert mit den Dummy-Schlüsseln -> zählt als vorübergehender Fehler, Sperre darf nicht bleiben
+  const r = await runReminders(env, new Date("2026-11-30T14:41:00Z")); // Mo 15:41 Wien
+  assert.equal(r.log.length, 1);
+  assert.equal(r.log[0].sent, 0);
+  assert.ok(![...store.keys()].some((k) => k.startsWith("sent:")));
+});

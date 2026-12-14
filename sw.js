@@ -3,7 +3,7 @@
 // Neue Version veröffentlichen: VERSION hier erhöhen und einen Eintrag oben in app/changelog.json ergänzen.
 // Die App lädt die neue Version dann im Hintergrund und zeigt einen Update-Knopf mit „Was ist neu“.
 // Erst wenn man darauf tippt, wird gewechselt. Vorher läuft die bisherige Version unverändert weiter.
-const VERSION = "1.2.1";
+const VERSION = "1.2.2";
 importScripts("app/config.js"); // setzt self.SP_CONFIG
 const CACHE = `stundo-${VERSION}`;
 const SHELL = ["./app/", "./app/app.js", "./app/timetable.js", "./app/config.js", "./app/motion.css", "./app/motion.js", "./manifest.webmanifest", "./fonts/fonts.css",
@@ -82,10 +82,11 @@ self.addEventListener("notificationclick", (e) => {
     e.waitUntil((async () => {
       const base = self.SP_CONFIG?.api;
       if (!base) return openApp("./app/?a=none");
-      await fetch(`${base.replace(/\/$/, "")}/api/sync`, {
+      const res = await fetch(`${base.replace(/\/$/, "")}/api/sync`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code, records: { [`day:${date}`]: { id: `day:${date}`, type: "day", date, status: "none", u: Date.now() } } }),
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`); // sonst wäre "Keine HÜ" stillschweigend verloren
       (await self.clients.matchAll({ type: "window" })).forEach((c) => c.postMessage({ type: "synced" }));
     })().catch(() => openApp("./app/?a=none")));
     return;

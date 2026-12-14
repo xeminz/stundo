@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.2.2",
+    "date": "2026-12-14",
+    "title": "Sicherer und stabiler",
+    "items": [
+      "Mehr Sicherheit: Ein fremder Link kann dein Gerät nicht mehr unbemerkt mit einem anderen Sync-Code verbinden",
+      "Kein leerer Bildschirm mehr bei unvollständigen Einträgen, kaputten Sicherungen oder Mitteilungen zu gelöschten Tests",
+      "„Keine HÜ“ aus der Mitteilung geht nicht mehr verloren, wenn der Server kurz nicht erreichbar ist",
+      "Mitteilungen werden erneut versucht, wenn Apple kurz nicht antwortet",
+      "Das Widget fragt nicht mehr nach HÜs, wenn deine Mitteilungen pausiert sind (Widget-Skript neu kopieren)",
+      "Wischen und Ziehen reagieren sauberer, wenn das iPhone die Geste unterbricht"
+    ]
+  },
+  {
     "version": "1.2.1",
     "date": "2026-12-02",
     "title": "Nur noch eine Mitteilung",

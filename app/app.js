@@ -30,8 +30,10 @@ function fmtRel(s) {
 }
 
 // ---------- Speicher ----------
-let records = JSON.parse(localStorage.getItem(K.records) || "null");
-let dirty = new Set(JSON.parse(localStorage.getItem(K.dirty) || "[]"));
+const readJSON = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch { return fallback; } };
+let records = readJSON(K.records, null);
+if (!records || typeof records !== "object" || Array.isArray(records)) records = null;
+let dirty = new Set(readJSON(K.dirty, []));
 
 function persist() {
   localStorage.setItem(K.records, JSON.stringify(records));
@@ -49,7 +51,8 @@ function remove(id) {
   if (!records[id]) return;
   put({ id, type: records[id].type, del: true });
 }
-const all = (type) => Object.values(records).filter((r) => r.type === type && !r.del);
+// Unvollständige Einträge (z. B. aus einer fremden Sicherung) überspringen, statt die ganze Ansicht abstürzen zu lassen
+const all = (type) => Object.values(records).filter((r) => r && r.type === type && !r.del && (type === "hw" ? typeof r.due === "string" : type === "test" ? typeof r.date === "string" : true));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 function seed() {
@@ -328,9 +331,9 @@ function render() {
 function hwItem(h) {
   const n = diffDays(today(), h.due);
   const cls = h.done ? "" : n < 0 ? "late" : n <= 1 ? "soon" : "";
-  return `<div class="swipe-wrap" data-swipe-hw="${h.id}"><div class="swipe-bg ${h.done ? "undo" : ""}">${h.done ? "↺ Wieder offen" : "✓ Erledigt"}</div><div class="item ${h.done ? "done" : ""}">
-    <button class="tick" data-toggle-hw="${h.id}" aria-label="${h.done ? "Als offen markieren" : "Erledigt"}">${ICON_CHECK}</button>
-    <div class="main" data-edit-hw="${h.id}">
+  return `<div class="swipe-wrap" data-swipe-hw="${esc(h.id)}"><div class="swipe-bg ${h.done ? "undo" : ""}">${h.done ? "↺ Wieder offen" : "✓ Erledigt"}</div><div class="item ${h.done ? "done" : ""}">
+    <button class="tick" data-toggle-hw="${esc(h.id)}" aria-label="${h.done ? "Als offen markieren" : "Erledigt"}">${ICON_CHECK}</button>
+    <div class="main" data-edit-hw="${esc(h.id)}">
       <div class="title">${esc(h.text) || "<span class='muted'>(ohne Text)</span>"}</div>
       <div class="meta">${subjTag(h.subject)}<span class="pill ${cls}">bis ${fmtRel(h.due)}</span></div>
     </div></div></div>`;
@@ -339,14 +342,14 @@ function countBox(t) {
   const n = diffDays(today(), t.date);
   const cls = n <= 1 ? "now" : n <= 7 ? "near" : "";
   const big = n === 0 ? "Heute" : n === 1 ? "1" : n;
-  const small = n === 0 ? (t.time || "") : n === 1 ? "Tag" : "Tage";
+  const small = n === 0 ? esc(t.time || "") : n === 1 ? "Tag" : "Tage";
   return `<div class="count ${cls}"><b style="${n === 0 ? "font-size:19px" : ""}">${big}</b><span>${small}</span></div>`;
 }
 function testItem(t) {
   const past = t.date < today();
   const done = (t.plan || []).filter((p) => p.done).length;
   const total = (t.plan || []).length;
-  return `<div class="card test ${past ? "past" : ""}" data-edit-test="${t.id}" style="margin-bottom:8px;padding:12px">
+  return `<div class="card test ${past ? "past" : ""}" data-edit-test="${esc(t.id)}" style="margin-bottom:8px;padding:12px">
     ${past ? `<div class="count"><b style="font-size:18px">✓</b><span>vorbei</span></div>` : countBox(t)}
     <div>
       <div class="title" style="font-weight:600">${subjTag(t.subject)} ${esc(t.kind || "Test")}${t.title ? ` · ${esc(t.title)}` : ""}</div>
@@ -505,7 +508,7 @@ function openHwDialog(id, { offerNone = false } = {}) {
     <div><div class="f small muted" style="font-weight:600;margin-bottom:6px">Fach${todays.length ? " (heute)" : ""}</div>
       <div class="chips" id="hw-subjects">${recent.map((f) => `<button type="button" class="chip" data-subj="${esc(f)}">${esc(f)}</button>`).join("")}
       <select class="inp" id="hw-subject-sel" style="width:auto;max-width:100%;padding:6px 10px;font-size:14px;border-radius:999px">
-        ${subjectOptions("", recent.length ? "Anderes…" : "Fach wählen…")}</select></div></div>
+        ${subjectOptions(h?.subject && !recent.includes(h.subject) ? h.subject : "", recent.length ? "Anderes…" : "Fach wählen…")}</select></div></div>
     <label class="f">Was ist zu tun?<textarea class="inp" id="hw-text" placeholder="z. B. Buch S. 42, Nr. 3–5">${esc(h?.text || "")}</textarea></label>
     <div><div class="f small muted" style="font-weight:600;margin-bottom:6px">Bis wann?</div>
       <div class="chips" id="hw-due-chips"></div>
@@ -520,7 +523,7 @@ function openHwDialog(id, { offerNone = false } = {}) {
       sel.value = recent.includes(f) ? "" : f;
       const next = f ? nextLesson(f) : null;
       const opts = [];
-      if (next) opts.push([next, `Nächste ${f}-Stunde (${fmtShort(next)})`]);
+      if (next) opts.push([next, `Nächste ${esc(f)}-Stunde (${fmtShort(next)})`]);
       const tm = addDays(t, 1);
       if (tm !== next) opts.push([tm, "Morgen"]);
       opts.push([addDays(t, 7), "In 1 Woche"]);
@@ -653,7 +656,7 @@ function openSettings(focus) {
     <h3 style="font-size:17px">Mitteilungen</h3>
     ${pushBlock}
     ${isIOS ? `<div class="small muted">Hinweis: Auf dem iPhone gibt es in Mitteilungen von Web-Apps keine Knöpfe. Tipp die Mitteilung an, dann öffnet sich gleich das Fenster mit „Keine HÜ“ und „HÜ eintragen“.</div>` : ""}
-    <label class="row" style="align-items:center;gap:8px"><input type="checkbox" id="s-school" ${s.notifySchool !== false ? "checked" : ""}> Mo–Fr nach Schulschluss nach HÜs fragen</label>
+    <label class="row" style="align-items:center;gap:8px"><input type="checkbox" id="s-school" ${s.notifySchool !== false ? "checked" : ""}> Nach der letzten Stunde nach HÜs fragen</label>
     <label class="row" style="align-items:center;gap:8px"><input type="checkbox" id="s-tests" ${s.notifyTests !== false ? "checked" : ""}> Tests: 7 Tage vorher und am Vortag erinnern</label>
     <label class="row" style="align-items:center;gap:8px"><input type="checkbox" id="s-plan" ${s.notifyPlan !== false ? "checked" : ""}> Lernplan-Aufgabe des Tages schicken</label>
     <label class="f">Uhrzeit für Test- und Lernerinnerungen<input type="time" class="inp" id="s-time" value="${esc(s.testTime || "17:00")}" style="max-width:160px"></label>
@@ -737,11 +740,15 @@ function openSettings(focus) {
     $("#s-import", root).addEventListener("change", async (e) => {
       try {
         const data = JSON.parse(await e.target.files[0].text());
-        if (!["schulplaner", "stundo"].includes(data.app) || !data.records) throw new Error("Das ist keine Stundo-Sicherung.");
+        if (!["schulplaner", "stundo"].includes(data.app) || !data.records || typeof data.records !== "object") throw new Error("Das ist keine Stundo-Sicherung.");
         if (!confirm("Sicherung laden? Neuere Einträge bleiben erhalten.")) return;
-        for (const r of Object.values(data.records)) if (!records[r.id] || r.u > records[r.id].u) { records[r.id] = r; dirty.add(r.id); }
+        for (const r of Object.values(data.records)) {
+          if (!r || typeof r.id !== "string" || typeof r.u !== "number") continue; // kaputte Einträge überspringen
+          if (!records[r.id] || r.u > records[r.id].u) { records[r.id] = r; dirty.add(r.id); }
+        }
         persist(); scheduleSync(100); render(); toast("Sicherung geladen ✓");
-      } catch (err) { toast(err.message); }
+      } catch (err) { toast(err instanceof SyntaxError ? "Das ist keine Stundo-Sicherung." : err.message); }
+      finally { e.target.value = ""; } // dieselbe Datei darf nochmal gewählt werden
     });
     if (focus === "ki") $("#s-key", root).focus();
   });
@@ -798,6 +805,7 @@ document.addEventListener("click", (e) => {
       setTimeout(() => { put({ ...h, done: !h.done, doneAt: !h.done ? Date.now() : null }); toast(h.done ? "Wieder offen" : "Erledigt ✓"); }, 180);
     } else item.style.transform = "";
   });
+  document.addEventListener("touchcancel", () => { if (sw) { sw.item.style.transform = ""; sw.wrap.classList.remove("dragging"); sw = null; } });
   document.addEventListener("click", (e) => { if (Date.now() - swipedAt < 450 && e.target.closest("[data-swipe-hw]")) { e.stopPropagation(); e.preventDefault(); } }, true);
 
   let pull = null;
@@ -808,6 +816,7 @@ document.addEventListener("click", (e) => {
     pull.dy = e.touches[0].clientY - pull.y;
     ptr.classList.toggle("show", pull.dy > 70);
   }, { passive: true });
+  document.addEventListener("touchcancel", () => { pull = null; ptr.classList.remove("show"); });
   document.addEventListener("touchend", async () => {
     if (!pull) return;
     const go = pull.dy > 70;
@@ -829,7 +838,7 @@ function handleUrl() {
   if (t && TITLES[t]) setTab(t);
   if (a === "hue") { setTab("heute"); openHwDialog(null, { offerNone: true }); }
   else if (a === "none") markNoHw();
-  else if ((a === "stoff" || a === "test") && records[id]) { setTab("tests"); openTestDialog(id, { focusStoff: a === "stoff" }); }
+  else if ((a === "stoff" || a === "test") && records[id] && !records[id].del) { setTab("tests"); openTestDialog(id, { focusStoff: a === "stoff" }); }
 }
 
 async function refreshPush() {
@@ -854,6 +863,8 @@ async function takeCodeFromLink() {
   if (!m) return false;
   history.replaceState(null, "", location.pathname + location.search);
   if (m[1].toUpperCase() === code || !API) return false;
+  // Ein fremder Link darf nicht stillschweigend alle Daten dieses Geräts unter einem anderen Code hochladen
+  if (!confirm("Dieses Gerät mit einem anderen Sync-Code verbinden? Deine Einträge werden dann mit denen dieses Codes zusammengeführt. Nur bestätigen, wenn der Link von dir oder deinem Widget stammt.")) return false;
   try { await joinCode(m[1]); render(); toast("Mit deinem Widget verbunden ✓"); } catch (e) { console.warn("Code aus Link", e); }
   return true;
 }
@@ -865,7 +876,7 @@ fromLink.then((joined) => { if (API && !joined) sync(); });
 refreshPush();
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { render(); sync(); } });
 setInterval(() => { if (document.visibilityState === "visible") { sync(); if (!dlg.open) render(); } }, 30000);
-window.addEventListener("storage", (e) => { if (e.key === K.records) { records = JSON.parse(e.newValue); render(); } });
+window.addEventListener("storage", (e) => { if (e.key === K.records && e.newValue) { try { records = JSON.parse(e.newValue); render(); } catch {} } });
 
 // ---------- Updates: nur auf Knopfdruck, mit „Was ist neu“ ----------
 let swReg = null, appVersion = "", updating = false;

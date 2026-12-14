@@ -29,10 +29,10 @@ export function summary(records, now) {
   const today = lessonsOn(records, t);
   const end = today.length ? today.reduce((m, l) => (l.e > m ? l.e : m), "00:00") : null;
   const day = records?.[`day:${t}`];
-  const hw = items.filter((r) => r.type === "hw" && !r.done)
+  const hw = items.filter((r) => r.type === "hw" && !r.done && typeof r.due === "string")
     .sort((a, b) => a.due.localeCompare(b.due))
     .map((r) => ({ id: r.id, subject: r.subject, text: r.text || "", due: r.due, days: dayNum(r.due) - dayNum(t) }));
-  const tests = items.filter((r) => r.type === "test" && r.date >= t)
+  const tests = items.filter((r) => r.type === "test" && typeof r.date === "string" && r.date >= t)
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((r) => ({ subject: r.subject, kind: r.kind || "Test", date: r.date, time: r.time || "", days: dayNum(r.date) - dayNum(t),
       stoff: !!(r.stoff || "").trim(), planDone: (r.plan || []).filter((p) => p.done).length, planTotal: (r.plan || []).length }));
@@ -71,7 +71,7 @@ export function quickAction(records, now, body, rand = () => Math.random().toStr
     if (!subject) throw new Error("Fach fehlt");
     const text = String(body.text || "").trim().slice(0, 500);
     let due = String(body.due || "");
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) due = nextLessonDate(records, subject, t) || isoFromNum(dayNum(t) + 1);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(due) || isNaN(dayNum(due)) || isoFromNum(dayNum(due)) !== due) due = nextLessonDate(records, subject, t) || isoFromNum(dayNum(t) + 1);
     const id = `hw-${u.toString(36)}${rand()}`;
     const out = { [id]: { id, type: "hw", subject, text, due, done: false, created: t, u } };
     out[`day:${t}`] = { id: `day:${t}`, type: "day", date: t, status: "entered", u };
