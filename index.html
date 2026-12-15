@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stundo: Hausübungen, Tests und Stundenplan</title>
-<meta name="description" content="Stundo fragt dich nach der letzten Stunde nach deiner Hausübung, zählt die Tage bis zum nächsten Test und hilft beim Lernen. Kostenlos, ohne Konto, für iPhone, Android und Laptop.">
+<title>Stundo — Hausübungen, Tests und Stundenplan</title>
+<meta name="description" content="Stundo fragt fünf Minuten nach deiner letzten Stunde nach deiner Hausübung, zählt bis zum nächsten Test und synchronisiert iPhone und Laptop ohne Konto.">
 <link rel="canonical" href="https://xeminz.github.io/stundo/">
-<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Stundo: Wissen, was heute ansteht">
-<meta property="og:description" content="Hausübungen, Tests und Stundenplan. Mit Frage nach Schulschluss und Lernplan.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Stundo — Hausübungen, Tests und Stundenplan">
+<meta property="og:description" content="Fünf Minuten nach der letzten Stunde eine Frage. Synchronisiert iPhone und Laptop, kostenlos und ohne Konto.">
 <meta property="og:url" content="https://xeminz.github.io/stundo/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
@@ -22,341 +22,503 @@
 <link rel="stylesheet" href="site/home.css">
 <script>
 document.documentElement.classList.add("js");
-/* Falls site/site.js nicht lädt, bleibt trotzdem alles sichtbar. */
-setTimeout(function () { if (!window.__stundo) document.documentElement.classList.add("rv-all"); }, 2500);
+setTimeout(function () { if (!window.__stundo) document.documentElement.classList.add("rv-all"); }, 2200);
 </script>
 <script src="site/site.js" defer></script>
 </head>
 <body>
 <a class="sr skip" href="#main">Zum Inhalt</a>
 
-<header class="nav top" id="nav">
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">Stundo</a>
+    <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="22" height="22">Stundo<span class="brand-ver">1.2</span></a>
     <nav aria-label="Abschnitte">
-      <a href="#ablauf">So funktioniert’s</a>
-      <a href="#installieren">Installieren</a>
+      <a href="#ablauf">13:20</a>
+      <a href="#funktionen">Funktionen</a>
+      <a href="#datenblatt">Technik</a>
+      <a href="#installieren">Einrichten</a>
       <a href="#fragen">Fragen</a>
     </nav>
     <a class="small-btn" href="app/">Öffnen</a>
   </div>
+  <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
 
-<!-- 1. Hero -->
+<!-- 1. MONUMENTALER HERO + ZWEIGERÄTE-LIVE-SYNC-BÜHNE -->
 <section class="hero" aria-labelledby="h-hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <h1 id="h-hero" class="hr" style="--d:.1s">Wissen, was heute ansteht.</h1>
-      <p class="sub hr" style="--d:.2s">Stundo fragt dich nach der letzten Stunde, ob du eine Hausübung bekommen hast, zählt die Tage bis zum nächsten Test und hilft dir beim Lernen.</p>
-      <div class="ctas hr" style="--d:.3s">
-        <a class="btn" href="app/">Jetzt öffnen</a>
-        <a class="btn ghost" href="#installieren" data-platform="ios">Auf dem iPhone installieren</a>
-      </div>
-      <p class="meta hr" style="--d:.4s">Läuft im Browser auf iPhone, Android und Laptop.</p>
-    </div>
-    <div class="hero-vis" role="img" aria-label="Die Heute-Ansicht von Stundo auf einem iPhone: die Frage nach der Hausübung, bald fällige HÜs und die nächsten Tests.">
-      <div class="ph hero-ph hr" aria-hidden="true" style="--d:.25s"><i class="k a"></i><i class="k u"></i><i class="k d"></i><i class="k p"></i><div class="bz"><div class="scr"><div class="app on"><i class="isl"></i><div class="sb"><span>13:20</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg><span class="bt"></span></span></div><div class="bd">
-  <div class="hd"><div><b>Heute</b><small>Montag, 14.12.</small></div><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span></div>
-  <div class="cd ask st" style="--i:0"><b>Schule aus! Hast du heute eine HÜ bekommen?</b><small>Letzte Stunde: Informatik bis 13:15</small><div class="two"><span>Keine HÜ</span><span class="p">+ HÜ eintragen</span></div></div>
-  <h4>Bald fällig</h4>
-  <div class="cd" style="padding-block:.6cqi"><div class="rw st" style="--i:1"><i class="bx"></i><span class="ch" style="--h:215">M</span><span class="t">Buch S. 42, Nr. 3–5</span><em class="soon">morgen</em></div><div class="rw st" style="--i:2"><i class="bx"></i><span class="ch" style="--h:140">E</span><span class="t">Vokabeln Unit 4</span><em>Do</em></div><div class="rw st" style="--i:3"><i class="bx"></i><span class="ch" style="--h:20">D</span><span class="t">Erörterung schreiben</span><em>Fr</em></div></div>
-  <h4>Nächste Tests</h4>
-  <div class="cd" style="padding-block:.6cqi"><div class="ts st" style="--i:4"><strong class="num">2</strong><div><b>Mathe-Test</b><small>Integralrechnung</small></div></div><div class="ts st" style="--i:5"><strong class="num">9</strong><div><b>Englisch-Schularbeit</b><small>Stoff fehlt noch</small></div></div></div>
-  </div><nav class="tb"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>HÜs<i>1</i></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Tests</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Stundenplan</span></nav><i class="home-bar" style="color:var(--i)"></i></div></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Vertrauenszeile -->
-<section class="trust" aria-label="Kurz gesagt">
   <div class="wrap">
-    <ul class="chips" data-r>
-      <li><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg>Kostenlos</span></li>
-      <li><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg>Ohne Konto</span></li>
-      <li><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg>Keine Werbung</span></li>
-      <li><a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg>Quellcode offen</a></li>
-    </ul>
-  </div>
-</section>
+    <div class="hero-top">
+      <h1 id="h-hero">
+        <span class="line-mask"><span style="--d:.04s">Hausübungen,</span></span>
+        <span class="line-mask"><span style="--d:.12s">Tests und Plan.</span></span>
+        <span class="line-mask"><span class="muted-word" style="--d:.2s">Ohne Konto.</span></span>
+      </h1>
 
-<!-- 2. Ein Tag mit Stundo -->
-<section class="section day" id="ablauf" aria-labelledby="h-day">
-  <div class="wrap day-grid">
-    <div>
-      <div data-r>
-        <p class="eyebrow">Ein Tag mit Stundo</p>
-        <h2 class="h2" id="h-day">Die Frage kommt, wenn du es noch weißt.</h2>
-        <p class="lead">Stundo kennt deinen Stundenplan. Fünf Minuten nach deiner letzten Stunde fragt es nach der Hausübung, von Montag bis Samstag.</p>
+      <div class="hero-side hero-fade" style="--d:.24s">
+        <p>Fünf Minuten nach deiner letzten Stunde fragt Stundo nach deiner Hausübung. Ein Tipp am iPhone, sofort synchron am Laptop.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="app/" data-mag>App öffnen <svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="btn ghost" href="#installieren" data-platform="ios">iPhone einrichten</a>
+        </div>
+        <div class="hero-meta">
+          <span>Kostenlos</span>
+          <span>Keine Werbung</span>
+          <a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener">Quellcode (GitHub)</a>
+        </div>
       </div>
-      <ol class="tl">
-        <li data-r><time class="num">13:15</time><h3>Die letzte Stunde endet</h3><p>Stundo weiß aus deinem Stundenplan, wann dein Unterricht an jedem Tag aus ist.</p></li>
-        <li data-r><time class="num">13:20</time><h3>Eine Mitteilung</h3><p>„Schule aus! Hast du heute eine HÜ bekommen?“ Hast du schon geantwortet, kommt nichts. In eingetragenen Ferien bleibt es still.</p></li>
-        <li data-r><time class="num">13:21</time><h3>Ein Tipp, erledigt</h3><p>„Keine HÜ“ antippen, oder Fach wählen und kurz notieren. Das Abgabedatum ist schon vorgeschlagen.</p></li>
-      </ol>
-      <div class="callout" data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg><p><b>Am iPhone</b> hat die Mitteilung keine Knöpfe, das erlaubt Apple Web-Apps nicht. Ein Tipp darauf öffnet Stundo mit „Keine HÜ“ und „+ HÜ eintragen“. Am Laptop und auf Android antwortest du direkt in der Mitteilung. Mitteilungen am iPhone gibt es ab iOS 16.4.</p></div>
     </div>
-    <div class="day-vis" role="img" aria-label="Der Sperrbildschirm eines iPhones um 13:20 mit der Stundo-Mitteilung „Schule aus! Hast du heute eine HÜ bekommen?“">
-      <div class="ph day-ph lk" aria-hidden="true" id="dayph" data-r><i class="k a"></i><i class="k u"></i><i class="k d"></i><i class="k p"></i><div class="bz"><div class="scr"><div class="lk" style="position:absolute;inset:0"><div class="wp"></div><i class="isl"></i><div class="sb"><span>13:20</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg><span class="bt"></span></span></div>
-  <div class="dt">Mo. 14. Dez.</div><div class="clock num">13:20</div>
-  
-  <div class="noti" id="noti"><img src="icons/icon-192.png" alt="" width="36" height="36"><div><b>Stundo <span>jetzt</span></b><p>Schule aus! Hast du heute eine HÜ bekommen?</p></div></div>
-  <div class="lq"><span><svg viewBox="0 0 24 24"><path d="M8 2h8v4l-2 3v13h-4V9L8 6V2Zm3 10v3h2v-3h-2Z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M9 4 7.6 6H4.5A2.5 2.5 0 0 0 2 8.5v9A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 19.5 6h-3.1L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg></span></div><i class="home-bar" style="color:#fff"></i></div></div></div></div>
-    </div>
-  </div>
-</section>
 
-<!-- 3. Funktionen -->
-<section class="section" id="funktionen" aria-labelledby="h-feat">
-  <div class="wrap">
-    <div class="head" data-r>
-      <p class="eyebrow">Funktionen</p>
-      <h2 class="h2" id="h-feat">Hausübungen, Tests, Lernplan.</h2>
-      <p class="lead">Drei Dinge, die zusammenhängen. Deshalb sind sie in einer App.</p>
-    </div>
-    <div class="feat-grid" id="featgrid">
-      <div class="feat-list">
-      <article class="feat" data-feat="0" data-r>
-        <p class="eyebrow">Hausübungen</p>
-        <h3>HÜ eintragen, Abgabedatum steht schon.</h3>
-        <p>Fach wählen, kurz notieren, fertig. Stundo schlägt als Abgabedatum die nächste Stunde im Fach vor. Die Liste ist nach Fälligkeit sortiert und Überfälliges ist markiert.</p>
-        <ul><li>Eine rote Zahl am App-Symbol zeigt, wie viele HÜs bis morgen fällig sind.</li><li>Abhaken, bearbeiten, löschen.</li></ul>
-        
-        <div class="ph-m"><div class="ph " aria-hidden="true" ><i class="k a"></i><i class="k u"></i><i class="k d"></i><i class="k p"></i><div class="bz"><div class="scr"><div class="app fade on"><i class="isl"></i><div class="sb"><span>13:20</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg><span class="bt"></span></span></div><div class="bd">
-  <div class="hd"><div><b>HÜ eintragen</b><small>Neue Hausübung</small></div><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span></div>
-  <div class="field"><span class="lb">Fach</span><div class="opts"><span>M</span><span class="on">Englisch</span><span>D</span><span>Bio</span></div></div>
-  <div class="field"><span class="lb">Aufgabe</span><div class="inp">Vokabeln Unit 4</div></div>
-  <div class="field"><span class="lb">Bis wann?</span><div class="opts"><span>Morgen</span><span class="on">Do 17.12.<small>nächste Stunde, vorgeschlagen</small></span></div></div>
-  <div class="btn-p">Speichern</div>
-  <h4>Offen</h4>
-  <div class="cd" style="padding-block:.6cqi"><div class="rw" style="--i:0"><i class="bx"></i><span class="ch" style="--h:215">M</span><span class="t">Buch S. 42, Nr. 3–5</span><em class="soon">morgen</em></div><div class="rw" style="--i:0"><i class="bx"></i><span class="ch" style="--h:20">D</span><span class="t">Erörterung schreiben</span><em>Fr</em></div></div>
-  </div><nav class="tb"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>HÜs<i>1</i></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Tests</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Stundenplan</span></nav><i class="home-bar" style="color:var(--i)"></i></div></div></div></div></div>
-      </article>
-      <article class="feat" data-feat="1" data-r>
-        <p class="eyebrow">Tests</p>
-        <h3>Ein Countdown für jeden Test.</h3>
-        <p>Sieben Tage vorher fragt Stundo: „Schick mir den Stoff.“ Am Vortag kommt eine Erinnerung, standardmäßig um 17:00. Im Stundenplan steht, in welcher Stunde der Test ist.</p>
-        <ul><li>Test oder Schularbeit mit Fach, Datum und Stoff eintragen.</li><li>Die Uhrzeit der Erinnerung stellst du selbst ein.</li></ul>
-        
-        <div class="ph-m"><div class="ph " aria-hidden="true" ><i class="k a"></i><i class="k u"></i><i class="k d"></i><i class="k p"></i><div class="bz"><div class="scr"><div class="app fade on"><i class="isl"></i><div class="sb"><span>13:20</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg><span class="bt"></span></span></div><div class="bd">
-  <div class="hd"><div><b>Tests</b><small>2 anstehend</small></div><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span></div>
-  <div class="cd"><div class="ts" style="border:0"><strong class="num" style="font-size:12cqi;min-width:12cqi">2</strong><div><b style="font-size:4.2cqi">Mathe-Test</b><small>Mi 16.12. · Integralrechnung</small></div></div>
-    <div class="prog"><i style="width:40%"></i></div><small style="color:var(--m);font-size:3cqi">Lernplan: 2 von 5 erledigt</small></div>
-  <div class="cd" style="margin-top:3cqi"><div class="ts" style="border:0"><strong class="num" style="font-size:12cqi;min-width:12cqi">9</strong><div><b style="font-size:4.2cqi">Englisch-Schularbeit</b><small>Mi 23.12. · Stoff fehlt noch</small></div></div>
-    <div class="two" style="margin-top:2.4cqi"><span class="p">Stoff eintragen</span></div></div>
-  <h4>Erinnerungen</h4>
-  <div class="cd" style="padding-block:.6cqi"><div class="rw"><span class="t">7 Tage vorher: Stoff schicken</span></div><div class="rw"><span class="t">Am Vortag um</span><em>17:00</em></div></div>
-  </div><nav class="tb"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>HÜs<i>1</i></span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Tests</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Stundenplan</span></nav><i class="home-bar" style="color:var(--i)"></i></div></div></div></div></div>
-      </article>
-      <article class="feat" data-feat="2" data-r>
-        <p class="eyebrow">Lernplan mit KI</p>
-        <h3>Der Stoff, verteilt auf die Tage davor.</h3>
-        <p>Du trägst den Stoff ein, die KI (Google Gemini) macht daraus einen Plan bis zum Test. Andere Tests und offene HÜs rechnet sie mit ein. Die Aufgabe für heute kommt als Mitteilung.</p>
-        
-        <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg><p><b>Die KI kann Fehler machen.</b> Schau den Plan kurz durch. Du brauchst dafür einen eigenen, kostenlosen <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini-Schlüssel</a>.</p></div>
-        <div class="ph-m"><div class="ph " aria-hidden="true" ><i class="k a"></i><i class="k u"></i><i class="k d"></i><i class="k p"></i><div class="bz"><div class="scr"><div class="app fade on"><i class="isl"></i><div class="sb"><span>13:20</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg><span class="bt"></span></span></div><div class="bd">
-  <div class="hd"><div><b>Lernplan</b><small>Mathe-Test, Mi 16.12.</small></div><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span></div>
-  <div class="cd plan" style="padding-block:.6cqi">
-    <div class="rw done"><i class="bx done"></i><em>Mi 9.12.</em><span class="t">Stammfunktionen</span></div>
-    <div class="rw done"><i class="bx done"></i><em>Fr 11.12.</em><span class="t">Bestimmtes Integral</span></div>
-    <div class="rw now"><i class="bx"></i><em>Heute</em><span class="t">Flächen zwischen Kurven</span></div>
-    <div class="rw"><i class="bx"></i><em>Di 15.12.</em><span class="t">Aufgaben wiederholen</span></div>
-    <div class="rw"><i class="bx"></i><em>Mi 16.12.</em><span class="t">Mathe-Test</span></div>
-  </div>
-  <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg><span>Von einer KI (Google Gemini) erstellt. Kann Fehler enthalten, schau den Plan kurz durch.</span></div>
-  </div><nav class="tb"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>HÜs<i>1</i></span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Tests</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Stundenplan</span></nav><i class="home-bar" style="color:var(--i)"></i></div></div></div></div></div>
-      </article>
+    <!-- Interaktive Zweigeräte-Live-Sync-Bühne -->
+    <div class="sync-stage hero-fade" style="--d:.34s" role="region" aria-label="Interaktive Sync-Vorschau: Änderungen am iPhone werden live auf dem Laptop übernommen">
+      <div class="sync-bar">
+        <div class="sync-bar-left">
+          <span class="sync-state" id="sync-state"><i></i><span id="sync-state-txt">Synchronisiert</span></span>
+          <span>Sync-Code: <span class="sync-code">ST-492K</span></span>
+          <span>Klick eine HÜ an — beide Geräte ziehen live mit.</span>
+        </div>
+        <button type="button" class="sync-reset" id="sync-reset">Zurücksetzen</button>
       </div>
-      <div class="feat-stick" aria-hidden="true">
-        <div class="ph " aria-hidden="true" ><i class="k a"></i><i class="k u"></i><i class="k d"></i><i class="k p"></i><div class="bz"><div class="scr"><div class="app fade on"><i class="isl"></i><div class="sb"><span>13:20</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg><span class="bt"></span></span></div><div class="bd">
-  <div class="hd"><div><b>HÜ eintragen</b><small>Neue Hausübung</small></div><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span></div>
-  <div class="field"><span class="lb">Fach</span><div class="opts"><span>M</span><span class="on">Englisch</span><span>D</span><span>Bio</span></div></div>
-  <div class="field"><span class="lb">Aufgabe</span><div class="inp">Vokabeln Unit 4</div></div>
-  <div class="field"><span class="lb">Bis wann?</span><div class="opts"><span>Morgen</span><span class="on">Do 17.12.<small>nächste Stunde, vorgeschlagen</small></span></div></div>
-  <div class="btn-p">Speichern</div>
-  <h4>Offen</h4>
-  <div class="cd" style="padding-block:.6cqi"><div class="rw" style="--i:0"><i class="bx"></i><span class="ch" style="--h:215">M</span><span class="t">Buch S. 42, Nr. 3–5</span><em class="soon">morgen</em></div><div class="rw" style="--i:0"><i class="bx"></i><span class="ch" style="--h:20">D</span><span class="t">Erörterung schreiben</span><em>Fr</em></div></div>
-  </div><nav class="tb"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>HÜs<i>1</i></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Tests</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Stundenplan</span></nav><i class="home-bar" style="color:var(--i)"></i></div><div class="app fade "><i class="isl"></i><div class="sb"><span>13:20</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg><span class="bt"></span></span></div><div class="bd">
-  <div class="hd"><div><b>Tests</b><small>2 anstehend</small></div><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span></div>
-  <div class="cd"><div class="ts" style="border:0"><strong class="num" style="font-size:12cqi;min-width:12cqi">2</strong><div><b style="font-size:4.2cqi">Mathe-Test</b><small>Mi 16.12. · Integralrechnung</small></div></div>
-    <div class="prog"><i style="width:40%"></i></div><small style="color:var(--m);font-size:3cqi">Lernplan: 2 von 5 erledigt</small></div>
-  <div class="cd" style="margin-top:3cqi"><div class="ts" style="border:0"><strong class="num" style="font-size:12cqi;min-width:12cqi">9</strong><div><b style="font-size:4.2cqi">Englisch-Schularbeit</b><small>Mi 23.12. · Stoff fehlt noch</small></div></div>
-    <div class="two" style="margin-top:2.4cqi"><span class="p">Stoff eintragen</span></div></div>
-  <h4>Erinnerungen</h4>
-  <div class="cd" style="padding-block:.6cqi"><div class="rw"><span class="t">7 Tage vorher: Stoff schicken</span></div><div class="rw"><span class="t">Am Vortag um</span><em>17:00</em></div></div>
-  </div><nav class="tb"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>HÜs<i>1</i></span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Tests</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Stundenplan</span></nav><i class="home-bar" style="color:var(--i)"></i></div><div class="app fade "><i class="isl"></i><div class="sb"><span>13:20</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg><span class="bt"></span></span></div><div class="bd">
-  <div class="hd"><div><b>Lernplan</b><small>Mathe-Test, Mi 16.12.</small></div><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span></div>
-  <div class="cd plan" style="padding-block:.6cqi">
-    <div class="rw done"><i class="bx done"></i><em>Mi 9.12.</em><span class="t">Stammfunktionen</span></div>
-    <div class="rw done"><i class="bx done"></i><em>Fr 11.12.</em><span class="t">Bestimmtes Integral</span></div>
-    <div class="rw now"><i class="bx"></i><em>Heute</em><span class="t">Flächen zwischen Kurven</span></div>
-    <div class="rw"><i class="bx"></i><em>Di 15.12.</em><span class="t">Aufgaben wiederholen</span></div>
-    <div class="rw"><i class="bx"></i><em>Mi 16.12.</em><span class="t">Mathe-Test</span></div>
-  </div>
-  <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg><span>Von einer KI (Google Gemini) erstellt. Kann Fehler enthalten, schau den Plan kurz durch.</span></div>
-  </div><nav class="tb"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>HÜs<i>1</i></span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Tests</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Stundenplan</span></nav><i class="home-bar" style="color:var(--i)"></i></div></div></div></div>
-        <div class="dots"><i class="on"></i><i></i><i></i></div>
+
+      <div class="sync-canvas">
+        <!-- Linkes Gerät: schlankes iPhone 16 Pro -->
+        <div class="phone-frame">
+          <i class="pk a" aria-hidden="true"></i><i class="pk u" aria-hidden="true"></i><i class="pk d" aria-hidden="true"></i><i class="pk p" aria-hidden="true"></i>
+          <div class="phone-screen dev-app">
+            <div class="phone-top" aria-hidden="true">
+              <span>13:20</span>
+              <span class="phone-notch"></span>
+              <span class="phone-sig">
+                <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg>
+                <span class="phone-bat"></span>
+              </span>
+            </div>
+            <div class="phone-body">
+              <div class="app-h"><b>Heute</b><span>Mo, 14.12.</span></div>
+
+              <div class="app-ask" id="sync-ask">
+                <strong id="sync-ask-title">Schule aus! Hast du heute eine HÜ bekommen?</strong>
+                <small id="sync-ask-sub">Letzte Stunde: Informatik bis 13:15</small>
+                <div class="app-ask-btns" id="sync-ask-btns">
+                  <button type="button" id="sync-no-hw">Keine HÜ</button>
+                  <button type="button" class="p" id="sync-add-hw">+ HÜ eintragen</button>
+                </div>
+                <div class="app-qa" id="sync-qa">
+                  <div class="app-qa-chips" id="sync-qa-chips">
+                    <button type="button" class="on" data-sub="Bio">Bio</button>
+                    <button type="button" data-sub="Info">Info</button>
+                    <button type="button" data-sub="Ph">Physik</button>
+                  </div>
+                  <div class="app-qa-row"><span id="sync-qa-task">Arbeitsblatt Zellteilung</span><em id="sync-qa-due">Mi</em></div>
+                  <div class="app-ask-btns"><button type="button" class="p" id="sync-qa-save" style="grid-column:1/-1">Speichern &amp; syncen</button></div>
+                </div>
+              </div>
+
+              <div class="app-sec-lbl"><span>Bald fällig</span><span id="sync-phone-count">3 offen</span></div>
+              <div class="app-list" id="sync-phone-list">
+                <button type="button" class="hw-row" aria-pressed="false"><span class="hw-cb"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="hw-tag" style="--h:215">M</span><span class="hw-txt">Buch S. 42, Nr. 3–5</span><span class="hw-due soon">morgen</span></button>
+                <button type="button" class="hw-row" aria-pressed="false"><span class="hw-cb"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="hw-tag" style="--h:140">E</span><span class="hw-txt">Vokabeln Unit 4</span><span class="hw-due">Do</span></button>
+                <button type="button" class="hw-row" aria-pressed="false"><span class="hw-cb"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="hw-tag" style="--h:20">D</span><span class="hw-txt">Erörterung schreiben</span><span class="hw-due">Fr</span></button>
+              </div>
+
+              <div class="app-sec-lbl"><span>Nächster Test</span><span>Mi 16.12.</span></div>
+              <div class="phone-mini-test">
+                <strong class="num">2</strong>
+                <div><b>Mathe-Test</b><small>Integralrechnung · 2/5 gelernt</small></div>
+              </div>
+            </div>
+            <div class="phone-tabs" aria-hidden="true">
+              <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>HÜs<i class="bdg" id="sync-phone-badge">3</i></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Tests</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Plan</span>
+              <i class="phone-home-bar"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sync-Brücke in der Mitte -->
+        <div class="sync-bridge" id="sync-bridge" aria-hidden="true">
+          <div class="sync-wire"><span class="sync-pulse"></span></div>
+          <span class="sync-tag">Sync</span>
+        </div>
+
+        <!-- Rechtes Gerät: Laptop-Browser -->
+        <div class="laptop-frame">
+          <div class="laptop-chrome" aria-hidden="true">
+            <div class="laptop-dots"><i></i><i></i><i></i></div>
+            <div class="laptop-url">xeminz.github.io/stundo/app/</div>
+          </div>
+          <div class="laptop-body dev-app">
+            <div class="laptop-head">
+              <b>Heute</b>
+              <span id="sync-laptop-status">Letzte Stunde heute: 13:15</span>
+            </div>
+
+            <div class="laptop-col">
+              <div class="app-sec-lbl"><span>Offene Hausübungen</span><span id="sync-laptop-count">3 offen</span></div>
+              <div class="app-list" id="sync-laptop-list">
+                <button type="button" class="hw-row" aria-pressed="false"><span class="hw-cb"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="hw-tag" style="--h:215">M</span><span class="hw-txt">Buch S. 42, Nr. 3–5</span><span class="hw-due soon">morgen</span></button>
+                <button type="button" class="hw-row" aria-pressed="false"><span class="hw-cb"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="hw-tag" style="--h:140">E</span><span class="hw-txt">Vokabeln Unit 4</span><span class="hw-due">Do</span></button>
+                <button type="button" class="hw-row" aria-pressed="false"><span class="hw-cb"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="hw-tag" style="--h:20">D</span><span class="hw-txt">Erörterung schreiben</span><span class="hw-due">Fr</span></button>
+              </div>
+              <div class="laptop-note"><span>Geräte verbunden</span><b>iPhone + Laptop</b></div>
+            </div>
+
+            <div class="laptop-col">
+              <div class="app-sec-lbl"><span>Nächste Tests</span><span>Countdown</span></div>
+              <div class="laptop-test">
+                <div class="lt-item">
+                  <span class="lt-num num">2</span>
+                  <div><b>Mathe-Test</b><small>Mi 16.12. · Integralrechnung</small></div>
+                </div>
+                <div class="lt-item">
+                  <span class="lt-num calm num">9</span>
+                  <div><b>Englisch-Schularbeit</b><small>Mi 23.12. · Stoff fehlt noch</small></div>
+                </div>
+              </div>
+              <div class="laptop-note"><span>Heute lernen</span><b>Flächen zw. Kurven</b></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 4. Stundenplan verbinden -->
-<section class="section alt" id="stundenplan" aria-labelledby="h-plan">
+<!-- 2. SCROLL-SCRUBBED MANIFEST -->
+<section class="manifest" aria-label="Kurzbeschreibung">
   <div class="wrap">
-    <div class="head center" data-r>
-      <p class="eyebrow">Stundenplan</p>
-      <h2 class="h2" id="h-plan">Drei Wege zu deinem Stundenplan.</h2>
-      <p class="lead">Such dir den, der zu deiner Schule passt.</p>
-    </div>
-    <div class="ways">
-      <article class="way" data-r>
-        <div class="vis" aria-hidden="true"><div class="v-link"><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>https://…/kalender.ics</div><span class="go">Verbinden</span></div></div>
-        <h3>Kalender-Link</h3>
-        <p>WebUntis und alle Systeme mit iCal-Link: Link einfügen oder eine .ics-Datei laden. Stundo liest den Kalender nur.</p>
-        <p class="tag">Für WebUntis &amp; Co.</p>
-      </article>
-      <article class="way" data-r>
-        <div class="vis" aria-hidden="true"><div class="v-photo"><div class="g"><i></i><i></i><i></i><i class="e"></i><i></i><i></i><i class="e"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="e"></i><i></i><i class="e"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="e"></i><i></i><i></i></div><b></b><b></b><b></b><b></b></div></div>
-        <h3>Foto oder Screenshot</h3>
-        <p>Für EduPage, einen Plan auf Papier und Ähnliches. Die KI liest ihn aus. Sie kann sich verlesen, prüf den Plan deshalb kurz.</p>
-        <p class="tag">Mit KI, eigener Gemini-Schlüssel</p>
-      </article>
-      <article class="way" data-r>
-        <div class="vis" aria-hidden="true"><div class="v-hand"><div class="days"><span class="on">Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span></div><div class="ln"><em>1.</em><b>Deutsch</b></div><div class="ln"><em>2.</em><b>Biologie</b></div></div></div>
-        <h3>Selbst eintragen</h3>
-        <p>Fächer und Zeiten von Hand. Dauert etwas länger, geht aber ganz ohne Link und ohne KI.</p>
-        <p class="tag">Immer möglich</p>
-      </article>
-    </div>
-    <p class="ways-note" data-r>Stundo hat keine Verbindung zur Schule. Es liest nur, was du ihm gibst.</p>
+    <p class="manifest-text" id="manifest-text">Fünf Minuten nach deiner letzten Stunde fragt Stundo, ob du eine Hausübung bekommen hast. <em>Kein Konto. Keine Werbung. Keine Verbindung zur Schule.</em></p>
   </div>
 </section>
 
-<!-- 5. Widgets -->
-<section class="section" id="widgets" aria-labelledby="h-wg">
-  <div class="wrap wg-grid">
-    <div data-r>
-      <p class="eyebrow">Widgets am iPhone</p>
-      <h2 class="h2" id="h-wg">HÜs und Tests schon beim Entsperren.</h2>
-      <p class="lead">Stundo zeigt dir, was ansteht, auf Home- und Sperrbildschirm, ohne die App zu öffnen.</p>
-      <ul class="wg-list">
-        <li>Das mittlere Widget hat die Knöpfe „Keine HÜ“ und „+ HÜ eintragen“.</li>
-        <li>Über Kurzbefehle gehen dieselben Dinge mit Siri und dem Action-Button.</li>
-        <li>Die Widgets laufen über die kostenlose App Scriptable. Anleitung und Skript stehen in Stundo unter Einstellungen → iPhone-Extras.</li>
-      </ul>
-      <a class="btn ghost" href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable im App Store</a>
+<!-- 3. 13:20-CHRONOLOGIE (Invertiertes Tiefschwarz, sticky mechanische Groß-Uhr) -->
+<section class="chrono" id="ablauf" aria-labelledby="h-chrono">
+  <div class="wrap chrono-grid">
+    <div class="chrono-stick">
+      <p class="chrono-label" id="h-chrono">Ablauf · Montag bis Samstag</p>
+      <div class="big-clock num" id="big-clock">13:20</div>
+
+      <div class="lock-viewport" id="lock-viewport" data-step="1" aria-live="polite">
+        <div class="lv-state" data-s="0">
+          <div class="lv-quiet"><span></span>Letzte Stunde (Informatik) endet um 13:15.</div>
+        </div>
+        <div class="lv-state" data-s="1">
+          <div class="lv-push">
+            <img src="icons/icon-192.png" alt="" width="38" height="38">
+            <div style="flex:1">
+              <div class="lv-push-head"><b>Stundo</b><span>jetzt</span></div>
+              <p>Schule aus! Hast du heute eine HÜ bekommen?</p>
+            </div>
+          </div>
+        </div>
+        <div class="lv-state" data-s="2">
+          <div class="lv-saved">
+            <div><b>Mathe · Buch S. 42, Nr. 3–5</b><small>Abgabe vorgeschlagen: morgen (3. Stunde)</small></div>
+            <span>GESPEICHERT</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="chrono-ios-note"><b>Am iPhone (ab iOS 16.4):</b> Web-Mitteilungen haben keine Knöpfe — ein Tipp darauf öffnet Stundo direkt mit „Keine HÜ“ und „+ HÜ eintragen“. Auf Android und am Laptop antwortest du direkt in der Mitteilung.</p>
     </div>
-    <div class="wg-vis" role="img" aria-label="Ein iPhone-Home-Bildschirm mit dem mittleren Stundo-Widget und ein Sperrbildschirm mit einem Stundo-Widget unter der Uhr.">
-      <div class="ph " aria-hidden="true" data-r><i class="k a"></i><i class="k u"></i><i class="k d"></i><i class="k p"></i><div class="bz"><div class="scr"><div class="hm" style="position:absolute;inset:0"><div class="wp"></div><i class="isl"></i><div class="sb"><span>13:20</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg><span class="bt"></span></span></div>
-  <div class="wgt"><div class="wh"><img src="icons/icon-192.png" alt="" width="18" height="18">Stundo<span>Mo 14.12.</span></div>
-    <b class="big">1 HÜ bis morgen</b><span class="sm">Mathe: Buch S. 42, Nr. 3–5 · Mathe-Test in 2 Tagen</span>
-    <div class="two"><span>Keine HÜ</span><span class="p">+ HÜ eintragen</span></div></div>
-  <div class="grid">
-    <div class="ap"><span style="--g:linear-gradient(145deg,#48c78e,#2a8f68);--r:30%"></span></div>
-    <div class="ap"><span style="--g:linear-gradient(145deg,#f7b955,#e9803c);--r:8%"></span></div>
-    <div class="ap"><span style="--g:linear-gradient(145deg,#6ea8ff,#3b66d9);--r:50%"></span></div>
-    <div class="ap"><span class="ico"><img src="icons/icon-192.png" alt="" width="52" height="52" style="position:absolute;inset:0;width:100%;height:100%;border-radius:inherit"><b class="bdg">1</b></span>Stundo</div>
-    <div class="ap"><span style="--g:linear-gradient(145deg,#c58cf2,#8b4fd1);--r:20%"></span></div>
-    <div class="ap"><span style="--g:linear-gradient(145deg,#ff8a8a,#d44b6c);--r:50%"></span></div>
-    <div class="ap"><span style="--g:linear-gradient(145deg,#5ad1d6,#2a8fa8);--r:12%"></span></div>
-    <div class="ap"><span style="--g:linear-gradient(145deg,#b6c2d9,#7487a8);--r:40%"></span></div>
-  </div>
-  <div class="dock"><span style="--g:linear-gradient(145deg,#6bd16b,#2f9f4a)"></span><span style="--g:linear-gradient(145deg,#6ea8ff,#3b66d9)"></span><span style="--g:linear-gradient(145deg,#ffd166,#f08a24)"></span><span style="--g:linear-gradient(145deg,#c1c7d4,#7b8498)"></span></div>
-  <i class="home-bar" style="color:#fff"></i></div></div></div></div>
-      <div class="ph lk" aria-hidden="true" data-r style="--d:.09s"><i class="k a"></i><i class="k u"></i><i class="k d"></i><i class="k p"></i><div class="bz"><div class="scr"><div class="lk" style="position:absolute;inset:0"><div class="wp"></div><i class="isl"></i><div class="sb"><span>13:20</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" fill-opacity=".4"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.5 1.4.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg><span class="bt"></span></span></div>
-  <div class="dt">Mo. 14. Dez.</div><div class="clock num">13:20</div>
-  <div class="lw"><small>STUNDO</small><b>1 HÜ bis morgen</b><span>Mathe-Test in 2 Tagen</span></div>
-  
-  <div class="lq"><span><svg viewBox="0 0 24 24"><path d="M8 2h8v4l-2 3v13h-4V9L8 6V2Zm3 10v3h2v-3h-2Z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M9 4 7.6 6H4.5A2.5 2.5 0 0 0 2 8.5v9A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 19.5 6h-3.1L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg></span></div><i class="home-bar" style="color:#fff"></i></div></div></div></div>
+
+    <div class="chrono-steps">
+      <article class="chrono-step" data-step="0">
+        <time>13:15</time>
+        <h3>Die letzte Stunde endet</h3>
+        <p>Stundo kennt deinen Stundenplan und weiß für jeden einzelnen Schultag, wann der Unterricht aus ist. In eingetragenen Ferien bleibt es still.</p>
+      </article>
+      <article class="chrono-step active" data-step="1">
+        <time>13:20</time>
+        <h3>Genau eine Mitteilung</h3>
+        <p>Fünf Minuten nach Schulschluss fragt dein Gerät nach der Hausübung — solange du noch weißt, was aufgegeben wurde. Hast du schon geantwortet, kommt nichts mehr.</p>
+      </article>
+      <article class="chrono-step" data-step="2">
+        <time>13:21</time>
+        <h3>Ein Tipp, auf allen Geräten</h3>
+        <p>„Keine HÜ“ antippen oder Fach wählen und kurz notieren. Das Abgabedatum für die nächste Stunde im Fach ist schon vorgeschlagen.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- 6. Datenschutz -->
-<section class="section alt" id="datenschutz" aria-labelledby="h-priv">
-  <div class="wrap priv-grid">
-    <div data-r>
-      <p class="eyebrow">Datenschutz</p>
-      <h2 class="h2" id="h-priv">Kein Konto, keine Namen.</h2>
-      <p class="lead">Stundo hat keine Cookies, keine Werbung und kein Tracking. Damit Laptop und Handy dasselbe zeigen, liegen deine Einträge auf einem Server bei Cloudflare. Erreichbar sind sie nur mit deinem Code.</p>
-      <p class="priv-more"><a href="datenschutz/">Datenschutzerklärung lesen</a></p>
-    </div>
-    <ul class="priv-list">
-      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><h3>Sync-Code statt Konto</h3><p>Deine Geräte verbindest du mit einem zufälligen Code. Eine Anmeldung gibt es nicht.</p></div></li>
-      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg><div><h3>Keine Namen, keine E-Mails</h3><p>Stundo speichert weder Name noch E-Mail-Adresse noch Passwort.</p></div></li>
-      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M14 5l-4 14"/></svg><div><h3>Offener Quellcode</h3><p>Der ganze Code ist auf <a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener">GitHub</a> einsehbar. Du kannst nachlesen, was Stundo tut.</p></div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 7. Einrichten -->
-<section class="section" id="installieren" aria-labelledby="h-inst">
+<!-- 4. FUNKTIONS-INDEX (Offene 1px-Architektur-Zeilen, keine Bento-Karten!) -->
+<section class="index-sec" id="funktionen" aria-labelledby="h-feat">
   <div class="wrap">
-    <div class="head center" data-r>
-      <p class="eyebrow">Einrichten</p>
-      <h2 class="h2" id="h-inst">In wenigen Minuten startklar.</h2>
-      <p class="lead">Stundo ist eine Web-App. Du brauchst keinen App Store und startest sie trotzdem vom Home-Bildschirm.</p>
+    <div class="sec-head" data-r>
+      <span class="sec-kicker">Funktionen · 01 — 04</span>
+      <h2 class="sec-title" id="h-feat">Vier Werkzeuge, direkt ausprobierbar.</h2>
     </div>
-    <div class="seg-wrap" style="text-align:center" data-r>
-      <div class="seg" role="tablist" aria-label="Gerät wählen">
-        <button type="button" role="tab" id="tab-ios" aria-controls="p-ios" aria-selected="true" data-t="ios">iPhone</button>
+
+    <!-- 01 Hausübungen -->
+    <div class="feat-row" data-rule>
+      <span class="feat-idx">01</span>
+      <div class="feat-copy" data-r>
+        <h3>Hausübungen mit automatischem Datum</h3>
+        <p>Fach wählen, Aufgabe tippen, fertig. Stundo liest aus deinem Stundenplan, wann du das Fach das nächste Mal hast, und schlägt das Datum vor. Überfälliges wird markiert; nach rechts wischen hakt ab.</p>
+        <p class="sub-note">Am App-Symbol zeigt eine rote Zahl, wie viele HÜs bis morgen fällig sind.</p>
+      </div>
+      <div class="feat-demo" data-r>
+        <div class="due-controls" role="group" aria-label="Fach wählen">
+          <button type="button" data-sub="mathe" aria-pressed="true">Mathe</button>
+          <button type="button" data-sub="englisch" aria-pressed="false">Englisch</button>
+          <button type="button" data-sub="deutsch" aria-pressed="false">Deutsch</button>
+          <button type="button" data-sub="info" aria-pressed="false">Informatik</button>
+        </div>
+        <div class="due-out" id="due-out">
+          <strong id="due-date">Morgen, Di 15.12.</strong>
+          <small id="due-note">Nächste Mathe-Stunde: 3. Stunde (09:50)</small>
+          <span class="due-delta" id="due-delta">morgen</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 Tests & Lernplan -->
+    <div class="feat-row" data-rule>
+      <span class="feat-idx">02</span>
+      <div class="feat-copy" data-r>
+        <h3>Test-Countdown und Lernplan mit KI</h3>
+        <p>Sieben Tage vor jedem Test fragt Stundo nach dem Stoff. Google Gemini verteilt ihn auf die verbleibenden Tage und rechnet andere Tests sowie offene HÜs mit ein. Am Vortag kommt eine Erinnerung (standardmäßig 17:00).</p>
+        <p class="sub-note">Benötigt einen eigenen, kostenlosen <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini-Schlüssel</a>. Die KI kann Fehler machen — schau den Plan kurz durch.</p>
+      </div>
+      <div class="feat-demo" data-r>
+        <div class="plan-header">
+          <div class="plan-big"><b class="num">02</b><span>Tage · Mathe-Test</span></div>
+          <span class="plan-stat" id="plan-stat">2/5 erledigt</span>
+        </div>
+        <div class="plan-bar"><i id="plan-bar-fill" style="width:40%"></i></div>
+        <div class="plan-list" role="group" aria-label="Lernplan abhaken">
+          <button type="button" class="plan-item done" aria-pressed="true"><span class="plan-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5 6.5-7"/></svg></span><span class="plan-day">Mi 09.12</span><span class="plan-topic">Stammfunktionen &amp; Regeln</span></button>
+          <button type="button" class="plan-item done" aria-pressed="true"><span class="plan-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5 6.5-7"/></svg></span><span class="plan-day">Fr 11.12</span><span class="plan-topic">Bestimmtes Integral berechnen</span></button>
+          <button type="button" class="plan-item now" aria-pressed="false"><span class="plan-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5 6.5-7"/></svg></span><span class="plan-day">Heute</span><span class="plan-topic">Flächen zwischen zwei Kurven</span></button>
+          <button type="button" class="plan-item" aria-pressed="false"><span class="plan-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5 6.5-7"/></svg></span><span class="plan-day">Di 15.12</span><span class="plan-topic">Alte Schularbeitsbeispiele üben</span></button>
+          <button type="button" class="plan-item" aria-pressed="false"><span class="plan-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5 6.5-7"/></svg></span><span class="plan-day">Mi 16.12</span><span class="plan-topic">Mathe-Test (2. Stunde)</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Stundenplan -->
+    <div class="feat-row" id="stundenplan" data-rule>
+      <span class="feat-idx">03</span>
+      <div class="feat-copy" data-r>
+        <h3>Drei Wege zum Stundenplan</h3>
+        <p>Egal ob deine Schule WebUntis, EduPage oder einfach Papier nutzt: Kalender-Link einfügen, Foto scannen oder Fächer von Hand eintragen.</p>
+        <p class="sub-note">Stundo hat keine Verbindung zur Schule und schickt nichts zurück.</p>
+      </div>
+      <div class="feat-demo" data-r>
+        <div class="tt-switch" role="tablist" aria-label="Stundenplan-Methoden">
+          <button type="button" role="tab" aria-selected="true" data-tt="ical">WebUntis / iCal</button>
+          <button type="button" role="tab" aria-selected="false" data-tt="photo">Foto-Scan</button>
+          <button type="button" role="tab" aria-selected="false" data-tt="hand">Von Hand</button>
+        </div>
+
+        <div class="tt-pane on" data-tt="ical">
+          <div class="ical-row"><span>https://…/WebUntis/ical.ics</span><em>34 Std. gelesen</em></div>
+          <p class="tt-caption">iCal-Link einfügen oder eine .ics-Datei öffnen. Stundo liest den Kalender nur aus.</p>
+        </div>
+
+        <div class="tt-pane" data-tt="photo">
+          <div class="scan-row">
+            <div class="scan-box" aria-hidden="true">
+              <div class="scan-cells"><i></i><i></i><i></i><i class="e"></i><i></i><i></i><i class="e"></i><i></i><i></i><i></i><i></i><i></i><i class="e"></i><i></i><i></i><i></i><i></i><i></i><i class="e"></i><i></i></div>
+              <div class="scan-laser"></div>
+            </div>
+            <div style="flex:1;min-width:160px">
+              <strong style="font-size:15px">EduPage, Screenshot oder Zettel</strong>
+              <p class="tt-caption" style="margin-top:6px">Gemini liest Zeiten und Fächer aus dem Bild (eigener Schlüssel). Kurz gegenprüfen, fertig.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tt-pane" data-tt="hand">
+          <div class="day-strip">
+            <button type="button" class="on" data-day="Mo">Mo</button>
+            <button type="button" data-day="Di">Di</button>
+            <button type="button" data-day="Mi">Mi</button>
+            <button type="button" data-day="Do">Do</button>
+            <button type="button" data-day="Fr">Fr</button>
+          </div>
+          <div class="day-rows" id="day-rows">
+            <div><b>Mathematik</b><span>08:00 – 09:40</span></div>
+            <div><b>Informatik</b><span>11:45 – 13:15</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 iPhone-Widgets -->
+    <div class="feat-row" id="widgets" data-rule>
+      <span class="feat-idx">04</span>
+      <div class="feat-copy" data-r>
+        <h3>iPhone-Widgets, Siri und Action-Button</h3>
+        <p>Zeig offene HÜs und den nächsten Test direkt am Home- und Sperrbildschirm. Das mittlere Widget hat eigene Knöpfe für „Keine HÜ“ und „+ HÜ eintragen“ — auch über Kurzbefehle, Siri und Action-Button.</p>
+        <p class="sub-note">Läuft über die kostenlose App <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a>. Skript mit deinem Sync-Code steht in Stundo unter ⚙️ → iPhone-Extras.</p>
+      </div>
+      <div class="feat-demo" data-r>
+        <div class="wg-deck">
+          <div class="wg-ios">
+            <div class="wg-ios-top"><img src="icons/icon-192.png" alt="" width="18" height="18">Stundo<span>Mo 14.12.</span></div>
+            <div>
+              <b id="wg-t">1 HÜ bis morgen</b>
+              <small id="wg-s">Mathe: Buch S. 42, Nr. 3–5 · Mathe-Test in 2 Tagen</small>
+            </div>
+            <div class="wg-ios-actions">
+              <button type="button" id="wg-btn-no">Keine HÜ</button>
+              <button type="button" class="p" id="wg-btn-add">+ HÜ eintragen</button>
+            </div>
+          </div>
+
+          <div class="wg-side">
+            <div class="wg-lock">
+              <small>SPERRBILDSCHIRM</small>
+              <b id="wg-l">1 HÜ bis morgen</b>
+              <span>Mathe-Test in 2 Tagen</span>
+            </div>
+            <div class="wg-badge-row">
+              <div class="wg-icon-box" aria-hidden="true">
+                <img src="icons/icon-192.png" alt="" width="42" height="42">
+                <b id="wg-b">1</b>
+              </div>
+              <p>Rote Zahl am App-Symbol für fällige HÜs bis morgen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SCHWEIZER SPEC-SHEET — Datenschutz & Technik -->
+<section class="spec-sec" id="datenblatt" aria-labelledby="h-spec">
+  <div class="wrap spec-grid">
+    <div class="spec-intro" data-r>
+      <span class="sec-kicker">Architektur &amp; Datenschutz</span>
+      <h2 id="h-spec">Alles offen. Nichts versteckt.</h2>
+      <p>Stundo ist ein unabhängiges Schülerprojekt ohne Geschäftsmodell und ohne Tracker.</p>
+      <a href="datenschutz/">Datenschutzerklärung lesen →</a>
+    </div>
+
+    <dl class="spec-list" data-r>
+      <div class="spec-row"><dt>Konto</dt><dd>Keines. Kein Name, keine E-Mail-Adresse, kein Passwort. Geräte werden über einen zufälligen Sync-Code gekoppelt.</dd></div>
+      <div class="spec-row"><dt>Speicher &amp; Sync</dt><dd>Lokal im Browser und — für Sync und Push-Mitteilungen — auf einem Server bei Cloudflare, nur mit deinem Code erreichbar.</dd></div>
+      <div class="spec-row"><dt>Schul-Verbindung</dt><dd>Keine. Kalender-Links aus WebUntis oder anderen Systemen werden ausschließlich gelesen.</dd></div>
+      <div class="spec-row"><dt>KI-Funktionen</dt><dd>Optional (Lernplan &amp; Foto-Scan). Anfragen gehen direkt von deinem Gerät mit deinem eigenen kostenlosen Schlüssel an Google Gemini.</dd></div>
+      <div class="spec-row"><dt>Updates</dt><dd>Keine Überraschungs-Updates. Neue Versionen laden im Hintergrund und wechseln erst, wenn du auf „Aktualisieren“ tippst.</dd></div>
+      <div class="spec-row"><dt>Quellcode</dt><dd>Vollständig einsehbar auf <a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener">github.com/xeminz/stundo</a>.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 6. EINRICHTEN — Flache 1px-Spalten -->
+<section class="setup-sec" id="installieren" aria-labelledby="h-inst">
+  <div class="wrap">
+    <div class="setup-bar" data-r>
+      <div>
+        <span class="sec-kicker">Einrichten</span>
+        <h2 class="sec-title" id="h-inst" style="margin-top:10px">Startklar in einer Minute.</h2>
+      </div>
+      <div class="setup-tabs" role="tablist" aria-label="Plattform wählen">
+        <button type="button" role="tab" id="tab-ios" aria-controls="p-ios" aria-selected="true" data-t="ios">iPhone (Safari)</button>
         <button type="button" role="tab" id="tab-desk" aria-controls="p-desk" aria-selected="false" tabindex="-1" data-t="desk">Laptop &amp; Android</button>
       </div>
     </div>
-    <div class="panels">
-      <div class="panel" id="p-ios" role="tabpanel" aria-labelledby="tab-ios" data-on="true">
-        <h3>iPhone</h3>
-        <ol class="steps"><li><h4>In Safari öffnen</h4><p>Diese Seite auf dem iPhone in Safari aufrufen.</p></li><li><h4>Zum Home-Bildschirm</h4><p>Auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“.</p></li><li><h4>Mitteilungen erlauben</h4><p>Stundo vom Home-Bildschirm starten und die Mitteilungen in den Einstellungen einschalten.</p></li><li><h4>Stundenplan verbinden</h4><p>Kalender-Link einfügen, Foto machen oder selbst eintragen. Optional den Sync-Code vom Laptop eingeben.</p></li></ol>
-        <div class="callout" style="max-width:46em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg><p>Mitteilungen am iPhone gehen ab <b>iOS 16.4</b> und nur, wenn Stundo vom Home-Bildschirm gestartet wird. Sie haben keine Knöpfe, das ist eine Einschränkung von Apple für Web-Apps.</p></div>
+
+    <div class="setup-panels" data-r>
+      <div class="setup-panel" id="p-ios" role="tabpanel" aria-labelledby="tab-ios" data-on="true">
+        <h3>iPhone (Safari)</h3>
+        <ol class="step-cols">
+          <li><h4>In Safari öffnen</h4><p><a href="app/">Stundo</a> am iPhone in Safari aufrufen — kein App Store nötig.</p></li>
+          <li><h4>Zum Home-Bildschirm</h4><p>Unten auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.</p></li>
+          <li><h4>Mitteilungen erlauben</h4><p>Vom Home-Bildschirm öffnen und in ⚙️ die Mitteilungen einschalten.</p></li>
+          <li><h4>Stundenplan &amp; Sync</h4><p>Kalender-Link, Foto oder von Hand. Optional Sync-Code vom Laptop eingeben.</p></li>
+        </ol>
+        <p class="setup-foot"><b>Voraussetzung iOS:</b> Mitteilungen funktionieren ab <b>iOS 16.4</b> und nur über das Symbol am Home-Bildschirm. Widgets richtest du danach über ⚙️ → iPhone-Extras ein.</p>
       </div>
-      <div class="panel" id="p-desk" role="tabpanel" aria-labelledby="tab-desk" data-on="false">
+
+      <div class="setup-panel" id="p-desk" role="tabpanel" aria-labelledby="tab-desk" data-on="false">
         <h3>Laptop &amp; Android</h3>
-        <ol class="steps"><li><h4>App öffnen</h4><p><a href="app/">Stundo</a> in Chrome oder Edge aufrufen.</p></li><li><h4>Installieren</h4><p>Am Laptop auf das Installieren-Symbol in der Adressleiste klicken. Auf Android: Menü, dann „App installieren“.</p></li><li><h4>Mitteilungen erlauben</h4><p>In den Einstellungen einschalten. Hier antwortest du direkt mit Knöpfen in der Mitteilung.</p></li><li><h4>Lernplan aktivieren</h4><p>Optional einen kostenlosen <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini-Schlüssel</a> eintragen. Die KI kann Fehler machen.</p></li></ol>
+        <ol class="step-cols">
+          <li><h4>Im Browser öffnen</h4><p><a href="app/">Stundo</a> in Chrome oder Edge aufrufen.</p></li>
+          <li><h4>Als App installieren</h4><p>Am Laptop auf das Installieren-Symbol in der Adressleiste klicken; auf Android über das Menü.</p></li>
+          <li><h4>Mitteilungen aktivieren</h4><p>In den Einstellungen einschalten — hier antwortest du direkt über Knöpfe in der Mitteilung.</p></li>
+          <li><h4>Optional: Lernplan</h4><p>Kostenlosen <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini-Schlüssel</a> eintragen, wenn du KI-Lernpläne nutzen möchtest.</p></li>
+        </ol>
       </div>
     </div>
-    <div class="setup-cta" data-r><a class="btn" href="app/">Jetzt öffnen</a></div>
   </div>
 </section>
 
-<!-- 8. Fragen -->
-<section class="section alt" id="fragen" aria-labelledby="h-faq">
-  <div class="wrap">
-    <div class="head center" data-r><h2 class="h2" id="h-faq">Häufige Fragen</h2></div>
-    <div class="faq" data-r>
-      <details><summary>Kostet Stundo etwas?</summary><p>Nein. Stundo ist kostenlos und hat keine Werbung. Nur für den Lernplan brauchst du einen eigenen, kostenlosen Schlüssel von Google Gemini.</p></details>
-      <details><summary>Brauche ich ein Konto?</summary><p>Nein. Laptop und Handy verbindest du über einen zufälligen Sync-Code. Es wird weder ein Name noch eine E-Mail-Adresse gespeichert.</p></details>
-      <details><summary>Wo sind meine Daten?</summary><p>Auf deinem Gerät und, damit der Sync funktioniert, auf einem Server bei Cloudflare. Dort sind sie nur mit deinem Sync-Code erreichbar. Mehr steht in der <a href="datenschutz/">Datenschutzerklärung</a>.</p></details>
-      <details><summary>Sieht meine Schule etwas davon?</summary><p>Nein. Stundo hat keine Verbindung zur Schule. Ein Kalender-Link, zum Beispiel aus WebUntis, wird nur gelesen. Deine Schule bekommt nichts zurück.</p></details>
-      <details><summary>Gibt es Stundo für Android?</summary><p>Ja. Stundo läuft im Browser und lässt sich unter Android und am Laptop installieren, in Chrome oder Edge. Dort hat die Mitteilung auch Knöpfe zum Antworten.</p></details>
-      <details><summary>Gibt es Widgets fürs iPhone?</summary><p>Ja, über die kostenlose App Scriptable, für Home- und Sperrbildschirm. Das mittlere Widget hat die Knöpfe „Keine HÜ“ und „+ HÜ eintragen“. Anleitung und Skript findest du in der App unter Einstellungen → iPhone-Extras.</p></details>
+<!-- 7. HÄUFIGE FRAGEN -->
+<section class="faq-sec" id="fragen" aria-labelledby="h-faq">
+  <div class="wrap faq-layout">
+    <div class="faq-side" data-r>
+      <span class="sec-kicker">Fragen</span>
+      <h2 id="h-faq">Kurz beantwortet.</h2>
+      <p>Etwas unklar oder einen Fehler gefunden?</p>
+      <a href="https://github.com/xeminz/stundo/issues" target="_blank" rel="noopener">Auf GitHub melden →</a>
+    </div>
+
+    <div class="qa-list" data-r>
+      <div class="qa-item">
+        <button type="button" class="qa-btn" aria-expanded="false"><span>Kostet Stundo etwas?</span><span class="qa-plus" aria-hidden="true"></span></button>
+        <div class="qa-body"><div><p>Nein. Stundo ist kostenlos und ohne Werbung. Nur für den optionalen KI-Lernplan und den Foto-Scan brauchst du einen eigenen, kostenlosen Schlüssel von Google Gemini.</p></div></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-btn" aria-expanded="false"><span>Brauche ich ein Konto?</span><span class="qa-plus" aria-hidden="true"></span></button>
+        <div class="qa-body"><div><p>Nein. Laptop und Handy verbindest du mit einem zufälligen Sync-Code. Es werden weder Name noch E-Mail-Adresse gespeichert.</p></div></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-btn" aria-expanded="false"><span>Wo sind meine Daten?</span><span class="qa-plus" aria-hidden="true"></span></button>
+        <div class="qa-body"><div><p>Auf deinem Gerät und — für Sync und Mitteilungen — auf einem Server bei Cloudflare, erreichbar nur über deinen Sync-Code. Details stehen in der <a href="datenschutz/">Datenschutzerklärung</a>.</p></div></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-btn" aria-expanded="false"><span>Sieht meine Schule etwas davon?</span><span class="qa-plus" aria-hidden="true"></span></button>
+        <div class="qa-body"><div><p>Nein. Stundo hat keine Verbindung zur Schule. Ein Kalender-Link aus WebUntis wird nur gelesen; es geht nichts zurück.</p></div></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-btn" aria-expanded="false"><span>Gibt es Stundo für Android?</span><span class="qa-plus" aria-hidden="true"></span></button>
+        <div class="qa-body"><div><p>Ja. Stundo läuft im Browser und lässt sich auf Android und am Laptop in Chrome oder Edge installieren. Dort haben Mitteilungen auch direkte Antwort-Knöpfe.</p></div></div>
+      </div>
+      <div class="qa-item">
+        <button type="button" class="qa-btn" aria-expanded="false"><span>Wie richte ich iPhone-Widgets ein?</span><span class="qa-plus" aria-hidden="true"></span></button>
+        <div class="qa-body"><div><p>Über die kostenlose App Scriptable für Home- und Sperrbildschirm. Das fertige Skript mit deinem Sync-Code und die Anleitung stehen in Stundo unter ⚙️ → iPhone-Extras.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 9. Abschluss -->
-<section class="end" aria-labelledby="h-end">
-  <div class="wrap" data-r>
-    <img src="icons/icon-512.png" alt="" width="80" height="80">
-    <h2 id="h-end">Probier Stundo aus.</h2>
-    <p>Kostenlos und ohne Konto. Die erste Frage kommt heute nach Schulschluss.</p>
-    <div class="ctas"><a class="btn" href="app/">Jetzt öffnen</a><a class="btn ghost" href="#installieren" data-platform="ios">Auf dem iPhone installieren</a></div>
+<!-- 8. MONUMENTALER ABSCHLUSS -->
+<section class="end-sec" aria-labelledby="h-end">
+  <div class="wrap end-grid" data-r>
+    <h2 id="h-end">Heute nach Schulschluss.</h2>
+    <div class="end-right">
+      <p>Stundo direkt im Browser öffnen oder in einer Minute auf dem Home-Bildschirm ablegen.</p>
+      <div class="end-ctas">
+        <a class="btn primary" href="app/" data-mag>Stundo öffnen <svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        <a class="btn ghost" href="#installieren" data-platform="ios">Anleitung ansehen</a>
+      </div>
+    </div>
   </div>
 </section>
 
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <div class="top">
-      <div><a class="fbrand" href="./"><img src="icons/icon-192.png" alt="" width="32" height="32">Stundo</a><p>Hausübungen, Tests und Stundenplan. Kostenlos, ohne Konto, ohne Werbung.</p></div>
-      <div><h3>Stundo</h3><ul><li><a href="app/">App öffnen</a></li><li><a href="#ablauf">So funktioniert’s</a></li><li><a href="#funktionen">Funktionen</a></li></ul></div>
-      <div><h3>Einrichten</h3><ul><li><a href="#installieren">Installieren</a></li><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini-Schlüssel</a></li><li><a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a></li></ul></div>
-      <div><h3>Hilfe</h3><ul><li><a href="#fragen">Häufige Fragen</a></li><li><a href="https://github.com/xeminz/stundo/issues" target="_blank" rel="noopener">Problem melden</a></li><li><a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener">Quellcode</a></li></ul></div>
-      <div><h3>Rechtliches</h3><ul><li><a href="impressum/">Impressum</a></li><li><a href="datenschutz/">Datenschutz</a></li></ul></div>
+  <div class="wrap foot-line">
+    <div class="foot-left">
+      <a class="foot-brand" href="./"><img src="icons/icon-192.png" alt="" width="20" height="20">Stundo</a>
+      <span>© 2026 xeminz · Keine Verbindung zu WebUntis oder EduPage.</span>
     </div>
-    <div class="legal"><span>© 2026 Stundo · gebaut von xeminz</span><a href="impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a><a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="foot-links">
+      <a href="app/">App</a>
+      <a href="https://github.com/xeminz/stundo" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/xeminz/stundo/issues" target="_blank" rel="noopener">Problem melden</a>
+      <a href="impressum/">Impressum</a>
+      <a href="datenschutz/">Datenschutz</a>
+    </div>
   </div>
 </footer>
 
