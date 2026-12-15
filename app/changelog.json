@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.3.0",
+    "date": "2026-12-15",
+    "title": "Neues, klares Design",
+    "items": [
+      "Komplett neues Design im klaren Stil der Website, für hell und dunkel",
+      "Am Laptop gibt es jetzt eine feste linke Seitenleiste statt der Handy-Leiste unten",
+      "Tastaturkürzel am Laptop: 1 für Heute, 2 für HÜs, 3 für Tests, 4 für Stundenplan",
+      "Übersichtlichere HÜ-Listen, schärfere Test-Countdowns und aufgeräumter Wochenplan",
+      "Ruhigere, präzisere Animationen ohne Ablenkung"
+    ]
+  },
+  {
     "version": "1.2.2",
     "date": "2026-12-14",
     "title": "Sicherer und stabiler",
